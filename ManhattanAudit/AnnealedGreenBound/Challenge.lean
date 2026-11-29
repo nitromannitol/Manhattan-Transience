@@ -44,7 +44,13 @@ open scoped BigOperators ENNReal NNReal
 inductive Axis
   | horizontal
   | vertical
-  deriving DecidableEq, Fintype, Inhabited
+  deriving DecidableEq, Inhabited
+
+/-- `deriving Fintype` no longer elaborates for this inductive (its generated `rw` over the
+list of constructors fails), so the instance is given by the two constructors. -/
+instance : Fintype Axis where
+  elems := {Axis.horizontal, Axis.vertical}
+  complete := by intro x; cases x <;> simp
 
 instance : MeasurableSpace Axis := ⊤
 
@@ -60,7 +66,11 @@ abbrev LineIndex := Axis × ℤ
 inductive Orientation
   | negative
   | positive
-  deriving DecidableEq, Fintype, Inhabited
+  deriving DecidableEq, Inhabited
+
+instance : Fintype Orientation where
+  elems := {Orientation.negative, Orientation.positive}
+  complete := by intro x; cases x <;> simp
 
 instance : MeasurableSpace Orientation := ⊤
 

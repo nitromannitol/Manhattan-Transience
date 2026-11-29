@@ -29,6 +29,12 @@
 #     theorem, never in a definition or proved support;
 #   - no custom `axiom`, `admit`, or explicit `sorryAx` in Manhattan/;
 #   - every Manhattan/Frozen/ file has exactly one manifest owner.
+#
+# Comparator challenges (ManhattanAudit/*/Challenge.lean): the vocabulary block of both challenges
+# and of both SolutionBasic.lean files gives `Axis` and `Orientation` the explicit
+# `instance : Fintype` declarations of Manhattan/Model/Basic.lean in place of `deriving Fintype`,
+# because the `deriving Fintype` handler of Mathlib 065356127b fails on these enumerations.
+# Theorem statements are unchanged; the comparator certifies against the new challenge text.
 
 version: 1
 source_pin:

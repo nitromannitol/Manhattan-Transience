@@ -19,6 +19,11 @@ law, the quenched one-step and `n`-step kernels, the discrete Green series, the
 rate-two Poisson weights, and the quenched and annealed continuous-time
 kernels.
 
+`Axis` and `Orientation` carry explicit `instance : Fintype` declarations, the same as in
+`Manhattan/Model/Basic.lean`, instead of `deriving Fintype`: the `deriving Fintype` handler of
+Mathlib `065356127b` fails on these enumerations.  The theorem statements are unchanged, and the
+comparator certifies against this challenge text.
+
 ## What Is Checked
 
 Neither theorem has a hypothesis: no result from the literature is assumed, so

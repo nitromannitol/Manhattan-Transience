@@ -35,6 +35,8 @@
 # `instance : Fintype` declarations of Manhattan/Model/Basic.lean in place of `deriving Fintype`,
 # because the `deriving Fintype` handler of Mathlib 065356127b fails on these enumerations.
 # Theorem statements are unchanged; the comparator certifies against the new challenge text.
+# The 36 closure_sha256 values of this manifest are refreshed because those closures contain the new
+# explicit Fintype instances of Manhattan/Model/Basic.lean (frozen statements and their hashes unchanged).
 
 version: 1
 source_pin:

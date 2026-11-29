@@ -692,7 +692,7 @@ nodes:
     export: Manhattan.Frozen.Main.theorem_1_1
     state: PROVED
     frozen_sha256: 9bd1bc20ebeb723da711cf9022c910fbac0384012ebd86d77ce3b325a39a2b67
-    closure_sha256: ab207b87f802726de329caa4cb50d550b037969b31e992115e04fd1fcd70d868
+    closure_sha256: 021507cd41a9ad239140720e41bd8ffdb71ddff03d5adfb74c56ef3e0a20d16a
     provider: Manhattan.Glue.theorem_1_1_proved_of_exists
     draft_allowlist: []
     approved: 2026-09-02
@@ -705,7 +705,7 @@ nodes:
     state: PROVED
     superseded_by: prop-generator-v2
     frozen_sha256: 03a6a5c72b5590b39b5f4dac6aff08eef42534b6c1814ad6123fe3faf7fe32e6
-    closure_sha256: d790d83618d9f574d003498293e709da575793a54d77a5cdc39e0d3cea7d7496
+    closure_sha256: 8777c39fe4e146f16f04d79be84aebddbb0880466bfb24c50d4c2da6fcf68705
     provider: Manhattan.Glue.proposition_generator
     draft_allowlist: []
     approved: 2026-09-02
@@ -717,7 +717,7 @@ nodes:
     export: Manhattan.Frozen.Operator.proposition_generator_v2
     state: PROVED
     frozen_sha256: ea938b93cee461f352dfc4d232f11ee1bedb42e444f957e7cb66224a7ea1e017
-    closure_sha256: a137024dbead747afb6300456294a1bec4c8baa57acf565fbaa3f5f33c054143
+    closure_sha256: 6bcd202fec9ab23d2cea1eab4445078504f4d8baa0c838411917a80d4f76f261
     provider: Manhattan.Glue.proposition_generator_v2
     draft_allowlist: []
     approved: 2026-09-03
@@ -729,7 +729,7 @@ nodes:
     export: Manhattan.Frozen.Estimates.proposition_frequency
     state: PROVED
     frozen_sha256: 636d95d05926547c6ee6b2583e5cac61600314921b60ccabba2819fabdcb5197
-    closure_sha256: 449852619e1e6f14975523f859338b70329db0ac3b98fab2e9f7aae2e0fe62c7
+    closure_sha256: 37b1dec6b177c33b8f06dee6ecc2e1fbd5abd887bea034f780455fc23d1f53bb
     provider: Manhattan.Glue.proposition_frequency_v2
     draft_allowlist: []
     approved: 2026-09-03
@@ -741,7 +741,7 @@ nodes:
     export: Manhattan.Frozen.Main.theorem_1_2
     state: PROVED
     frozen_sha256: d70216c1f36294a6f788b7af91a347d88b1b56399184a53876d8e8de5241a70b
-    closure_sha256: 737b83ee23c150c599681070d51cb65d6e7625ea678a4a6db0d066fef6e3add6
+    closure_sha256: 884afa56b1f89225a3fb6697f3ede7004688f7f91640448a3929ab00484918ad
     provider: Manhattan.Glue.theorem_1_2_proved_of_exists
     draft_allowlist: []
     approved: 2026-09-02
@@ -753,7 +753,7 @@ nodes:
     export: theorem_1_2
     state: PROVED
     frozen_sha256: fac2f2c070cc5f251717258450e6248afb0c24e107fbc4155d6f1cfe3b9ee587
-    closure_sha256: 737b83ee23c150c599681070d51cb65d6e7625ea678a4a6db0d066fef6e3add6
+    closure_sha256: 884afa56b1f89225a3fb6697f3ede7004688f7f91640448a3929ab00484918ad
     provider: Manhattan.Glue.theorem_1_2_proved_of_exists
     draft_allowlist: []
     approved: 2026-09-02
@@ -802,7 +802,7 @@ nodes:
     export: Manhattan.Frozen.Glue.lemma_raise_concrete_raising
     state: PROVED
     frozen_sha256: 9237b78abe3aff8246eab12980b3900dcda4319e1b9bb43e86a0b4218fdac05f
-    closure_sha256: 0e3e3fb11d454b383ccbe08bc7375040bac1a02001a3486ad19cb124f0801c69
+    closure_sha256: 728a78e690f8478657b9f83d6a777e0cbed4dcfa4a9873d2a3a192cbdbf1c662
     provider: Manhattan.Glue.inner_walshL2_walshRaiseDir
     draft_allowlist: []
     approved: 2026-09-04
@@ -814,7 +814,7 @@ nodes:
     export: Manhattan.Frozen.Glue.lemma_raise_concrete_adjoint
     state: PROVED
     frozen_sha256: ce63dd1c5428c01efe5d1da01f76095566149e38d93263b8790022344ca41268
-    closure_sha256: 3132565f6e4844015c51f0417af67ee4b181e4f20b7b6337c58d75f104497a45
+    closure_sha256: 63f7bcae633e8bf2e3a02ea59e7c520775d5707c1ee3759585bfca5164d6c3a0
     provider: Manhattan.Glue.loweringCoefficient_eq
     draft_allowlist: []
     approved: 2026-09-04
@@ -826,7 +826,7 @@ nodes:
     export: Manhattan.Frozen.Glue.hsym_concrete
     state: PROVED
     frozen_sha256: 876b02b2fc8b7c5e7ad78b9ffb1fefb51bdedc27fc87e33fca005dfc1321f3ab
-    closure_sha256: fe43b1178f29a78cc174a125f5283c8d90ba28de4f71a20daa889b2224bdb2ae
+    closure_sha256: 0f3601dc84818ebc9a3d90f84137cd337ad00428b6ca6ebf10a1c9d2d82f2b22
     provider: Manhattan.Glue.coeFn_freqH
     draft_allowlist: []
     approved: 2026-09-04
@@ -838,7 +838,7 @@ nodes:
     export: Manhattan.Frozen.Glue.lemma_four_concrete_raising_energy
     state: PROVED
     frozen_sha256: d67d3666d2b75991586fb98b1cf77bf8a648c02d8fec010f828760bf6d591157
-    closure_sha256: e7ed17ec3da05845ea42e88ec7a362eeef8c5bc2628d9db699ddf3d33f654ea5
+    closure_sha256: 71c4984aab449406194385ad2d3cfe0823e2b8ea23d318669ba21afcded0a559
     provider: Manhattan.Glue.tsum_integral_inv_symbolWeight_degreeRaiseDir_le
     draft_allowlist: []
     approved: 2026-09-04
@@ -850,7 +850,7 @@ nodes:
     export: Manhattan.Frozen.Glue.lemma_four_concrete_competitor
     state: PROVED
     frozen_sha256: 677a30a05f20a3e3f5f8e86432ee6d3862bdf684de0b823424e368c6b7c9a56c
-    closure_sha256: 2f6896cede9979b09acd00391f3bb631131f88fc721b26fcb01a39f0482f1a1a
+    closure_sha256: 412636b24ed70532225de6394c901b78a1686125a3b52eb91aba720db6d9efb0
     provider: Manhattan.Glue.sectorDFourForm_shiftedCorrectionWalsh_le
     draft_allowlist: []
     approved: 2026-09-04
@@ -862,7 +862,7 @@ nodes:
     export: Manhattan.Frozen.Glue.lemma_distinct_concrete_frequency
     state: PROVED
     frozen_sha256: ae9221d28058574c2c9f20c035c83b0e8f6dc240b44ccd695cd3552fbd4cc1a6
-    closure_sha256: 107e17eb6dc3575a97a216f0dc41797262eaec6ba2cd60294e51fc3a7604e0df
+    closure_sha256: 837d2be74f45bbdbd305f744c88060cc25b24e22a5b57ec28b36da1fd4647e7e
     provider: Manhattan.Glue.lemma_distinct_correction
     draft_allowlist: []
     approved: 2026-09-04
@@ -886,7 +886,7 @@ nodes:
     export: Manhattan.Frozen.Glue.summand_one_bound
     state: PROVED
     frozen_sha256: 51bb5a6954535e5b80039971ba52d7bb149e0cb6721db934305393cb1efc8e13
-    closure_sha256: 0fc2adde5aa1078ecd75e933f077c82d926c1444a96f2c45f7aae1503032543a
+    closure_sha256: 336a5e94f26970e5eabd02b649b506ea8038d140b9f86f941e0ca0c0eb5bb4f5
     provider: Manhattan.Glue.summandOneBound_proved
     draft_allowlist: []
     approved: 2026-09-04
@@ -898,7 +898,7 @@ nodes:
     export: Manhattan.Frozen.Glue.summand_two_bound
     state: PROVED
     frozen_sha256: 53c81ca6c2aa46fe07be75e713473776fb0754d0946aa9e8cd6142c0661a7467
-    closure_sha256: 77496caf83404b00d08ebb726eade8b95c22b3367711c7ac5e1fefe90f1add9a
+    closure_sha256: 4b076762a1037f149e2de69ee0cef279bb24c55c14e070824268f7b6d333c19a
     provider: Manhattan.Glue.summandTwoBound_proved
     draft_allowlist: []
     approved: 2026-09-04
@@ -910,7 +910,7 @@ nodes:
     export: Manhattan.Frozen.Glue.summand_three_bound
     state: PROVED
     frozen_sha256: 9f3e2e7511b0992c25c8763e7bb6dbc242f3301fdba3a3ca8331ca084539a0d8
-    closure_sha256: 62105644cbb8870262a93fe811bf29e55fe609c0f92639e2994db861ccaf0785
+    closure_sha256: 59c69eae15f8145ff5b3d42ce636420162dc542753fc23bef17e35cba12694e1
     provider: Manhattan.Glue.summandThreeBound_proved
     draft_allowlist: []
     approved: 2026-09-04
@@ -922,7 +922,7 @@ nodes:
     export: Manhattan.Frozen.Glue.summand_four_bound
     state: PROVED
     frozen_sha256: 4b901c2baef176b6ef2910447d0327e87590a1581b1040a819ae559f5ae39093
-    closure_sha256: 4d2976d5378d2ef5ac6e91b5361bbccff30d3858bbf18e0221b2545f39f847dc
+    closure_sha256: 8b20f4c2c26fbc1fce8ac55817018caa5c7029a45cbd99ad23e5e3c381522ed4
     provider: Manhattan.Glue.summandFourBound_proved
     draft_allowlist: []
     approved: 2026-09-04
@@ -934,7 +934,7 @@ nodes:
     export: Manhattan.Frozen.Glue.sector_energy_bound
     state: PROVED
     frozen_sha256: 5be20c4d0f03b311bab331a1ad2b0199c8b1c1f849044e8f1f506427d41d4629
-    closure_sha256: d470688c3ad6135a9c229261a6e82041e6e9012576e8d03f41ca3fafbc8096c0
+    closure_sha256: 62e1af3afe91485aa456be66bf77fb4d5b5038d591425ba15f20ede77a724eb9
     provider: Manhattan.Glue.exists_concreteSectorEnergyBound
     draft_allowlist: []
     approved: 2026-09-04
@@ -946,7 +946,7 @@ nodes:
     export: Manhattan.Frozen.Paper.lowering_twoRow
     state: PROVED
     frozen_sha256: 9d5847827c0ea7f4ace8087bd8211fb40389b94b3b0e5fcdb962609d3a0a05c6
-    closure_sha256: eac089958db325da2fed5faf811a0eb9af253003905c9d217a94c2676d7cb2af
+    closure_sha256: ea292388405fe78a5a6a2fd219f49048adec50c795a67d6849983e18028bf1ab
     provider: Manhattan.Paper.lowering_twoRow
     draft_allowlist: []
     approved: 2026-11-25
@@ -958,7 +958,7 @@ nodes:
     export: Manhattan.Frozen.Paper.lowering_mixed
     state: PROVED
     frozen_sha256: dc3fc5da7a30a25f2b54fc2322f1aea2f1b50420a8d5b080c6a791fab54b365f
-    closure_sha256: 26ed999b0aec4feeaae64e1ab100b1e98b42bc826b802e3b8c305400fb22e000
+    closure_sha256: 9c2044a65d67dcdf51245e0547e004f13a9480d85a4f1410aed48b47a8e393f5
     provider: Manhattan.Paper.lowering_mixed
     draft_allowlist: []
     approved: 2026-11-25
@@ -970,7 +970,7 @@ nodes:
     export: Manhattan.Frozen.Paper.lowering_degreeOne
     state: PROVED
     frozen_sha256: 457905e455a2cdc74823e855ea329348df20a7e47b04507812a2f81c39ff09f9
-    closure_sha256: cbf82148b47f6ca539b2910a4f345027a7f1ba699f0769547f52d622c7a31513
+    closure_sha256: b2e84f5b94f1b31eae8877c3762a08d8b7c1eae56fc6c7916b79e5cd88fe0f8c
     provider: Manhattan.Paper.lowering_degreeOne
     draft_allowlist: []
     approved: 2026-11-25
@@ -982,7 +982,7 @@ nodes:
     export: Manhattan.Frozen.Paper.raising_twoRow
     state: PROVED
     frozen_sha256: 9fc45754a43e3835f375e52fbc8cd518ec3d3500625a6e2a99ccd017b0f0287a
-    closure_sha256: 9d41cf95676c31013c2f81a3585c2affd3359b2afd19095eb8d4f3de0e440405
+    closure_sha256: 448507a2f03a5e8cf24d04d2303cd71d1cf332c8e931871132a0ddfd1b23b1c0
     provider: Manhattan.Paper.raising_twoRow
     draft_allowlist: []
     approved: 2026-11-25
@@ -994,7 +994,7 @@ nodes:
     export: Manhattan.Frozen.Paper.raising_mixed
     state: PROVED
     frozen_sha256: 029df7d0589a942717cd0bdd4622b52bfa8e373ae729d49ea9dce98f91bf73dd
-    closure_sha256: 35010c6aa03a6f217e9d66776a6dd216c5a19f4405e478d4e5d35a790a590031
+    closure_sha256: 653fccbfd5e4bf2fd3ecccd25e0bb02957caab5ea64f0a0c94f91dbce3475e74
     provider: Manhattan.Paper.raising_mixed
     draft_allowlist: []
     approved: 2026-11-25
@@ -1006,7 +1006,7 @@ nodes:
     export: Manhattan.Frozen.Paper.orderedFourier_rawRaise
     state: PROVED
     frozen_sha256: 910689551bd6d87458d9ecfbc07af2d9891bb6ecdacca65ccfcd01d483a4887e
-    closure_sha256: 4071e8084ba4fc32cbbcb0c1f26531360595a633f2dc8554f4c36bffb743e5ce
+    closure_sha256: d0669fe1a843737f69ed0768ae8cb50fcda389381435c60b723b44f8a3b9e34f
     provider: Manhattan.Paper.orderedFourier_rawRaise
     draft_allowlist: []
     approved: 2026-11-25
@@ -1018,7 +1018,7 @@ nodes:
     export: Manhattan.Frozen.Paper.symCoeff_walshRaise
     state: PROVED
     frozen_sha256: 855d8425434b737d2a2240a9f56613192061960d88c80cb1b73eeff6457004d9
-    closure_sha256: cc226bb2d0c617f033c4c272d3a952fd15bc10d3ec99c619201cc58039b2bdc1
+    closure_sha256: 0e3f7113449b2538faa1decb2b1cc5eb758b77d439e1ea659f0d678cee7d6e34
     provider: Manhattan.Paper.symCoeff_walshRaise
     draft_allowlist: []
     approved: 2026-11-25
@@ -1030,7 +1030,7 @@ nodes:
     export: Manhattan.Frozen.Paper.offDiagonalProjection_comp_orderedMultiplier
     state: PROVED
     frozen_sha256: bcd12665c3de868a35f07ee155b14039f9a20041effa764fa215b80c65b115ff
-    closure_sha256: 552f16078012f51dcea780c172a46c1d0876071898973517629b8f5ddb741dad
+    closure_sha256: a3daf3bb878060e34fceaaa3d483c2ca000814b1480b9cdc06908490c7c1e23a
     provider: Manhattan.Paper.offDiagonalProjection_comp_orderedMultiplier
     draft_allowlist: []
     approved: 2026-11-25
@@ -1042,7 +1042,7 @@ nodes:
     export: Manhattan.Frozen.Paper.hMinusEnergy_eq_symCoeff
     state: PROVED
     frozen_sha256: 7048e9208a09fdfc30d2d7d098f09badf7db4dd1b725853bd59de9e4e67dacb9
-    closure_sha256: c057f3b0867fa2c72b764fa310addea97c109903653a9227c60701405cc0d309
+    closure_sha256: 7c7c43cd72a8408b4fc9416688de6e78e1042e2338bb05451e2c7b2c7205bdb5
     provider: Manhattan.Paper.hMinusEnergy_eq_symCoeff
     draft_allowlist: []
     approved: 2026-11-25
@@ -1054,7 +1054,7 @@ nodes:
     export: Manhattan.Frozen.Paper.lemma_four
     state: PROVED
     frozen_sha256: b3c4e68e427bf3d4a150bc724cd6bed80bc74cae7a8aa27d53328845a5004bd1
-    closure_sha256: 2ac7f29c815f1ebc4c61958481f54c91fd36fcb0e5c20f01d4f8ddd7187413de
+    closure_sha256: 1e4b4405c49eb04ba1b83e5b90107837debaf2d610552dc576d246af48b9899f
     provider: Manhattan.Paper.lemma_four
     draft_allowlist: []
     approved: 2026-11-25
@@ -1066,7 +1066,7 @@ nodes:
     export: Manhattan.Frozen.Paper.lemma_distinct
     state: PROVED
     frozen_sha256: 889cafc18615a746f485b176796a1a00f8371d84078d4cd7aed9d877d7eeecb2
-    closure_sha256: 27d0ef60e397f53bf95198d3c5dd3dea95858140d9a3a880db7e64c738342f5c
+    closure_sha256: 9cba9fa6a77aabf0d5494cd843ce01d62dfd99da27d0289312c728defb16cbcf
     provider: Manhattan.Paper.lemma_distinct
     draft_allowlist: []
     approved: 2026-11-25
@@ -1078,7 +1078,7 @@ nodes:
     export: Manhattan.Frozen.Paper.lemma_correction_calculation
     state: PROVED
     frozen_sha256: ba20c7fc9497f4da5ad34309729966c5bd40405b2ef5fd00febde13f03315d8c
-    closure_sha256: 4cde5a0e89392686f51efdd41d56e5d2e4dd5c36e03edfae3505a7353310283f
+    closure_sha256: 45897c55c7863870855922a0e054ded570d59d8682e902c56e718882e686db64
     provider: Manhattan.Paper.lemma_correction_calculation
     draft_allowlist: []
     approved: 2026-11-25
@@ -1090,7 +1090,7 @@ nodes:
     export: Manhattan.Frozen.Paper.sectorForms_rawWalsh_le
     state: PROVED
     frozen_sha256: 6e3333138a81be1a22a2dc51d1a04d4ea7b1734eb5809d9b9a85d10c9db258dd
-    closure_sha256: 1ac329b2ab9787b25a7b21af0f349be98c5fedb2f9428175fc8533d7292a716c
+    closure_sha256: 45738d3ae8da24eb9c5b558a2bfcbcbc903f36a50abbece910cf68b02901c2fd
     provider: Manhattan.Paper.sectorForms_rawWalsh_le
     draft_allowlist: []
     approved: 2026-11-25
@@ -1102,7 +1102,7 @@ nodes:
     export: Manhattan.Frozen.Paper.objective_eq_sectors
     state: PROVED
     frozen_sha256: bfa76dd055f599b157fddac52067af627795101d0f4ea27728563fffebf225f4
-    closure_sha256: c653fa5352ee62111fb3f8f0e580538626d448cf592ee3ed0c24d29cf5427857
+    closure_sha256: 3d4390a70b1a5a8bc491948e5f1b13848b953d2a38d2a4ac5ce05f07407b9646
     provider: Manhattan.Paper.objective_eq_sectors
     draft_allowlist: []
     approved: 2026-11-25
@@ -1126,7 +1126,7 @@ nodes:
     export: Manhattan.Frozen.Paper.move1_objective_sixteen
     state: PROVED
     frozen_sha256: 1195fd5b46a651be19af3d5574c73b8941e34c472b96d8ef5e816db00ac62a9f
-    closure_sha256: 66a1a22f12249c42c6a611819a4e4b12e1ed38646c7d6959d7852e4b0c279933
+    closure_sha256: 9075f341b149a8e9e04e667b8adf9e1afbede8a191923c32a1084fc2280f5791
     provider: Manhattan.Paper.move1_objective_sixteen
     draft_allowlist: []
     approved: 2026-11-25
@@ -1138,7 +1138,7 @@ nodes:
     export: Manhattan.Frozen.Paper.move2Supply_sixteen
     state: PROVED
     frozen_sha256: ebe5adbec39891cc444611b1c211ca014f0fa444061e626dbc2219556fb451e3
-    closure_sha256: b2389a964a478b00578ef896696c9d337b67f20a7434fb1ab8e56d862418cfc3
+    closure_sha256: 9cd25c50a8484d28f4f34093675aa1f00dd7b559173a6603b7aee31c6ab171cf
     provider: Manhattan.Paper.move2Supply_sixteen
     draft_allowlist: []
     approved: 2026-11-25
@@ -1150,7 +1150,7 @@ nodes:
     export: Manhattan.Frozen.Paper.frequencyBound_2048
     state: PROVED
     frozen_sha256: d3f294e557d6aaa5ddbf49f3b78acee2f83855e3314afc7283677d1afe4a28a0
-    closure_sha256: 621e12409cbed0a05aa29f0f019216a71afc8225515f6d6ad08654cfd46f370f
+    closure_sha256: b7c75995cd5dd9ad2737ad1c4b5751b5e57ad7778dbe0ef40a7c25887da1033a
     provider: Manhattan.Paper.frequencyBound_2048
     draft_allowlist: []
     approved: 2026-11-25
@@ -1162,7 +1162,7 @@ nodes:
     export: Manhattan.Frozen.Paper.annealed_laplace_le_2048
     state: PROVED
     frozen_sha256: e0583398fba3fa1bc3c0f7d24cc0084338a8be0cc585d12ae6f1d336e4bfd7c2
-    closure_sha256: ddd3553d95f87cab3354570f3aab9e2c67997fb933e9e1644dba6b1b6769804f
+    closure_sha256: bd9be726604ec418c24f40d7456c86a3c58840401513fe74e043bf9666547e54
     provider: Manhattan.Paper.annealed_laplace_le_2048
     draft_allowlist: []
     approved: 2026-11-25
@@ -1174,7 +1174,7 @@ nodes:
     export: Manhattan.Frozen.Paper.annealed_green_le_2048
     state: PROVED
     frozen_sha256: 6c202c9d744ec94900eb6cf475fa1bc13fe66b83dda6b08343ddfdef5d5dbaca
-    closure_sha256: ddd3553d95f87cab3354570f3aab9e2c67997fb933e9e1644dba6b1b6769804f
+    closure_sha256: bd9be726604ec418c24f40d7456c86a3c58840401513fe74e043bf9666547e54
     provider: Manhattan.Paper.annealed_green_le_2048
     draft_allowlist: []
     approved: 2026-11-25

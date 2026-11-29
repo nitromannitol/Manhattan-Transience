@@ -7,7 +7,7 @@ does not prove.  It is discharged here by Pólya's theorem,
 `LatticeProb.Walk.PolyaRecurrence`, so the counterexample of the closing remark
 of the paper's open-questions section rests on nothing but the standard axioms.
 -/
-import LatticeProb.Walk.PolyaRecurrence
+import LatticeProb.Walk.SimpleRandomWalkKernels.PolyaRecurrence
 import Manhattan.Paper.Ergodic.Counterexample
 
 namespace Manhattan.Paper.Ergodic

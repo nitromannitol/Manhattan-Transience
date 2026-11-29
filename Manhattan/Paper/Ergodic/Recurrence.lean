@@ -1,6 +1,6 @@
 import Manhattan.Paper.Ergodic.Alternating
 import Manhattan.Model.MainTheorem
-import LatticeProb.Walk.PolyaRecurrence
+import LatticeProb.Walk.SimpleRandomWalkKernels.PolyaRecurrence
 
 /-!
 # Recurrence of the alternating environment

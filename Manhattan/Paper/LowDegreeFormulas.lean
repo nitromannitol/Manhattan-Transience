@@ -217,7 +217,7 @@ theorem rawLowerFreq_apply (n : ℕ) (p : Fin 2 → ℝ) (v : LineFreqL2 (n + 1)
   classical
   rw [← freqEval_apply n τ, rawLowerFreq, map_sum]
   simp only [freqEval_apply, lp.single_apply]
-  rw [Finset.sum_pi_single, if_pos (Finset.mem_univ τ)]
+  rw [Finset.sum_pi_single, ite_eq_left (Finset.mem_univ τ)]
 
 theorem inner_lineFreq (n : ℕ) (v w : LineFreqL2 n) :
     inner ℂ v w = ∑ τ : Fin n → Axis, inner ℂ (v τ) (w τ) := by
@@ -392,7 +392,7 @@ theorem lowering_twoRow (p : Fin 2 → ℝ) (k : Lp ℂ 2 (LineTorusMeasure 3)) 
       slotIntegral_torusPerm 2 _ (fun θ => by funext a; fin_cases a <;> rfl) k
     have e1 : slotIntegral 2 1 (torusPerm 3 (Equiv.swap 1 2) k) = slotIntegral 2 2 k :=
       slotIntegral_torusPerm 2 _ (fun θ => by funext a; fin_cases a <;> rfl) k
-    simp (config := { decide := true }) only [if_true, if_false, add_zero, zero_add,
+    simp (config := { decide := true }) only [ite_true, ite_false, add_zero, zero_add,
       map_zero, map_smul, e0, e1]
     simp only [contMul_zero, zero_add, contMul_smul_right,
       show axisIndex Axis.vertical = 1 from rfl]
@@ -430,7 +430,7 @@ theorem lowering_mixed (p : Fin 2 → ℝ) (k : Lp ℂ 2 (LineTorusMeasure 3))
       exact slotIntegral_torusPerm 2 _ (fun θ => by funext a; fin_cases a <;> rfl) k
     have e2 : slotIntegral 2 2 (torusPerm 3 (Equiv.swap 1 2) k) = slotIntegral 2 1 k :=
       slotIntegral_torusPerm 2 _ (fun θ => by funext a; fin_cases a <;> rfl) k
-    simp (config := { decide := true }) only [if_true, if_false, add_zero, zero_add,
+    simp (config := { decide := true }) only [ite_true, ite_false, add_zero, zero_add,
       map_zero, map_smul, e0, e2]
     simp only [contMul_zero, add_zero, contMul_smul_right,
       show axisIndex Axis.horizontal = 0 from rfl]

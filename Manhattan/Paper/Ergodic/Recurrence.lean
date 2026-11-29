@@ -312,7 +312,7 @@ theorem discreteGreen_altBase_eq_top (h : SimpleRandomWalkRecurrent) :
     omega
   refine top_le_iff.mp ?_
   rw [← hsub, discreteGreen]
-  exact ENNReal.tsum_comp_le_tsum_of_injective hinj _
+  exact ENNReal.tsum_comp_le_tsum_of_injective hinj (fun n => (nStepKernel altBase n 0 0 : ℝ≥0∞))
 
 /-! ### The other three environments -/
 

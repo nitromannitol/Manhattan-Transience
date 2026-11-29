@@ -225,7 +225,7 @@ theorem isWalshDegree_raiseCoefficient_single {n : ℕ}
   rw [raiseCoefficient_single]
   by_cases hl : l ∈ S
   · simp [hl, isWalshDegree_zero]
-  · simp only [hl, if_false]
+  · simp only [hl, ite_false]
     apply isWalshDegree_single
     simp [Finset.card_insert_of_notMem hl, hS]
 
@@ -235,7 +235,7 @@ theorem isWalshDegree_lowerCoefficient_single {n : ℕ}
     IsWalshDegree (n - 1) (lowerCoefficient l (Finsupp.single S a)) := by
   rw [lowerCoefficient_single]
   by_cases hl : l ∈ S
-  · simp only [hl, if_true]
+  · simp only [hl, ite_true]
     apply isWalshDegree_single
     have herase := Finset.card_erase_of_mem hl
     omega
@@ -253,13 +253,13 @@ theorem coordinate_mul_walshCharacter (l : LineIndex) (S : Finset LineIndex)
       ext x
       simp only [Finset.mem_symmDiff, Finset.mem_singleton, Finset.mem_erase]
       by_cases hxl : x = l <;> simp_all
-    rw [if_pos hl, ← hdiff, ← walshCharacter_mul]
+    rw [ite_eq_left hl, ← hdiff, ← walshCharacter_mul]
     simp [walshCharacter]
   · have hdiff : ({l} : Finset LineIndex) ∆ S = insert l S := by
       ext x
       simp only [Finset.mem_symmDiff, Finset.mem_singleton, Finset.mem_insert]
       by_cases hxl : x = l <;> simp_all
-    rw [if_neg hl, ← hdiff, ← walshCharacter_mul]
+    rw [ite_eq_right hl, ← hdiff, ← walshCharacter_mul]
     simp [walshCharacter]
 
 /-- The raising/lowering split on a single Walsh monomial.  Linearity then
@@ -271,13 +271,13 @@ theorem coordinate_mul_single_walshPolynomial (l : LineIndex) (S : Finset LineIn
         (raiseCoefficient l (Finsupp.single S a) +
           lowerCoefficient l (Finsupp.single S a)) ω := by
   by_cases hl : l ∈ S
-  · rw [raiseCoefficient_single, lowerCoefficient_single, if_pos hl,
-      if_pos hl, zero_add, walshPolynomial_single]
-    rw [mul_left_comm, coordinate_mul_walshCharacter l S ω, if_pos hl]
+  · rw [raiseCoefficient_single, lowerCoefficient_single, ite_eq_left hl,
+      ite_eq_left hl, zero_add, walshPolynomial_single]
+    rw [mul_left_comm, coordinate_mul_walshCharacter l S ω, ite_eq_left hl]
     exact (walshPolynomial_single (S.erase l) a ω).symm
-  · rw [raiseCoefficient_single, lowerCoefficient_single, if_neg hl,
-      if_neg hl, add_zero, walshPolynomial_single]
-    rw [mul_left_comm, coordinate_mul_walshCharacter l S ω, if_neg hl]
+  · rw [raiseCoefficient_single, lowerCoefficient_single, ite_eq_right hl,
+      ite_eq_right hl, add_zero, walshPolynomial_single]
+    rw [mul_left_comm, coordinate_mul_walshCharacter l S ω, ite_eq_right hl]
     exact (walshPolynomial_single (insert l S) a ω).symm
 
 /-- Equation (18) for an arbitrary finite Walsh polynomial: coordinate
@@ -303,12 +303,12 @@ theorem coordinate_mul_walshPolynomial (l : LineIndex) (c : WalshCoefficient)
   apply Finset.sum_congr rfl
   intro S _
   by_cases hl : l ∈ S
-  · simp only [hl, if_pos, walshPolynomial_zero, walshPolynomial_single,
+  · simp only [hl, ite_eq_left, walshPolynomial_zero, walshPolynomial_single,
       zero_add]
-    rw [mul_left_comm, coordinate_mul_walshCharacter l S ω, if_pos hl]
-  · rw [if_neg hl, if_neg hl, walshPolynomial_single,
+    rw [mul_left_comm, coordinate_mul_walshCharacter l S ω, ite_eq_left hl]
+  · rw [ite_eq_right hl, ite_eq_right hl, walshPolynomial_single,
       walshPolynomial_zero, add_zero]
-    rw [mul_left_comm, coordinate_mul_walshCharacter l S ω, if_neg hl]
+    rw [mul_left_comm, coordinate_mul_walshCharacter l S ω, ite_eq_right hl]
 
 end
 

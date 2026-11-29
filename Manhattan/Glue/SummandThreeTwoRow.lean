@@ -431,9 +431,9 @@ theorem l2Extend_sliceOne_apply (a : ℓ²(ℤ, ℂ)) (n : Fin 2 → ℤ) :
       fin_cases i
       · simpa [sliceOne] using h.symm
       · simp [sliceOne]
-    rw [if_pos h, ← hn, l2Extend_apply]
+    rw [ite_eq_left h, ← hn, l2Extend_apply]
     simp [sliceOne]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     refine l2Extend_apply_eq_zero _ _ _ (fun k hk => h ?_)
     have := congrFun hk 0
     simpa [sliceOne] using this.symm
@@ -447,9 +447,9 @@ theorem l2Extend_sliceZero_apply (a : ℓ²(ℤ, ℂ)) (n : Fin 2 → ℤ) :
       fin_cases i
       · simp [sliceZero]
       · simpa [sliceZero] using h.symm
-    rw [if_pos h, ← hn, l2Extend_apply]
+    rw [ite_eq_left h, ← hn, l2Extend_apply]
     simp [sliceZero]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     refine l2Extend_apply_eq_zero _ _ _ (fun k hk => h ?_)
     have := congrFun hk 1
     simpa [sliceZero] using this.symm
@@ -489,8 +489,8 @@ def sliceOneCoeff (p : Fin 2 → ℝ) (c : Manhattan.RowLineCoefficient) : ℓ²
   ⟨fun k => if 0 < k then Complex.I * (Real.sin (p 0) : ℂ) * c k else 0, by
     refine memlp_two_of_norm_le (memlp_scaled_row p c) (fun k => ?_)
     by_cases h : 0 < k
-    · rw [if_pos h]
-    · rw [if_neg h, norm_zero]
+    · rw [ite_eq_left h]
+    · rw [ite_eq_right h, norm_zero]
       positivity⟩
 
 /-- The negative-frequency half, read on the second slice. -/
@@ -498,8 +498,8 @@ def sliceZeroCoeff (p : Fin 2 → ℝ) (c : Manhattan.RowLineCoefficient) : ℓ�
   ⟨fun k => if k < 0 then Complex.I * (Real.sin (p 0) : ℂ) * c k else 0, by
     refine memlp_two_of_norm_le (memlp_scaled_row p c) (fun k => ?_)
     by_cases h : k < 0
-    · rw [if_pos h]
-    · rw [if_neg h, norm_zero]
+    · rw [ite_eq_left h]
+    · rw [ite_eq_right h, norm_zero]
       positivity⟩
 
 @[simp] theorem sliceOneCoeff_apply (p : Fin 2 → ℝ) (c : Manhattan.RowLineCoefficient)
@@ -537,30 +537,30 @@ theorem type11RawExtend_twoRowRaiseCoeff (p : Fin 2 → ℝ)
     by_cases h0 : n 0 = 0
     · have h1 : n 1 ≠ 0 := by omega
       have h1pos : 0 < n 1 := by omega
-      rw [if_pos h0, if_neg h1, if_pos h0, if_neg h1, sliceOneCoeff_apply, if_pos h1pos]
+      rw [ite_eq_left h0, ite_eq_right h1, ite_eq_left h0, ite_eq_right h1, sliceOneCoeff_apply, ite_eq_left h1pos]
     · by_cases h1 : n 1 = 0
       · have h0neg : n 0 < 0 := by omega
-        rw [if_neg h0, if_pos h1, if_neg h0, if_pos h1, sliceZeroCoeff_apply,
-          if_pos h0neg]
-      · rw [if_neg h0, if_neg h1, if_neg h0, if_neg h1]
+        rw [ite_eq_right h0, ite_eq_left h1, ite_eq_right h0, ite_eq_left h1, sliceZeroCoeff_apply,
+          ite_eq_left h0neg]
+      · rw [ite_eq_right h0, ite_eq_right h1, ite_eq_right h0, ite_eq_right h1]
   · have hleft : type11RawExtend (twoRowRaiseCoeff p c) n = 0 := by
       refine l2Extend_apply_eq_zero _ _ _ (fun S hS => ?_)
       exact absurd (hS ▸ type11RawIndex_lt S) hex
     rw [hleft]
     by_cases h0 : n 0 = 0
     · have h1 : ¬ (0 < n 1) := by omega
-      rw [if_pos h0, sliceOneCoeff_apply, if_neg h1]
+      rw [ite_eq_left h0, sliceOneCoeff_apply, ite_eq_right h1]
       by_cases h1z : n 1 = 0
-      · rw [if_pos h1z, sliceZeroCoeff_apply, h0, if_neg (by omega : ¬ ((0 : ℤ) < 0))]
+      · rw [ite_eq_left h1z, sliceZeroCoeff_apply, h0, ite_eq_right (by omega : ¬ ((0 : ℤ) < 0))]
         ring
-      · rw [if_neg h1z]
+      · rw [ite_eq_right h1z]
         ring
-    · rw [if_neg h0]
+    · rw [ite_eq_right h0]
       by_cases h1z : n 1 = 0
       · have h0pos : ¬ (n 0 < 0) := by omega
-        rw [if_pos h1z, sliceZeroCoeff_apply, if_neg h0pos]
+        rw [ite_eq_left h1z, sliceZeroCoeff_apply, ite_eq_right h0pos]
         ring
-      · rw [if_neg h1z]
+      · rw [ite_eq_right h1z]
         ring
 
 /-- **The two-row frequency function is a sum of two one-variable pullbacks.** -/
@@ -589,8 +589,8 @@ theorem norm_sliceOneCoeff_le (p : Fin 2 → ℝ) (c : Manhattan.RowLineCoeffici
       = Complex.I * (Real.sin (p 0) : ℂ) * c k := rfl
   rw [hval, sliceOneCoeff_apply]
   by_cases h : 0 < k
-  · rw [if_pos h]
-  · rw [if_neg h, norm_zero]
+  · rw [ite_eq_left h]
+  · rw [ite_eq_right h, norm_zero]
     positivity
 
 theorem norm_sliceZeroCoeff_le (p : Fin 2 → ℝ) (c : Manhattan.RowLineCoefficient) :
@@ -605,8 +605,8 @@ theorem norm_sliceZeroCoeff_le (p : Fin 2 → ℝ) (c : Manhattan.RowLineCoeffic
       = Complex.I * (Real.sin (p 0) : ℂ) * c k := rfl
   rw [hval, sliceZeroCoeff_apply]
   by_cases h : k < 0
-  · rw [if_pos h]
-  · rw [if_neg h, norm_zero]
+  · rw [ite_eq_left h]
+  · rw [ite_eq_right h, norm_zero]
     positivity
 
 theorem integrable_twoRowAngleWeight_mul_sq {q : Estimates.Parameters}
@@ -735,15 +735,15 @@ theorem degreeOneCoefficient_re (q : Estimates.Parameters) (p₁ r : ℝ) :
   classical
   rw [Estimates.degreeOneCoefficient]
   by_cases h : r ∈ q.supportInterval |p₁|
-  · rw [if_pos h]; simp [Complex.div_re]
-  · rw [if_neg h]; simp
+  · rw [ite_eq_left h]; simp [Complex.div_re]
+  · rw [ite_eq_right h]; simp
 
 theorem degreeOneCoefficient_im_of_mem {q : Estimates.Parameters} {p₁ r : ℝ}
     (h : r ∈ q.supportInterval |p₁|) (hu : Real.sin r ≠ 0) :
     (Estimates.degreeOneCoefficient q p₁ r).im =
       -(Real.sign (Real.sin p₁) / Real.sin r) := by
   classical
-  rw [Estimates.degreeOneCoefficient, if_pos h]
+  rw [Estimates.degreeOneCoefficient, ite_eq_left h]
   have hu' : ((Real.sin r : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hu
   have hrw : -Complex.I * ((Real.sign (Real.sin p₁) : ℝ) : ℂ) / ((Real.sin r : ℝ) : ℂ)
       = ((-(Real.sign (Real.sin p₁) / Real.sin r) : ℝ) : ℂ) * Complex.I := by
@@ -755,7 +755,7 @@ theorem degreeOneCoefficient_of_not_mem {q : Estimates.Parameters} {p₁ r : ℝ
     (h : r ∉ q.supportInterval |p₁|) :
     Estimates.degreeOneCoefficient q p₁ r = 0 := by
   classical
-  rw [Estimates.degreeOneCoefficient, if_neg h]
+  rw [Estimates.degreeOneCoefficient, ite_eq_right h]
 
 theorem sin_pos_on_support {q : Estimates.Parameters} {p₁ r : ℝ}
     (hleft : 0 < q.K * q.delta |p₁|) (hright : q.r0 < Real.pi)

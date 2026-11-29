@@ -59,7 +59,7 @@ theorem type112Coeff_apply_of_not (K : Lp ℂ 2 (LineTorusMeasure 3)) (t : Fin 3
     (ht : ¬ IsType112Pattern (tuplePattern t)) : type112Coeff K t = 0 := by
   rw [apply_eq_inner_orderedFourier, orderedFourier_type112Coeff, type112Freq_apply]
   simp only [IsType112Pattern, not_or] at ht
-  rw [if_neg ht.1, if_neg ht.2.1, if_neg ht.2.2, add_zero, add_zero, inner_zero_right]
+  rw [ite_eq_right ht.1, ite_eq_right ht.2.1, ite_eq_right ht.2.2, add_zero, add_zero, inner_zero_right]
 
 /-! ### The raw lowering in position space -/
 
@@ -86,15 +86,15 @@ theorem rawRaise_single_ne_zero {n : ℕ} {p : Fin 2 → ℝ} {v : Fin n → Lin
   obtain ⟨i, _, hi⟩ := Finset.exists_ne_zero_of_sum_ne_zero hu'
   obtain ⟨r, _, hr⟩ := Finset.exists_ne_zero_of_sum_ne_zero hi
   by_cases hur : u r = originLine i
-  · rw [if_pos hur, orderedRaiseShift_apply] at hr
+  · rw [ite_eq_left hur, orderedRaiseShift_apply] at hr
     refine ⟨i, r, hur, ?_⟩
     by_contra hne
     push Not at hne
     apply hr
-    rw [lp.single_apply, lp.single_apply, Pi.single_apply, Pi.single_apply, if_neg hne.1,
-      if_neg hne.2]
+    rw [lp.single_apply, lp.single_apply, Pi.single_apply, Pi.single_apply, ite_eq_right hne.1,
+      ite_eq_right hne.2]
     ring
-  · rw [if_neg hur] at hr
+  · rw [ite_eq_right hur] at hr
     exact absurd rfl hr
 
 theorem rawLower_apply_eq_zero {n : ℕ} {p : Fin 2 → ℝ} {k : OrderedCoefficient (n + 1)}
@@ -114,7 +114,7 @@ theorem rawLower_apply_eq_zero {n : ℕ} {p : Fin 2 → ℝ} {k : OrderedCoeffic
 theorem sub_offDiagonalProjection_apply_of_injective (n : ℕ) (c : OrderedCoefficient n)
     {t : Fin n → LineIndex} (ht : Function.Injective t) :
     (c - offDiagonalProjection n c) t = 0 := by
-  rw [lp.coeFn_sub, Pi.sub_apply, offDiagonalProjection_apply, if_pos ht, sub_self]
+  rw [lp.coeFn_sub, Pi.sub_apply, offDiagonalProjection_apply, ite_eq_left ht, sub_self]
 
 theorem sub_offDiagonalProjection_apply_of_eq_zero (n : ℕ) (c : OrderedCoefficient n)
     {t : Fin n → LineIndex} (h : c t = 0) :
@@ -261,9 +261,9 @@ theorem orderedFourier_patternProjection (n : ℕ) (σ : Fin n → Axis) (c : Or
       by_cases hu : u = t
       · subst hu
         rw [Set.indicator_of_mem (show u ∈ patternSet n σ from ht)]
-      · rw [lp.single_apply, Pi.single_apply, if_neg hu]
+      · rw [lp.single_apply, Pi.single_apply, ite_eq_right hu]
         by_cases hu' : u ∈ patternSet n σ
-        · rw [Set.indicator_of_mem hu', lp.single_apply, Pi.single_apply, if_neg hu]
+        · rw [Set.indicator_of_mem hu', lp.single_apply, Pi.single_apply, ite_eq_right hu]
         · rw [Set.indicator_of_notMem hu']
     rw [this]
   · have : l2SupportProjection (patternSet n σ) (lp.single 2 t (1 : ℂ)) = 0 := by
@@ -271,7 +271,7 @@ theorem orderedFourier_patternProjection (n : ℕ) (σ : Fin n → Axis) (c : Or
       funext u
       rw [l2SupportProjection_apply]
       by_cases hu : u ∈ patternSet n σ
-      · rw [Set.indicator_of_mem hu, lp.single_apply, Pi.single_apply, if_neg]
+      · rw [Set.indicator_of_mem hu, lp.single_apply, Pi.single_apply, ite_eq_right]
         · rfl
         · rintro rfl
           exact ht hu
@@ -311,10 +311,10 @@ theorem slotIntegral_mFourierLp (n : ℕ) (r : Fin (n + 1)) (m : Fin (n + 1) →
   rw [HilbertBasis.repr_apply_apply, HilbertBasis.repr_apply_apply, coe_mFourierBasis,
     inner_slotIntegral, torusRemove_mFourierLp, inner_mFourierLp_eq]
   split_ifs with h1 h2 h2
-  · rw [inner_mFourierLp_eq, if_pos]
+  · rw [inner_mFourierLp_eq, ite_eq_left]
     rw [← h1, Fin.removeNth_insertNth]
   · exact absurd (h1 ▸ Fin.insertNth_apply_same _ _ _) h2
-  · rw [inner_mFourierLp_eq, if_neg]
+  · rw [inner_mFourierLp_eq, ite_eq_right]
     intro hj
     apply h1
     rw [hj, ← h2, Fin.insertNth_self_removeNth]
@@ -373,8 +373,8 @@ theorem type112Freq_slotPermute (K : Lp ℂ 2 (LineTorusMeasure 3))
   rw [pattern_cases σ]
   rcases hπ with rfl | rfl <;>
   rcases h0 : σ 0 <;> rcases h1 : σ 1 <;> rcases h2 : σ 2 <;>
-  simp (config := { decide := true }) only [type112Freq_apply, Function.comp_def, if_true,
-    if_false, add_zero, zero_add, map_zero, map_smul, torusPerm_torusPerm] <;>
+  simp (config := { decide := true }) only [type112Freq_apply, Function.comp_def, ite_true,
+    ite_false, add_zero, zero_add, map_zero, map_smul, torusPerm_torusPerm] <;>
   first
     | rfl
     | (congr 1; exact hclass _ _ (by decide))
@@ -437,7 +437,7 @@ theorem orderedFourier_coincidentProjection (c : OrderedCoefficient 3) :
       rw [l2SupportProjection_apply]
       by_cases hu : u ∈ coincidentSet
       · rw [Set.indicator_of_mem hu]
-      · rw [Set.indicator_of_notMem hu, lp.single_apply, Pi.single_apply, if_neg]
+      · rw [Set.indicator_of_notMem hu, lp.single_apply, Pi.single_apply, ite_eq_right]
         rintro rfl
         exact hu ⟨k, rfl⟩
     have h2 : l2Restrict coincidentTuple coincidentTuple_injective
@@ -462,7 +462,7 @@ theorem orderedFourier_coincidentProjection (c : OrderedCoefficient 3) :
       funext u
       rw [l2SupportProjection_apply]
       by_cases hu : u ∈ coincidentSet
-      · rw [Set.indicator_of_mem hu, lp.single_apply, Pi.single_apply, if_neg]
+      · rw [Set.indicator_of_mem hu, lp.single_apply, Pi.single_apply, ite_eq_right]
         · rfl
         · rintro rfl
           exact ht hu
@@ -472,7 +472,7 @@ theorem orderedFourier_coincidentProjection (c : OrderedCoefficient 3) :
         (lp.single 2 t (1 : ℂ)) = 0 := by
       apply lp.ext
       funext j
-      rw [l2Restrict_apply, lp.single_apply, Pi.single_apply, if_neg]
+      rw [l2Restrict_apply, lp.single_apply, Pi.single_apply, ite_eq_right]
       · rfl
       · intro h
         exact ht ⟨j, h⟩
@@ -583,7 +583,7 @@ theorem orderedFourier_rawLowerDifference_mixed (p : Fin 2 → ℝ) (K : Lp ℂ 
   have hsec : (orderedFourier 2 (rawLowerDifference p K)) mixedPattern =
       (orderedFourier 2 (rawLower 2 p (coincidentPart K))) mixedPattern := by
     refine orderedFourier_sector_congr 2 mixedPattern fun t ht => ?_
-    rw [rawLowerDifference, offDiagonalProjection_apply, if_pos]
+    rw [rawLowerDifference, offDiagonalProjection_apply, ite_eq_left]
     intro a b hab
     have h0 : (t 0).1 = Axis.horizontal := congrFun ht 0
     have h1 : (t 1).1 = Axis.vertical := congrFun ht 1
@@ -1000,7 +1000,7 @@ theorem orderedFourier_rawLowerDifference_colRow (p : Fin 2 → ℝ)
   have hsec : (orderedFourier 2 (rawLowerDifference p K)) (rowColPattern 1) =
       (orderedFourier 2 (rawLower 2 p (coincidentPart K))) (rowColPattern 1) := by
     refine orderedFourier_sector_congr 2 _ fun t ht => ?_
-    rw [rawLowerDifference, offDiagonalProjection_apply, if_pos]
+    rw [rawLowerDifference, offDiagonalProjection_apply, ite_eq_left]
     rw [hpat] at ht
     intro a b hab
     have h0 : (t 0).1 = Axis.vertical := congrFun ht 0

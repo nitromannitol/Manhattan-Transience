@@ -476,7 +476,7 @@ theorem l2Extend_apply_image {ι κ : Type*} [DecidableEq ι] [DecidableEq κ]
   simp only [lp.single_apply, Pi.single_apply]
   by_cases h : i = j
   · subst h; simp
-  · rw [if_neg h, if_neg (show ¬ (f i = f j) from fun hc => h (hf hc))]
+  · rw [ite_eq_right h, ite_eq_right (show ¬ (f i = f j) from fun hc => h (hf hc))]
 
 theorem l2Extend_apply_of_notMem {ι κ : Type*} [DecidableEq ι] [DecidableEq κ]
     (f : ι → κ) (hf : Function.Injective f) (c : ℓ²(ι, ℂ)) (k : κ)
@@ -490,7 +490,7 @@ theorem l2Extend_apply_of_notMem {ι κ : Type*} [DecidableEq ι] [DecidableEq �
     (l2Extend f hf (lp.single 2 j (1 : ℂ) : ℓ²(ι, ℂ))) = 0
   rw [l2Extend_single, lp.inner_single_left]
   simp only [lp.single_apply, Pi.single_apply]
-  rw [if_neg (show ¬ (k = f j) from fun hc => hk j hc.symm)]
+  rw [ite_eq_right (show ¬ (k = f j) from fun hc => hk j hc.symm)]
   simp
 
 theorem exists_type112RawIndex {n : Manhattan.RawType112Index} (h : n 0 < n 1) :
@@ -520,10 +520,10 @@ theorem rawExtend_type112DiagonalProjection_apply
       if n 0 < n 1 then d n else 0 := by
   by_cases h : n 0 < n 1
   · obtain ⟨S, rfl⟩ := exists_type112RawIndex h
-    rw [if_pos h, rawExtend,
+    rw [ite_eq_left h, rawExtend,
       l2Extend_apply_image _ Manhattan.type112RawIndex_injective _ S]
     rfl
-  · rw [if_neg h, rawExtend]
+  · rw [ite_eq_right h, rawExtend]
     refine l2Extend_apply_of_notMem _ Manhattan.type112RawIndex_injective _ n ?_
     intro S hS
     exact h (hS ▸ type112RawIndex_lt S)

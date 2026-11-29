@@ -206,7 +206,7 @@ theorem correctionInterval_bounds {q : Manhattan.Estimates.Parameters}
   unfold Manhattan.Estimates.correctionInterval at h
   by_cases hcond : s ∈ q.supportInterval a ∧
       s + q.delta a + |beta| ≤ q.rho / (8 * q.K)
-  · rw [if_pos hcond] at h
+  · rw [ite_eq_left hcond] at h
     obtain ⟨hlow, hhigh⟩ := h
     have hdelta : a ≤ q.delta a := by
       rw [Manhattan.Estimates.Parameters.delta]
@@ -222,7 +222,7 @@ theorem correctionInterval_bounds {q : Manhattan.Estimates.Parameters}
       have : a ≤ s + q.delta a + |beta| := by linarith
       exact mul_le_mul_of_nonneg_left this hKpos
     linarith
-  · rw [if_neg hcond] at h
+  · rw [ite_eq_right hcond] at h
     exact absurd h (Set.notMem_empty _)
 
 /-- **The frequency separation.**  Wherever the manuscript's `k̃` is nonzero,

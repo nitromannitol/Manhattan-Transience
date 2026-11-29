@@ -202,7 +202,7 @@ theorem rawDiagonalPart_shiftedRawCoefficient (p : Fin 2 → ℝ)
       rw [this, hdiag]
     rw [hzero]
     simp
-  · rw [if_neg hτ]
+  · rw [ite_eq_right hτ]
     simp
 
 theorem rawOffDiagonalPart_shiftedRawCoefficient (p : Fin 2 → ℝ)
@@ -336,18 +336,18 @@ theorem twoRowFourierCoefficient_orderedFreqTwo_shift (a : ℝ)
         have hq : q = (n₀, n₁) := by
           rw [Prod.ext_iff]
           exact ⟨e0, e1⟩
-        rw [if_pos h₀, if_pos h₁, if_pos hq, e0, e1,
+        rw [ite_eq_left h₀, ite_eq_left h₁, ite_eq_left hq, e0, e1,
           show v q = v (n₀, n₁) from by rw [hq]]
         linear_combination (v (n₀, n₁)) * hchar
-      · rw [if_neg h₁, if_neg (fun hq : q = (n₀, n₁) => h₁ (by rw [hq]; simp))]
+      · rw [ite_eq_right h₁, ite_eq_right (fun hq : q = (n₀, n₁) => h₁ (by rw [hq]; simp))]
         ring
-    · rw [if_neg h₀, if_neg (fun hq : q = (n₀, n₁) => h₀ (by rw [hq]; simp))]
+    · rw [ite_eq_right h₀, ite_eq_right (fun hq : q = (n₀, n₁) => h₀ (by rw [hq]; simp))]
       ring
   rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq' v.support (n₀, n₁)
     (fun _ => intCharacter (-(n₀ + n₁)) a * v (n₀, n₁))]
   by_cases hmem : (n₀, n₁) ∈ v.support
-  · rw [if_pos hmem]
-  · rw [if_neg hmem, Finsupp.notMem_support_iff.mp hmem]
+  · rw [ite_eq_left hmem]
+  · rw [ite_eq_right hmem, Finsupp.notMem_support_iff.mp hmem]
     ring
 
 /-! ## Instantiation of `ConcreteLoweringFormula` -/

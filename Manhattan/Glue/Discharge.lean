@@ -65,9 +65,9 @@ theorem inner_empty_unnormalizedResidual_eq_zero (d : LowDegreeCompetitorData)
   rw [LowDegreeCompetitorData.CancelsAt, LowDegreeCompetitorData.competitor,
     ← correctedRowVector_eq, ← correctedMixedVector_eq,
     map_smul, inner_sub_right, inner_smul_right, Manhattan.inner_walshL2,
-    if_pos rfl] at hcancel
+    ite_eq_left rfl] at hcancel
   rw [unnormalizedResidual, inner_sub_right, inner_smul_right,
-    Manhattan.inner_walshL2, if_pos rfl]
+    Manhattan.inner_walshL2, ite_eq_left rfl]
   have hkey : ((d.normalization : ℝ) : ℂ)⁻¹ *
       inner ℂ (Manhattan.walshL2 ∅)
         (Manhattan.concreteFiberA p

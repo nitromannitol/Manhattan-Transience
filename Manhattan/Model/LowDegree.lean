@@ -47,7 +47,7 @@ theorem toggleOriginWalshIndex_eq_ite (i : Fin 2)
       else insert (originLine i) S := by
   classical
   by_cases h : originLine i ∈ S
-  · simp only [h, if_pos]
+  · simp only [h, ite_eq_left]
     ext l
     simp only [toggleOriginWalshIndex, Finset.mem_symmDiff,
       Finset.mem_singleton, Finset.mem_erase]
@@ -362,7 +362,7 @@ theorem concreteFiberA_empty (p : Fin 2 → ℝ) :
   simp only [translateWalshIndex_empty, toggleOriginWalshIndex_empty,
     walshSynthesis_add, walshSynthesis_sub, walshSynthesis_single,
     originLine, finAxis]
-  simp only [if_true, one_ne_zero, if_false]
+  simp only [ite_true, one_ne_zero, ite_false]
   have h0 : (2 : ℂ)⁻¹ *
       (Complex.exp (Complex.I * (p 0 : ℂ)) -
         Complex.exp (-Complex.I * (p 0 : ℂ))) =

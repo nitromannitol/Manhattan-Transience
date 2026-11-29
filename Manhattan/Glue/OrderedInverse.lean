@@ -431,7 +431,7 @@ theorem type112CoefficientAt_patternLines (c : ℓ²(Manhattan.Type112Index, ℂ
     have hswap : ¬ (rawSwap m 0 < rawSwap m 1) := by
       rw [rawSwap_zero, rawSwap_one]
       omega
-    rw [hset, Manhattan.type112CoefficientAt, dif_pos T.2,
+    rw [hset, Manhattan.type112CoefficientAt, dite_eq_left T.2,
       rawExtend_apply_of_not_lt c hswap, add_zero, ← hT,
       rawExtend_apply_type112RawIndex]
   · have h0 : ¬ (m 0 < m 1) := by omega
@@ -447,7 +447,7 @@ theorem type112CoefficientAt_patternLines (c : ℓ²(Manhattan.Type112Index, ℂ
       have : ({(Axis.horizontal, m 1), (Axis.vertical, m 2)} : Finset LineIndex).card ≤ 2 :=
         Finset.card_insert_le _ _ |>.trans (by simp)
       omega
-    rw [Manhattan.type112CoefficientAt, dif_neg hnot,
+    rw [Manhattan.type112CoefficientAt, dite_eq_right hnot,
       rawExtend_apply_of_not_lt c h0, rawExtend_apply_of_not_lt c h1, add_zero]
   · have hlt' : rawSwap m 0 < rawSwap m 1 := by
       rw [rawSwap_zero, rawSwap_one]
@@ -458,7 +458,7 @@ theorem type112CoefficientAt_patternLines (c : ℓ²(Manhattan.Type112Index, ℂ
         rawSwap_one, rawSwap_two]
       exact Finset.insert_comm _ _ _
     have h0 : ¬ (m 0 < m 1) := by omega
-    rw [hset, Manhattan.type112CoefficientAt, dif_pos T.2,
+    rw [hset, Manhattan.type112CoefficientAt, dite_eq_left T.2,
       rawExtend_apply_of_not_lt c h0, zero_add, ← hT,
       rawExtend_apply_type112RawIndex]
 

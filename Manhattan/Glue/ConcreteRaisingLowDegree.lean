@@ -59,7 +59,7 @@ theorem translateWalshIndex_singleton_neg (i : Fin 2) (a : Axis) (k : ℤ) :
     smul_apply, ContinuousLinearMap.comp_apply,
     fiberSkewTerm_walshL2]
   simp only [translateWalshIndex_empty, map_sub, map_smul, originLower_walshL2,
-    Finset.notMem_empty, if_false, smul_zero, sub_self, neg_zero]
+    Finset.notMem_empty, ite_false, smul_zero, sub_self, neg_zero]
 
 /-- **(D1), raising half.**  The degree-zero to degree-one action of the actual
 skew fiber is `i sin(p_i)` on each of the two origin lines. -/
@@ -79,7 +79,7 @@ theorem walshRaise_walshL2_empty (p : Fin 2 → ℝ) :
 @[simp] theorem inner_empty_walshRaise (p : Fin 2 → ℝ) (x : WalshL2) :
     inner ℂ (walshL2 ∅) (walshRaise p x) = 0 := by
   rw [inner_walshL2_walshRaise]
-  exact Finset.sum_eq_zero fun i _ => if_neg (by simp)
+  exact Finset.sum_eq_zero fun i _ => ite_eq_right (by simp)
 
 /-- Consequently the degree-zero component of `A x` is carried entirely by
 `D*`. -/
@@ -129,7 +129,7 @@ theorem inner_twoRow_walshRaise_axisDegreeOne (p : Fin 2 → ℝ)
   have hT : ({(Axis.horizontal, 0), (Axis.horizontal, y)} : Finset LineIndex) =
       insert (originLine 0) {(Axis.horizontal, y)} := rfl
   rw [hT, inner_walshL2_walshRaise, Fin.sum_univ_two,
-    if_pos (Finset.mem_insert_self _ _), if_neg hother, add_zero,
+    ite_eq_left (Finset.mem_insert_self _ _), ite_eq_right hother, add_zero,
     Finset.erase_insert hmem, translateWalshIndex_singleton_pos,
     translateWalshIndex_singleton_neg]
   rw [axisShift_zero_horizontal, add_zero, sub_zero,
@@ -151,7 +151,7 @@ theorem inner_mixed_walshRaiseDir_axisDegreeOne (p : Fin 2 → ℝ)
     simp [originLine_one]
   have hT : ({(Axis.vertical, 0), (Axis.horizontal, y)} : Finset LineIndex) =
       insert (originLine 1) {(Axis.horizontal, y)} := rfl
-  rw [hT, inner_walshL2_walshRaiseDir, if_pos (Finset.mem_insert_self _ _),
+  rw [hT, inner_walshL2_walshRaiseDir, ite_eq_left (Finset.mem_insert_self _ _),
     Finset.erase_insert hmem, translateWalshIndex_singleton_pos,
     translateWalshIndex_singleton_neg]
   rw [axisShift_one_horizontal, inner_axisDegreeOneSynthesis,
@@ -173,7 +173,7 @@ theorem inner_mixed_walshRaise_axisDegreeOne (p : Fin 2 → ℝ)
   have hT : ({(Axis.vertical, 0), (Axis.horizontal, y)} : Finset LineIndex) =
       insert (originLine 1) {(Axis.horizontal, y)} := rfl
   rw [hT, walshRaise, sum_apply, inner_sum, Fin.sum_univ_two]
-  rw [inner_walshL2_walshRaiseDir, if_neg hother, zero_add, ← hT]
+  rw [inner_walshL2_walshRaiseDir, ite_eq_right hother, zero_add, ← hT]
   exact inner_mixed_walshRaiseDir_axisDegreeOne p c y
 
 /-! ### The degree one to two symbol

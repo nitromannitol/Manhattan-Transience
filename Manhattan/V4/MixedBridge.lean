@@ -148,10 +148,10 @@ theorem type112CoefficientAt_rawShiftTwist_pinned {k : ℝ → ℝ → ℝ → �
   by_cases hm : m = 0
   · subst hm
     rw [type112CoefficientAt,
-      dif_neg (Glue.not_isType112_tripleToFinset_diag 0 j), if_pos rfl]
+      dite_eq_right (Glue.not_isType112_tripleToFinset_diag 0 j), ite_eq_left rfl]
   · have h112 : Manhattan.IsType112Index (Glue.tripleToFinset (m, 0, j)) :=
       Glue.isType112Index_tripleToFinset_pinned hm
-    rw [type112CoefficientAt, dif_pos h112, if_neg hm,
+    rw [type112CoefficientAt, dite_eq_left h112, ite_eq_right hm,
       Manhattan.type112ShiftTwist_apply, rawType112Coefficients_apply,
       Glue.type112RawIndex_tripleToFinset_pinned hm h112,
       Manhattan.rawType112ShiftPhase_eq, mFourierCoeff_rawL2 hk]
@@ -202,9 +202,9 @@ theorem mixedFourierCoefficient_rawOffDiagonalPart {k : ℝ → ℝ → ℝ → 
     Glue.type112DStarMixed_eq, type112CoefficientAt_rawShiftTwist_pinned hk hsymm,
     type112CoefficientAt_rawShiftTwist_pinned hk hsymm]
   by_cases hm : m = 0
-  · simp only [if_pos hm]
+  · simp only [ite_eq_left hm]
     ring
-  · simp only [if_neg hm]
+  · simp only [ite_eq_right hm]
     set A := Glue.rawFourierCoefficient k ![m, 0, n + 1] with hA
     set B := Glue.rawFourierCoefficient k ![m, 0, n - 1] with hB
     have hp1 : Glue.intCharacter (-m) (p 1) * Glue.intCharacter (-n) (p 0) *

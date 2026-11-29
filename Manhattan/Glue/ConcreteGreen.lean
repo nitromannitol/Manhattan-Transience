@@ -447,8 +447,8 @@ private theorem concreteFiberSemigroup_contract (p : Fin 2 → ℝ) (t : ℝ)
     ‖LatticeProb.Analysis.operatorSemigroup
       (Manhattan.concreteFiberEnvironment.fiberGenerator p) t‖ ≤ 1 := by
   let G := Manhattan.concreteFiberEnvironment.fiberGenerator p
-  letI : NormedSpace ℝ Manhattan.WalshL2 := NormedSpace.restrictScalars ℝ ℂ Manhattan.WalshL2
-  letI : InnerProductSpace ℝ Manhattan.WalshL2 :=
+  let : NormedSpace ℝ Manhattan.WalshL2 := NormedSpace.restrictScalars ℝ ℂ Manhattan.WalshL2
+  let : InnerProductSpace ℝ Manhattan.WalshL2 :=
     InnerProductSpace.rclikeToReal ℂ Manhattan.WalshL2
   have hantitone (f : Manhattan.WalshL2) :
       Antitone fun s : ℝ => ‖LatticeProb.Analysis.operatorSemigroup G s f‖ ^ 2 := by
@@ -533,6 +533,10 @@ private theorem concreteFiberSemigroup_apply_eq_tsum (p : Fin 2 → ℝ) (t : �
         (Manhattan.concreteFiberEnvironment.fiberGenerator p) t f =
       ∑' n : ℕ, (Real.exp (-2 * t) * t ^ n / n.factorial : ℝ) •
         ((fiberTransition p) ^ n) f := by
+  have : SMulCommClass ℝ (Manhattan.WalshL2 →L[ℂ] Manhattan.WalshL2)
+      (Manhattan.WalshL2 →L[ℂ] Manhattan.WalshL2) := ⟨fun r b a => by ext x; simp⟩
+  have : IsScalarTower ℝ (Manhattan.WalshL2 →L[ℂ] Manhattan.WalshL2)
+      (Manhattan.WalshL2 →L[ℂ] Manhattan.WalshL2) := ⟨fun r b a => by ext x; simp⟩
   let Q := fiberTransition p
   let G := Manhattan.concreteFiberEnvironment.fiberGenerator p
   have hG : G = Q - (2 : ℂ) • ContinuousLinearMap.id ℂ Manhattan.WalshL2 :=
@@ -550,7 +554,7 @@ private theorem concreteFiberSemigroup_apply_eq_tsum (p : Fin 2 → ℝ) (t : �
     exact (Commute.one_left (t • Q)).smul_left (-2 * t)
   have hexp : NormedSpace.exp (t • G) =
       (Real.exp (-2 * t)) • NormedSpace.exp (t • Q) := by
-    letI : NormedAlgebra ℚ (Manhattan.WalshL2 →L[ℂ] Manhattan.WalshL2) :=
+    let : NormedAlgebra ℚ (Manhattan.WalshL2 →L[ℂ] Manhattan.WalshL2) :=
       NormedAlgebra.restrictScalars ℚ ℂ _
     rw [hsplit, NormedSpace.exp_add_of_commute hcomm]
     have hscalar : NormedSpace.exp
@@ -598,6 +602,10 @@ private theorem summable_concreteFiberSemigroup_series (p : Fin 2 → ℝ) (t : 
     (f : Manhattan.WalshL2) :
     Summable fun n : ℕ => (Real.exp (-2 * t) * t ^ n / n.factorial : ℝ) •
       ((fiberTransition p) ^ n) f := by
+  have : SMulCommClass ℝ (Manhattan.WalshL2 →L[ℂ] Manhattan.WalshL2)
+      (Manhattan.WalshL2 →L[ℂ] Manhattan.WalshL2) := ⟨fun r b a => by ext x; simp⟩
+  have : IsScalarTower ℝ (Manhattan.WalshL2 →L[ℂ] Manhattan.WalshL2)
+      (Manhattan.WalshL2 →L[ℂ] Manhattan.WalshL2) := ⟨fun r b a => by ext x; simp⟩
   let Q := fiberTransition p
   have hops : Summable fun n : ℕ => ((n.factorial : ℝ)⁻¹ • (t • Q) ^ n) := by
     exact NormedSpace.expSeries_summable' (𝕂 := ℝ) (t • Q)
@@ -808,7 +816,7 @@ private theorem torusIntegral_character (m : ℤ) :
       field_simp
       norm_num
     · positivity
-  · rw [if_neg hm, Manhattan.Estimates.torusIntegral, Manhattan.Estimates.torus]
+  · rw [ite_eq_right hm, Manhattan.Estimates.torusIntegral, Manhattan.Estimates.torus]
     rw [← intervalIntegral.integral_of_le (by linarith [Real.pi_pos] : -Real.pi ≤ Real.pi)]
     have hc : Complex.I * (m : ℂ) ≠ 0 := mul_ne_zero Complex.I_ne_zero (Int.cast_ne_zero.mpr hm)
     have hinterval :
@@ -866,10 +874,10 @@ private theorem torusIntegral_sitePhase (z : Manhattan.Site) :
     simp_rw [hsplit p₁]
     rw [torusIntegral_const_mul, torusIntegral_character]]
   by_cases hz₂ : z₂ = 0
-  · rw [if_pos hz₂]
+  · rw [ite_eq_left hz₂]
     simp only [mul_one, torusIntegral_character]
     by_cases hz₁ : z₁ = 0 <;> simp [hz₁, hz₂]
-  · rw [if_neg hz₂]
+  · rw [ite_eq_right hz₂]
     simp [hz₂, Manhattan.Estimates.torusIntegral]
 
 private theorem torusIntegral_integral_swap
@@ -920,7 +928,7 @@ private theorem torusIntegral_inner_pathVector {n : ℕ}
         inner ℂ (Manhattan.walshL2 ∅) (pathVector ![p₁, p₂] path))) =
       ∫ omega, (if Manhattan.followPath omega 0 (List.ofFn path) = 0
         then (1 : ℂ) else 0) ∂Manhattan.environmentLaw := by
-  letI : IsFiniteMeasure (volume.restrict Manhattan.Estimates.torus) := ⟨by
+  let : IsFiniteMeasure (volume.restrict Manhattan.Estimates.torus) := ⟨by
     rw [Measure.restrict_apply_univ, Manhattan.Estimates.torus]
     exact measure_Ioc_lt_top⟩
   let F : ℝ → ℝ → Manhattan.Environment → ℂ := fun p₁ p₂ omega =>

@@ -70,7 +70,7 @@ theorem sum_walshOrdered_comp_perm {n : ℕ} (d : DegreeCoefficient n)
       else 0 := by
   classical
   by_cases ht : Function.Injective t
-  · rw [dif_pos ht]
+  · rw [dite_eq_left ht]
     set S : WalshDegreeIndex n :=
       ⟨Finset.univ.image t, by rw [Finset.card_image_of_injective _ ht, Finset.card_fin]⟩
       with hS
@@ -94,7 +94,7 @@ theorem sum_walshOrdered_comp_perm {n : ℕ} (d : DegreeCoefficient n)
       exact Equiv.ext fun a => ht (congrFun h1 a)
     · intro h
       exact absurd (Finset.mem_univ π₀) h
-  · rw [dif_neg ht]
+  · rw [dite_eq_right ht]
     refine Finset.sum_eq_zero fun π _ => walshOrdered_apply_of_notMem_degreeRange n d ?_
     rintro ⟨S', hS'⟩
     apply ht
@@ -116,8 +116,8 @@ theorem symCoeff_apply (n : ℕ) (F : WalshL2) (t : Fin n → LineIndex) :
     rfl
   rw [hsum, sum_walshOrdered_comp_perm]
   by_cases ht : Function.Injective t
-  · rw [dif_pos ht, if_pos ht, walshSectorAnalysis_apply]
-  · rw [dif_neg ht, if_neg ht, mul_zero]
+  · rw [dite_eq_left ht, ite_eq_left ht, walshSectorAnalysis_apply]
+  · rw [dite_eq_right ht, ite_eq_right ht, mul_zero]
 
 /-- The symmetric coefficient is supported on distinct line indices. -/
 theorem offDiagonalProjection_symCoeff (n : ℕ) (F : WalshL2) :
@@ -180,12 +180,12 @@ theorem insertLine_apply (n : ℕ) (r : Fin (n + 1)) (i : Fin 2) (c : OrderedCoe
     (u : Fin (n + 1) → LineIndex) :
     insertLine n r i c u = if u r = originLine i then c (Fin.removeNth r u) else 0 := by
   by_cases hu : u r = originLine i
-  · rw [if_pos hu]
+  · rw [ite_eq_left hu]
     have hu' : u = insertLineIndex n r i (Fin.removeNth r u) := by
       rw [insertLineIndex, ← hu, Fin.insertNth_self_removeNth]
     conv_lhs => rw [hu']
     rw [insertLine_apply_image]
-  · rw [if_neg hu, insertLine_apply_of_notMem n r i c u hu]
+  · rw [ite_eq_right hu, insertLine_apply_of_notMem n r i c u hu]
 
 theorem rawRaise_apply (n : ℕ) (p : Fin 2 → ℝ) (c : OrderedCoefficient n)
     (u : Fin (n + 1) → LineIndex) :
@@ -237,20 +237,20 @@ theorem sum_ite_originLine {n : ℕ} {u : Fin (n + 1) → LineIndex}
       else 0 := by
   classical
   by_cases h : originLine i ∈ Finset.univ.image u
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     set r₀ := Classical.choose (Finset.mem_image.mp h)
     have hr₀ : u r₀ = originLine i := (Classical.choose_spec (Finset.mem_image.mp h)).2
     rw [Finset.sum_eq_single r₀]
-    · rw [if_pos hr₀]
+    · rw [ite_eq_left hr₀]
     · intro r _ hr
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hc
       exact hr (hu (hc.trans hr₀.symm))
     · intro hc
       exact absurd (Finset.mem_univ r₀) hc
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     refine Finset.sum_eq_zero fun r _ => ?_
-    rw [if_neg]
+    rw [ite_eq_right]
     intro hc
     exact h (Finset.mem_image.mpr ⟨r, Finset.mem_univ _, hc⟩)
 
@@ -265,25 +265,25 @@ theorem symCoeff_walshRaise (n : ℕ) (p : Fin 2 → ℝ) (F : WalshL2) :
   funext u
   rw [offDiagonalProjection_apply, symCoeff_apply, offDiagonalProjection_symCoeff]
   by_cases hu : Function.Injective u
-  · rw [if_pos hu, if_pos hu, rawRaise_apply, walshRaise, sum_apply, inner_sum,
+  · rw [ite_eq_left hu, ite_eq_left hu, rawRaise_apply, walshRaise, sum_apply, inner_sum,
       Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [inner_walshL2_walshRaiseDir, sum_ite_originLine hu i]
     by_cases hi : originLine i ∈ Finset.univ.image u
-    · rw [if_pos hi, dif_pos hi]
+    · rw [ite_eq_left hi, dite_eq_left hi]
       set r₀ := Classical.choose (Finset.mem_image.mp hi)
       have hr₀ : u r₀ = originLine i := (Classical.choose_spec (Finset.mem_image.mp hi)).2
       have hv := injective_removeNth hu r₀
       have himage := image_removeNth hu r₀
       rw [hr₀] at himage
       rw [orderedRaiseShift_apply, symCoeff_apply, symCoeff_apply,
-        if_pos ((injective_tupleTranslate_iff n _ _).mpr hv),
-        if_pos ((injective_tupleTranslate_iff n _ _).mpr hv),
+        ite_eq_left ((injective_tupleTranslate_iff n _ _).mpr hv),
+        ite_eq_left ((injective_tupleTranslate_iff n _ _).mpr hv),
         image_tupleTranslate, image_tupleTranslate, himage, Nat.factorial_succ]
       push_cast
       field_simp
-    · rw [if_neg hi, dif_neg hi, mul_zero, mul_zero]
-  · rw [if_neg hu, if_neg hu]
+    · rw [ite_eq_right hi, dite_eq_right hi, mul_zero, mul_zero]
+  · rw [ite_eq_right hu, ite_eq_right hu]
 
 /-! ### `eq:raise` on the line-frequency side -/
 

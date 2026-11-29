@@ -389,7 +389,7 @@ theorem betaIntegralBound_proved {q : Parameters} (hq : q.Admissible)
       correctionSigma_measurable_right 40 q a r
     dsimp [g]
     exact (hB.add hsigma).inv
-  letI : IsFiniteMeasure (volume.restrict torus) := ⟨by
+  let : IsFiniteMeasure (volume.restrict torus) := ⟨by
     rw [Measure.restrict_apply_univ, torus]
     exact measure_Ioc_lt_top⟩
   have hgProved : Integrable g (volume.restrict torus) := by

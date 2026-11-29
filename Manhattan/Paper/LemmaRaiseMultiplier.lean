@@ -160,7 +160,7 @@ theorem freqMultiplier_apply (n : ℕ) (p : Fin 2 → ℝ) (m : C(UnitAddTorus (
   rw [← freqEval_apply n σ, freqMultiplier, sum_apply, map_sum]
   simp only [ContinuousLinearMap.comp_apply, freqEval_apply,
     lp.singleContinuousLinearMap_apply, lp.single_apply]
-  rw [Finset.sum_pi_single, if_pos (Finset.mem_univ σ)]
+  rw [Finset.sum_pi_single, ite_eq_left (Finset.mem_univ σ)]
   rfl
 
 theorem freqMultiplier_add (n : ℕ) (p : Fin 2 → ℝ) (m m' : C(UnitAddTorus (Fin 2), ℂ)) :

@@ -71,7 +71,7 @@ theorem witness_bridge_strict :
   have hcorr : Operator.correctedMajorant (1 / 4) 1 ![Real.pi, Real.pi]
       = 1 / Real.pi ^ 2 := by
     unfold Operator.correctedMajorant
-    rw [if_neg (by rw [hmax]; exact hpi.ne'), hmax, hfscale, Real.one_rpow, mul_one]
+    rw [ite_eq_right (by rw [hmax]; exact hpi.ne'), hmax, hfscale, Real.one_rpow, mul_one]
   rw [Operator.frequencyMajorant, hv4, hdrift, hcorr]
   refine lt_min ?_ ?_
   · rw [div_lt_div_iff₀ (by nlinarith) (by norm_num)]

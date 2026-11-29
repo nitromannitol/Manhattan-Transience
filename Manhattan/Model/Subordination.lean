@@ -29,7 +29,8 @@ noncomputable def rateTwoPoissonWeight (t : ℝ) (n : ℕ) : ℝ≥0∞ :=
 theorem rateTwoPoissonWeight_of_nonneg {t : ℝ} (ht : 0 ≤ t) (n : ℕ) :
     rateTwoPoissonWeight t n =
       ENNReal.ofReal (Real.exp (-(2 * t)) * (2 * t) ^ n / n.factorial) := by
-  rw [rateTwoPoissonWeight, dif_pos ht, poissonMeasure_singleton]
+  rw [rateTwoPoissonWeight, dite_eq_left ht]
+  refine (poissonMeasure_singleton _ _).trans ?_
   rfl
 
 theorem rateTwoPoissonWeight_of_neg {t : ℝ} (ht : t < 0) (n : ℕ) :

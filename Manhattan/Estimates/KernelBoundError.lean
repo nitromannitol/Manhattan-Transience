@@ -87,9 +87,9 @@ theorem mem_correctionInterval_iff' {q : Parameters} {a t beta alpha : ℝ}
       -q.rho ≤ alpha ∧ alpha ≤ -(4 * q.K * (t + q.delta a + |beta|)) := by
   by_cases hcond : t ∈ q.supportInterval a ∧
       t + q.delta a + |beta| ≤ q.rho / (8 * q.K)
-  · rw [correctionInterval, if_pos hcond] at hmem
+  · rw [correctionInterval, ite_eq_left hcond] at hmem
     exact ⟨hcond, hmem.1, by linarith [hmem.2]⟩
-  · rw [correctionInterval, if_neg hcond] at hmem
+  · rw [correctionInterval, ite_eq_right hcond] at hmem
     exact absurd hmem (Set.notMem_empty alpha)
 
 /-- Equation `(support)` of `manuscript.tex:1358-1366`: on the support of the
@@ -167,7 +167,7 @@ theorem correctionSigma_lower {q : Parameters} (hq : q.Admissible) {a t beta : �
   -- the interval is the explicit `Icc`
   have hJ : correctionInterval q a t beta =
       Set.Icc (-q.rho) (-4 * q.K * (t + q.delta a + |beta|)) := by
-    rw [correctionInterval, if_pos hcond]
+    rw [correctionInterval, ite_eq_left hcond]
   have hhalf : 4 * q.K * (t + q.delta a + |beta|) ≤ q.rho / 2 := by
     have := hcond.2
     have h8 : (0 : ℝ) < 8 * q.K := by linarith
@@ -224,11 +224,11 @@ theorem correctionSigma_lower {q : Parameters} (hq : q.Admissible) {a t beta : �
         f alpha := by
     intro alpha
     by_cases hx : alpha ∈ Set.Icc (-q.rho) (-(q.rho / 2))
-    · rw [if_pos hx, hfdef]
+    · rw [ite_eq_left hx, hfdef]
       dsimp only
-      rw [if_pos (hsub hx)]
+      rw [ite_eq_left (hsub hx)]
       exact inv_anti₀ (hMpos alpha) (multiplier_le_360 hlam1 _)
-    · rw [if_neg hx]
+    · rw [ite_eq_right hx]
       exact hfnn alpha
   have hmono := torusIntegral_mono' (f := fun alpha =>
       if alpha ∈ Set.Icc (-q.rho) (-(q.rho / 2)) then (360 : ℝ)⁻¹ else 0)
@@ -623,9 +623,9 @@ theorem errorU_integrand_le {q : Parameters} (hq : q.Admissible)
       have hRHS : errorKernel q a p₂ s beta t * errorPhi q a t beta =
           Real.sin beta ^ 2 * correctionV 40 q a t beta / s ^ 2 := by
         unfold errorKernel errorPhi
-        rw [if_pos hmem]
+        rw [ite_eq_left hmem]
         field_simp
-      rw [hRHS, if_pos hmem]
+      rw [hRHS, ite_eq_left hmem]
       calc (Real.sqrt (mixedHMinusWeight q (-s) beta) * Real.sin beta ^ 2) *
             (correctionV 40 q a t beta *
               (multiplier 40 q (mixedTotalFrequency beta (-s + t - p₂)))⁻¹)
@@ -636,9 +636,9 @@ theorem errorU_integrand_le {q : Parameters} (hq : q.Admissible)
         _ ≤ (Real.sin beta ^ 2 * correctionV 40 q a t beta) * (s ^ 2)⁻¹ :=
               mul_le_mul_of_nonneg_left hfrac hnn
         _ = Real.sin beta ^ 2 * correctionV 40 q a t beta / s ^ 2 := by ring
-  · rw [if_neg hmem, mul_zero]
+  · rw [ite_eq_right hmem, mul_zero]
     unfold errorKernel
-    rw [if_neg hmem, zero_mul]
+    rw [ite_eq_right hmem, zero_mul]
 
 theorem sqrt_weight_mul_errorU_le {q : Parameters} (hq : q.Admissible)
     {a p₂ s beta : ℝ} (ha : 0 ≤ a) (hp₂ : |p₂| ≤ a) (hs : 0 < s)
@@ -705,7 +705,7 @@ theorem errorKernel_sq_integral_le {q : Parameters} (hq : q.Admissible)
       intro t
       by_cases hmem : -s + t - p₂ ∈ correctionInterval q a t beta
       · have hmem' : t ∈ {t : ℝ | -s + t - p₂ ∈ correctionInterval q a t beta} := hmem
-        rw [if_pos hmem']
+        rw [ite_eq_left hmem']
         obtain ⟨hcond, -, -⟩ := errorIntegrand_support hq ha hp₂ hmem
         have hσnn : 0 ≤ correctionSigma 40 q a t beta :=
           correctionSigma_nonneg (by norm_num) hq.1 a t beta
@@ -714,7 +714,7 @@ theorem errorKernel_sq_integral_le {q : Parameters} (hq : q.Admissible)
         have hlow : sigmaLowerConstant q * Real.sin beta ^ 2 ≤
             correctionSigma 40 q a t beta := correctionSigma_lower hq hcond
         unfold errorKernel
-        rw [if_pos hmem, div_pow, mul_pow, hσsq]
+        rw [ite_eq_left hmem, div_pow, mul_pow, hσsq]
         by_cases hsin : Real.sin beta = 0
         · rw [hM₀]
           simp [hsin]
@@ -724,9 +724,9 @@ theorem errorKernel_sq_integral_le {q : Parameters} (hq : q.Admissible)
             div_le_div_iff₀ (by positivity) (by positivity)]
           nlinarith [mul_le_mul_of_nonneg_left hlow (mul_nonneg hX.le hs4.le)]
       · have hmem' : t ∉ {t : ℝ | -s + t - p₂ ∈ correctionInterval q a t beta} := hmem
-        rw [if_neg hmem']
+        rw [ite_eq_right hmem']
         unfold errorKernel
-        rw [if_neg hmem]
+        rw [ite_eq_right hmem]
         norm_num
     have hint : Integrable
         (fun t : ℝ => if t ∈ {t : ℝ |
@@ -757,13 +757,13 @@ theorem errorKernel_sq_integral_le {q : Parameters} (hq : q.Admissible)
           torusIntegral_indicator_const_le hset hsub (by positivity) hM₀nn
       _ = errorSMajorant q beta s := by
           unfold errorSMajorant
-          rw [if_pos hA, hM₀]
+          rw [ite_eq_left hA, hM₀]
           field_simp
           ring
   · have hzero : ∀ t : ℝ, errorKernel q a p₂ s beta t = 0 := by
       intro t
       unfold errorKernel
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hmem
       obtain ⟨hcond, hsupp, -⟩ := errorIntegrand_support hq ha hp₂ hmem
       have hdelta : 0 < q.delta a := delta_pos hq ha
@@ -940,7 +940,7 @@ theorem errorHMinusSq_inner_le {q : Parameters} (hq : q.Admissible)
         errorSMajorant q beta s * E := by
       intro s hstorus
       by_cases hs : 0 < s
-      · rw [if_pos hs]
+      · rw [ite_eq_left hs]
         have hspi : s ≤ Real.pi := hstorus.2
         have hRsq : Real.sqrt (mixedHMinusWeight q (-s) beta) ^ 2 =
             mixedHMinusWeight q (-s) beta := Real.sq_sqrt (hmwnn s)
@@ -966,7 +966,7 @@ theorem errorHMinusSq_inner_le {q : Parameters} (hq : q.Admissible)
           (errorKernel_sq_integral_le hq ha hp₂ hs) (le_of_eq hEphi) hEnn
         rw [hprod]
         linarith
-      · rw [if_neg hs]
+      · rw [ite_eq_right hs]
         exact mul_nonneg (errorSMajorant_nonneg hq beta s) hEnn
     calc torusIntegral (fun s : ℝ =>
           if 0 < s then

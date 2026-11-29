@@ -110,7 +110,7 @@ theorem inner_walshL2_type112WalshSynthesis
       rw [type112WalshSynthesis_single, one_smul]
     rw [← hone, type112WalshSynthesis.inner_map_map, lp.inner_single_left]
     simp [type112CoefficientAt, hS, T]
-  · rw [type112CoefficientAt, dif_neg hS]
+  · rw [type112CoefficientAt, dite_eq_right hS]
     have hs : HasSum (fun T : Type112Index => c T • walshL2 T.1)
         (type112WalshSynthesis c) := by
       simpa only [type112WalshSynthesis, type112WalshFamily,
@@ -122,7 +122,7 @@ theorem inner_walshL2_type112WalshSynthesis
     apply HasSum.congr_fun hz
     intro T
     simp only [innerSL_apply_apply, inner_smul_right, inner_walshL2]
-    rw [if_neg]
+    rw [ite_eq_right]
     · simp
     · intro hST
       apply hS

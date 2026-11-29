@@ -233,9 +233,9 @@ theorem dk_succ_right (ω : Environment) (n : ℕ) (x y : Site) :
     rw [tsum_eq_single (directedNeighbor (flipEnv ω) y i) ?_]
     · have hy : directedNeighbor ω (directedNeighbor (flipEnv ω) y i) i = y := by
         simpa using (stepEquiv ω i).apply_symm_apply y
-      rw [if_pos hy, mul_one]
+      rw [ite_eq_left hy, mul_one]
     · intro z hz
-      rw [if_neg, mul_zero]
+      rw [ite_eq_right, mul_zero]
       intro hcon
       apply hz
       have := (stepEquiv ω i).symm_apply_apply z

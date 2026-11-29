@@ -84,7 +84,7 @@ theorem ergodicLaw_range : ergodicLaw (Set.range altEnv) = 1 := by
   classical
   rw [ergodicLaw_apply, sum_signPair]
   simp only [Set.indicator_apply, Set.mem_range, Pi.one_apply]
-  rw [if_pos ⟨_, rfl⟩, if_pos ⟨_, rfl⟩, if_pos ⟨_, rfl⟩, if_pos ⟨_, rfl⟩,
+  rw [ite_eq_left ⟨_, rfl⟩, ite_eq_left ⟨_, rfl⟩, ite_eq_left ⟨_, rfl⟩, ite_eq_left ⟨_, rfl⟩,
     show (1 : ℝ≥0∞) + 1 + (1 + 1) = 4 by norm_num]
   exact four_inv_mul_four
 
@@ -127,9 +127,9 @@ theorem ergodicLaw_marginal (l : LineIndex) (o : Orientation) :
   obtain ⟨i, k⟩ := l
   rw [ergodicLaw_apply, sum_signPair]
   by_cases hk : k % 2 = 0 <;> cases i <;> cases o <;>
-    simp only [Set.mem_setOf_eq, Set.indicator_apply, altEnv_horizontal, altEnv_vertical,
-      parityShift, hk, if_false, flipOrientation, Pi.one_apply, reduceCtorEq,
-      if_pos, add_zero, zero_add] <;>
+    simp only [Set.mem_ofPred_eq, Set.indicator_apply, altEnv_horizontal, altEnv_vertical,
+      parityShift, hk, ite_false, flipOrientation, Pi.one_apply, reduceCtorEq,
+      ite_eq_left, add_zero, zero_add] <;>
     rw [show (1 : ℝ≥0∞) + 1 = 2 by norm_num] <;>
     exact four_inv_mul_two
 
@@ -171,13 +171,13 @@ theorem ergodicLaw_eq_zero_or_one_of_ae_invariant (s : Set Environment)
       rw [ergodicLaw_singleton, hinv] at hle
       exact absurd (le_antisymm hle zero_le) (by norm_num)
     rw [ergodicLaw_apply, sum_signPair]
-    simp only [Set.indicator_apply, hall, if_pos, Pi.one_apply]
+    simp only [Set.indicator_apply, hall, ite_eq_left, Pi.one_apply]
     rw [show (1 : ℝ≥0∞) + 1 + (1 + 1) = 4 by norm_num]
     exact four_inv_mul_four
   · left
     push Not at hmem
     rw [ergodicLaw_apply, sum_signPair]
-    simp only [Set.indicator_apply, hmem, if_neg, not_false_iff]
+    simp only [Set.indicator_apply, hmem, ite_eq_right, not_false_iff]
     simp
 
 /-- Part (iii) for strictly invariant sets. -/
@@ -218,7 +218,7 @@ theorem not_ergodic_even_sublattice :
   · rw [ergodicLaw_apply, sum_signPair]
     simp only [Set.indicator_apply, Set.mem_union, Set.mem_singleton_iff, Pi.one_apply,
       altEnv_eq_iff, Prod.mk.injEq, reduceCtorEq, false_and, and_false, or_false,
-      if_false, if_true, and_self, or_true, zero_add, add_zero]
+      ite_false, ite_true, and_self, or_true, zero_add, add_zero]
     rw [show (1 : ℝ≥0∞) + 1 = 2 by norm_num]
     exact four_inv_mul_two
 

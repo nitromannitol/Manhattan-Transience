@@ -191,14 +191,14 @@ theorem orthonormal_orderedFreqFamily (n : ℕ) :
       (tupleCoord t) (tupleCoord u)
     rw [hmF]
     by_cases hcoord : tupleCoord t = tupleCoord u
-    · rw [if_pos hcoord, if_pos (tuple_ext hpat hcoord)]
-    · rw [if_neg hcoord, if_neg]
+    · rw [ite_eq_left hcoord, ite_eq_left (tuple_ext hpat hcoord)]
+    · rw [ite_eq_right hcoord, ite_eq_right]
       intro htu
       exact hcoord (by rw [htu])
   · rw [show (lp.single 2 (tuplePattern u) (mFourierLp 2 (tupleCoord u)) :
         LineFreqL2 n) (tuplePattern t) = 0 from
       lp.single_apply_ne 2 _ _ hpat]
-    rw [inner_zero_right, if_neg]
+    rw [inner_zero_right, ite_eq_right]
     intro htu
     exact hpat (by rw [htu])
 
@@ -290,7 +290,7 @@ private theorem l2CongrLeft_single {I J : Type*} [DecidableEq I] [DecidableEq J]
   by_cases hj : j = e i
   · subst hj
     simp
-  · rw [if_neg hj, if_neg]
+  · rw [ite_eq_right hj, ite_eq_right]
     intro hji
     exact hj (by rw [← hji, Equiv.apply_symm_apply])
 
@@ -423,7 +423,8 @@ def charMul (n : ℕ) (m : Fin n → ℤ) :
     show ‖(memLp_charMul m f).toLp _‖ = ‖f‖
     rw [Lp.norm_toLp, Lp.norm_def]
     congr 1
-    refine le_antisymm (eLpNorm_mono_ae ?_) (eLpNorm_mono_ae ?_)
+    refine le_antisymm (eLpNorm_mono_ae (memLp_charMul m f).aestronglyMeasurable ?_)
+      (eLpNorm_mono_ae (Lp.aestronglyMeasurable f) ?_)
     · filter_upwards with t
       rw [norm_mul, norm_mFourier_apply, one_mul]
     · filter_upwards with t
@@ -1074,7 +1075,7 @@ private theorem offDiagonal_norm_le {n : ℕ} (c : OrderedCoefficient n)
       ‖c t‖ ^ ENNReal.toReal 2 := by
   by_cases h : Function.Injective t
   · simp [h]
-  · simp only [h, if_false, norm_zero,
+  · simp only [h, ite_false, norm_zero,
       Real.zero_rpow (by norm_num : ENNReal.toReal 2 ≠ 0)]
     positivity
 
@@ -1167,8 +1168,8 @@ theorem orderedTranslate_comm_offDiagonalProjection (n : ℕ) (x : Operator.Latt
     if Function.Injective ((tupleTranslate n x).symm t) then
       c ((tupleTranslate n x).symm t) else 0
   by_cases h : Function.Injective t
-  · rw [if_pos h, if_pos (hinj.mpr h)]
-  · rw [if_neg h, if_neg (fun hc => h (hinj.mp hc))]
+  · rw [ite_eq_left h, ite_eq_left (hinj.mpr h)]
+  · rw [ite_eq_right h, ite_eq_right (fun hc => h (hinj.mp hc))]
 
 /-- The symmetric part in the ordered picture. -/
 def orderedFiberS (n : ℕ) (p : Fin 2 → ℝ) :

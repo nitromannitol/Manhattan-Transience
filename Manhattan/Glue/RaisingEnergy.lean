@@ -390,10 +390,10 @@ theorem orderedFourier_insertLine_apply (n : ℕ) (r : Fin (n + 1)) (i : Fin 2)
     intro t
     rw [insertLine_single, orderedFourier_single, one_smul, orderedFreqFamily]
     by_cases hσt : σ = tuplePattern (insertLineIndex n r i t)
-    · rw [if_pos hσt, hσt, lp.single_apply_self]
-    · rw [if_neg hσt, lp.single_apply_ne _ _ _ hσt]
+    · rw [ite_eq_left hσt, hσt, lp.single_apply_self]
+    · rw [ite_eq_right hσt, lp.single_apply_ne _ _ _ hσt]
   by_cases hσ : σ r = finAxis i
-  · rw [if_pos hσ]
+  · rw [ite_eq_left hσ]
     refine l2_ext'
       ((freqEval (n + 1) σ).comp
         ((orderedFourier (n + 1)).toContinuousLinearMap.comp (insertLine n r i)))
@@ -408,20 +408,20 @@ theorem orderedFourier_insertLine_apply (n : ℕ) (r : Fin (n + 1)) (i : Fin 2)
     · have hσeq : σ = tuplePattern (insertLineIndex n r i t) := by
         rw [hpat t, ← hrt, ← hσ]
         exact (Fin.insertNth_self_removeNth r σ).symm
-      rw [if_pos hσeq, hrt, lp.single_apply_self, hcoord t, torusRemove_mFourierLp]
+      rw [ite_eq_left hσeq, hrt, lp.single_apply_self, hcoord t, torusRemove_mFourierLp]
     · have hσne : σ ≠ tuplePattern (insertLineIndex n r i t) := by
         intro hc
         apply hrt
         rw [hc, hpat t, Fin.removeNth_insertNth]
-      rw [if_neg hσne, lp.single_apply_ne _ _ _ hrt, map_zero]
-  · rw [if_neg hσ]
+      rw [ite_eq_right hσne, lp.single_apply_ne _ _ _ hrt, map_zero]
+  · rw [ite_eq_right hσ]
     refine l2_ext'
       ((freqEval (n + 1) σ).comp
         ((orderedFourier (n + 1)).toContinuousLinearMap.comp (insertLine n r i)))
       0 ?_ h
     intro t
     change (orderedFourier (n + 1) (insertLine n r i (lp.single 2 t (1 : ℂ)))) σ = 0
-    rw [hsingle t, if_neg]
+    rw [hsingle t, ite_eq_right]
     intro hc
     apply hσ
     rw [hc, hpat t, Fin.insertNth_apply_same]
@@ -540,7 +540,7 @@ theorem tsum_integral_inv_symbolWeight_insertLine (n : ℕ) {lam : ℝ} (hlam : 
     have hσr : (Fin.insertNth (α := fun _ => Axis) r a σ) r = a := Fin.insertNth_apply_same _ _ _
     have hzero' : (orderedFourier (n + 1) (insertLine n r i h))
         (Fin.insertNth (α := fun _ => Axis) r a σ) = 0 := by
-      rw [orderedFourier_insertLine_apply, if_neg]
+      rw [orderedFourier_insertLine_apply, ite_eq_right]
       rw [hσr]
       exact ha
     rw [hG]
@@ -553,7 +553,7 @@ theorem tsum_integral_inv_symbolWeight_insertLine (n : ℕ) {lam : ℝ} (hlam : 
   have hval : (orderedFourier (n + 1) (insertLine n r i h))
       (Fin.insertNth (α := fun _ => Axis) r (finAxis i) σ)
       = torusRemove n r ((orderedFourier n h) σ) := by
-    rw [orderedFourier_insertLine_apply, if_pos (by rw [hσr]), Fin.removeNth_insertNth]
+    rw [orderedFourier_insertLine_apply, ite_eq_left (by rw [hσr]), Fin.removeNth_insertNth]
   rw [hG]
   simp only [hval]
   exact integral_insertNth_energy n hlam p i r σ ((orderedFourier n h) σ)

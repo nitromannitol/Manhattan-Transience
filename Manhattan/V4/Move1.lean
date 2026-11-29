@@ -117,7 +117,7 @@ theorem inner_empty_residual_shifted (p : Fin 2 → ℝ) {phi : ℝ → ℝ}
     linear_combination (-(Complex.sin (p 0 : ℂ) *
       ((Estimates.torusIntegral phi : ℝ) : ℂ))) * hI
   rw [unnormalizedResidual, inner_sub_right, inner_smul_right, Manhattan.inner_walshL2,
-    if_pos rfl, map_add, inner_add_right, hf1, hk3]
+    ite_eq_left rfl, map_add, inner_add_right, hf1, hk3]
   push_cast
   ring
 

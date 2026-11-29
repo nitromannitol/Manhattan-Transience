@@ -286,8 +286,8 @@ theorem torusIntegral₂_character_comp_mixedAlpha (p₂ : ℝ) (m₀ m₁ : ℤ
   rw [houter, torusIntegral_mul_const, torusIntegral_intCharacter']
   by_cases hm : m₀ = m₁
   · subst hm
-    rw [if_pos rfl, if_pos (by omega : -m₀ + m₀ = 0), one_mul]
-  · rw [if_neg hm, if_neg (by omega : ¬(-m₀ + m₁ = 0)), zero_mul]
+    rw [ite_eq_left rfl, ite_eq_left (by omega : -m₀ + m₀ = 0), one_mul]
+  · rw [ite_eq_right hm, ite_eq_right (by omega : ¬(-m₀ + m₁ = 0)), zero_mul]
 
 /-- Character orthogonality.  A two-row frequency coefficient that depends on
 the two row frequencies only through `alpha` has vanishing Walsh coefficient
@@ -299,7 +299,7 @@ theorem twoRowFourierCoefficient_comp_mixedAlpha (p₂ : ℝ) (G : ℝ → ℂ)
   rw [twoRowFourierCoefficient,
     torusIntegral₂_character_comp_mixedAlpha p₂ (type11RawIndex T 0)
       (type11RawIndex T 1) G hG,
-    if_neg (type11RawIndex_ne T)]
+    ite_eq_right (type11RawIndex_ne T)]
 
 /-! ## Closure properties of the bounded measurable classes -/
 
@@ -1284,7 +1284,7 @@ theorem rawFourierCoefficient_diagonalRawCarrier (p₂ : ℝ) (ell : ℝ → ℝ
     ring
   rw [hstep, torusIntegral₂_character_comp_mixedAlpha p₂ (n 0) (n 1) G hGper]
   by_cases hn : n 0 = n 1
-  · rw [if_pos hn, if_pos hn]
+  · rw [ite_eq_left hn, ite_eq_left hn]
     congr 1
     rw [carrierFourierCoefficient, hG]
     congr 1
@@ -1293,7 +1293,7 @@ theorem rawFourierCoefficient_diagonalRawCarrier (p₂ : ℝ) (ell : ℝ → ℝ
     congr 1
     funext beta
     ring
-  · rw [if_neg hn, if_neg hn]
+  · rw [ite_eq_right hn, ite_eq_right hn]
 
 section RawFourier
 
@@ -1544,7 +1544,7 @@ theorem rawFourierCoefficient_rawOffDiagonalPart {p₂ : ℝ} {k : ℝ → ℝ �
     (rawDiagonalPart p₂ k) (rawDiagonalPart_periodic p₂ hper) n
   rw [hsplit, hcarrier]
   by_cases hn : n 0 = n 1
-  · rw [if_pos hn, if_pos hn,
+  · rw [ite_eq_left hn, ite_eq_left hn,
       carrierFourierCoefficient_rawDiagonalPart hk hper (n 1) (n 2),
       ← mul_assoc, intCharacter_add_index, neg_add_cancel,
       intCharacter_index_zero, one_mul]
@@ -1552,7 +1552,7 @@ theorem rawFourierCoefficient_rawOffDiagonalPart {p₂ : ℝ} {k : ℝ → ℝ �
       funext i
       fin_cases i <;> simp [hn]
     rw [hvec, sub_self]
-  · rw [if_neg hn, if_neg hn, sub_zero]
+  · rw [ite_eq_right hn, ite_eq_right hn, sub_zero]
 
 end RawFourier
 

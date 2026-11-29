@@ -132,7 +132,7 @@ theorem perProfile_eq_logWeight {r0 delta : ℝ} (hr0pi : r0 < Real.pi) {r : ℝ
   have habs : |r| < Real.pi := lt_of_le_of_lt h2 hr0pi
   have hlt := abs_lt.mp habs
   have hrt : r ∈ Estimates.torus := ⟨hlt.1, hlt.2.le⟩
-  rw [perProfile_eq_on_torus r0 delta 1 hrt, profile, if_pos ⟨h1, h2⟩, one_mul]
+  rw [perProfile_eq_on_torus r0 delta 1 hrt, profile, ite_eq_left ⟨h1, h2⟩, one_mul]
 
 theorem integrableOn_perProfile {r0 delta : ℝ} (hsq : 0 < Real.sqrt delta)
     (hle : Real.sqrt delta ≤ r0) (hr01 : r0 < 1) (t : ℝ) :
@@ -201,7 +201,7 @@ theorem Zdelta_le_profileMass {r0 delta : ℝ} (hsq : 0 < Real.sqrt delta)
 
 theorem perProfile_supp_torus {r0 delta t : ℝ} {r : ℝ} (hr : r ∈ Estimates.torus)
     (h : ¬ (Real.sqrt delta ≤ |r| ∧ |r| ≤ r0)) : perProfile r0 delta t r = 0 := by
-  rw [perProfile_eq_on_torus r0 delta t hr, profile, if_neg h]
+  rw [perProfile_eq_on_torus r0 delta t hr, profile, ite_eq_right h]
 
 theorem perProfile_eq_mul_logWeight {r0 delta t : ℝ} (hr0pi : r0 < Real.pi) {r : ℝ}
     (h1 : Real.sqrt delta ≤ |r|) (h2 : |r| ≤ r0) :

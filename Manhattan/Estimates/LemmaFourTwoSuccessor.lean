@@ -163,7 +163,7 @@ private theorem degreeZeroAdjoint_degreeOneCoefficient {q : Parameters} {p₁ : 
   have hcoeff : ∀ r : ℝ, degreeOneCoefficient q p₁ r = z * (base r : ℂ) := by
     intro r
     by_cases hr : r ∈ q.supportInterval |p₁|
-    · simp only [degreeOneCoefficient, base, z, hr, if_pos]
+    · simp only [degreeOneCoefficient, base, z, hr, ite_eq_left]
       rw [Complex.ofReal_inv]
       ring
     · simp [degreeOneCoefficient, base, hr]
@@ -347,7 +347,7 @@ private theorem degreeOneEnergy_le {q : Parameters} (hq : q.Admissible)
         apply (div_le_iff₀ hsinSqPos).2
         nlinarith [dispersion_nonneg p₁, dispersion_nonneg r, hq.1]
       dsimp [e]
-      simp only [degreeOneCoefficient, hr, if_pos, norm_div, norm_mul,
+      simp only [degreeOneCoefficient, hr, ite_eq_left, norm_div, norm_mul,
         norm_neg, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs,
         hsignAbs, one_div, one_mul, inv_pow, sq_abs]
       simpa only [div_eq_mul_inv] using hquotient
@@ -373,7 +373,7 @@ private theorem degreeOneEnergy_le {q : Parameters} (hq : q.Admissible)
     exact mul_nonneg
       (add_nonneg (add_nonneg hq.1.le (dispersion_nonneg p₁)) (dispersion_nonneg r))
       (sq_nonneg _)
-  letI : IsFiniteMeasure (volume.restrict torus) := ⟨by
+  let : IsFiniteMeasure (volume.restrict torus) := ⟨by
     rw [Measure.restrict_apply_univ, torus]
     exact measure_Ioc_lt_top⟩
   have he : Integrable e (volume.restrict torus) := by
@@ -435,7 +435,7 @@ private theorem mixedResidualHMinusSq_eq_radial {q : Parameters}
         ring
   rw [hinner, mixedResidual_eq_indicator hleft hright]
   by_cases hr : r ∈ q.supportInterval |p₁|
-  · simp only [signedSupportIndicator, hr, if_pos, Complex.norm_real,
+  · simp only [signedSupportIndicator, hr, ite_eq_left, Complex.norm_real,
       Real.norm_eq_abs, hsignAbs, one_pow, mul_one]
   · simp [signedSupportIndicator, hr]
 
@@ -706,7 +706,7 @@ private theorem degreeOneCoefficientL2_le {q : Parameters} (hq : q.Admissible)
         (Real.sin r)⁻¹ ^ 2 else 0 := by
     funext r
     by_cases hr : r ∈ q.supportInterval |p₁|
-    · simp only [degreeOneCoefficient, hr, if_pos, norm_div, norm_mul,
+    · simp only [degreeOneCoefficient, hr, ite_eq_left, norm_div, norm_mul,
         norm_neg, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs,
         hsignAbs, one_div, one_mul, inv_pow, sq_abs]
     · simp [degreeOneCoefficient, hr]
@@ -811,7 +811,7 @@ private theorem degreeOneCoefficient_norm_sq {q : Parameters} {p₁ r : ℝ}
     · rw [hsign]
       norm_num
   by_cases hr : r ∈ q.supportInterval |p₁|
-  · simp only [degreeOneCoefficient, hr, if_pos, norm_div, norm_mul,
+  · simp only [degreeOneCoefficient, hr, ite_eq_left, norm_div, norm_mul,
       norm_neg, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs,
       hsignAbs, one_div, one_mul, inv_pow, sq_abs]
   · simp [degreeOneCoefficient, hr]
@@ -829,7 +829,7 @@ private theorem degreeOneCoefficient_norm_sq_bound {q : Parameters} (hq : q.Admi
       4 * (q.K * q.delta |p₁|)⁻¹ ^ 2 := by
   rw [degreeOneCoefficient_norm_sq hsinpNe]
   by_cases hr : r ∈ q.supportInterval |p₁|
-  · rw [if_pos hr]
+  · rw [ite_eq_left hr]
     have hdeltaPos := successor_delta_pos hq (abs_nonneg p₁)
     have hleftPos : 0 < q.K * q.delta |p₁| :=
       mul_pos (by linarith [hq.2.2.1]) hdeltaPos
@@ -862,7 +862,7 @@ private theorem degreeOneCoefficient_norm_sq_bound {q : Parameters} (hq : q.Admi
       exact pow_le_pow_left₀ (inv_nonneg.mpr hsinPos.le) hinvSin 2
     exact hsinSq.trans (mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (inv_nonneg.mpr hrPos.le) hinvR 2) (by norm_num))
-  · rw [if_neg hr]
+  · rw [ite_eq_right hr]
     positivity
 
 private theorem twoRowWeight_measurable (q : Parameters) (p₁ p₂ : ℝ) :
@@ -990,7 +990,7 @@ private theorem twoRowOriginal_integrable {q : Parameters} (hq : q.Admissible)
     {p₁ p₂ : ℝ} (hsinpNe : Real.sin p₁ ≠ 0) :
     Integrable (Function.uncurry (twoRowOriginal q p₁ p₂))
       ((volume.restrict torus).prod (volume.restrict torus)) := by
-  letI : IsFiniteMeasure (volume.restrict torus) := ⟨by
+  let : IsFiniteMeasure (volume.restrict torus) := ⟨by
     rw [Measure.restrict_apply_univ, torus]
     exact measure_Ioc_lt_top⟩
   have hmeas : Measurable (Function.uncurry (twoRowOriginal q p₁ p₂)) := by
@@ -1035,7 +1035,7 @@ private theorem twoRowMajorant_integrable {q : Parameters} (hq : q.Admissible)
     {p₁ p₂ : ℝ} (hsinpNe : Real.sin p₁ ≠ 0) :
     Integrable (Function.uncurry (twoRowMajorant q p₁ p₂))
       ((volume.restrict torus).prod (volume.restrict torus)) := by
-  letI : IsFiniteMeasure (volume.restrict torus) := ⟨by
+  let : IsFiniteMeasure (volume.restrict torus) := ⟨by
     rw [Measure.restrict_apply_univ, torus]
     exact measure_Ioc_lt_top⟩
   have huMeas := degreeOneCoefficient_norm_sq_measurable (q := q) hsinpNe
@@ -1122,7 +1122,7 @@ private theorem twoRowLeft_integrable {q : Parameters} (hq : q.Admissible)
     {p₁ p₂ : ℝ} (hsinpNe : Real.sin p₁ ≠ 0) :
     Integrable (Function.uncurry (twoRowLeft q p₁ p₂))
       ((volume.restrict torus).prod (volume.restrict torus)) := by
-  letI : IsFiniteMeasure (volume.restrict torus) := ⟨by
+  let : IsFiniteMeasure (volume.restrict torus) := ⟨by
     rw [Measure.restrict_apply_univ, torus]
     exact measure_Ioc_lt_top⟩
   have huMeas := degreeOneCoefficient_norm_sq_measurable (q := q) hsinpNe
@@ -1148,7 +1148,7 @@ private theorem twoRowRight_integrable {q : Parameters} (hq : q.Admissible)
     {p₁ p₂ : ℝ} (hsinpNe : Real.sin p₁ ≠ 0) :
     Integrable (Function.uncurry (twoRowRight q p₁ p₂))
       ((volume.restrict torus).prod (volume.restrict torus)) := by
-  letI : IsFiniteMeasure (volume.restrict torus) := ⟨by
+  let : IsFiniteMeasure (volume.restrict torus) := ⟨by
     rw [Measure.restrict_apply_univ, torus]
     exact measure_Ioc_lt_top⟩
   have huMeas := degreeOneCoefficient_norm_sq_measurable (q := q) hsinpNe
@@ -1499,7 +1499,7 @@ theorem lemmaFourTwoIntegralCertificate_proved {q : Parameters} (hq : q.Admissib
     exact hw.mul (degreeOneCoefficient_measurable.norm.pow_const 2)
   have henergyIntegrable : Integrable (degreeOneEnergyIntegrand q p₁)
       (volume.restrict torus) := by
-    letI : IsFiniteMeasure (volume.restrict torus) := ⟨by
+    let : IsFiniteMeasure (volume.restrict torus) := ⟨by
       rw [Measure.restrict_apply_univ, torus]
       exact measure_Ioc_lt_top⟩
     let B : ℝ := 5 * (4 * (q.K * q.delta |p₁|)⁻¹ ^ 2)
@@ -1526,7 +1526,7 @@ theorem lemmaFourTwoIntegralCertificate_proved {q : Parameters} (hq : q.Admissib
     exact hw.mul (hr.norm.pow_const 2)
   have hmixedIntegrable : Integrable (mixedResidualHMinusIntegrand q p₁)
       ((volume.restrict torus).prod (volume.restrict torus)) := by
-    letI : IsFiniteMeasure (volume.restrict torus) := ⟨by
+    let : IsFiniteMeasure (volume.restrict torus) := ⟨by
       rw [Measure.restrict_apply_univ, torus]
       exact measure_Ioc_lt_top⟩
     apply Integrable.of_bound hmixedMeasurable.aestronglyMeasurable q.lambda⁻¹

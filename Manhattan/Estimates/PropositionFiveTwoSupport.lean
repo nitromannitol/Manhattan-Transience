@@ -84,7 +84,7 @@ theorem propositionFiveTwoIntegralBound_of_betaIntegralBound
   have hpoint : ∀ r : ℝ, g r ≤ majorant r := by
     intro r
     by_cases hr : r ∈ q.supportInterval a
-    · simpa only [g, majorant, if_pos hr, inner, base] using hbeta r hr
+    · simpa only [g, majorant, ite_eq_left hr, inner, base] using hbeta r hr
     · simp [g, majorant, hr]
   have hjointMeasurable : Measurable (fun z : ℝ × ℝ =>
       (correctionB q z.1 z.2 + correctionSigma 40 q a z.1 z.2)⁻¹) := by

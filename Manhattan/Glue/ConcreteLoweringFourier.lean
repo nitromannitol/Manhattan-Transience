@@ -62,7 +62,7 @@ theorem tripleToFinset_isType112 {t : ℤ × ℤ × ℤ} (ht : t.1 ≠ t.2.1) :
 theorem tripleToFinset_strict_injOn :
     Set.InjOn tripleToFinset {t : ℤ × ℤ × ℤ | t.1 < t.2.1} := by
   rintro ⟨a, b, c⟩ ha ⟨x, y, z⟩ hx h
-  simp only [Set.mem_setOf_eq] at ha hx
+  simp only [Set.mem_ofPred_eq] at ha hx
   have h1 : (Axis.horizontal, a) ∈ tripleToFinset (x, y, z) := by
     rw [← h]; simp [tripleToFinset]
   have h2 : (Axis.horizontal, b) ∈ tripleToFinset (x, y, z) := by
@@ -132,7 +132,7 @@ theorem strict_of_mem_support_strictType112Kernel {k : (ℤ × ℤ × ℤ) →�
 theorem strictType112Kernel_apply {k : (ℤ × ℤ × ℤ) →₀ ℂ} {t : ℤ × ℤ × ℤ}
     (ht : t.1 < t.2.1) :
     strictType112Kernel k t = ((Real.sqrt 2 : ℝ) : ℂ) * k t := by
-  rw [strictType112Kernel, Finsupp.filter_apply, if_pos ht]
+  rw [strictType112Kernel, Finsupp.filter_apply, ite_eq_left ht]
   simp
 
 /-- The Finset-indexed degree-three Walsh coefficient of a normalized ordered
@@ -148,7 +148,7 @@ theorem type112FinsetCoefficient_eq_zero_of_not_isType112
     (k : (ℤ × ℤ × ℤ) →₀ ℂ) {S : Finset LineIndex} (hS : ¬ IsType112Index S) :
     type112FinsetCoefficient k S = 0 := by
   rw [type112FinsetCoefficient, mapDomain_apply_eq]
-  refine Finset.sum_eq_zero fun t ht => if_neg fun hts => hS ?_
+  refine Finset.sum_eq_zero fun t ht => ite_eq_right fun hts => hS ?_
   rw [← hts]
   exact tripleToFinset_isType112
     (ne_of_lt (strict_of_mem_support_strictType112Kernel ht))
@@ -159,13 +159,13 @@ theorem type112FinsetCoefficient_apply_strict (k : (ℤ × ℤ × ℤ) →₀ �
       ((Real.sqrt 2 : ℝ) : ℂ) * k t := by
   rw [type112FinsetCoefficient, mapDomain_apply_eq]
   rw [Finset.sum_eq_single t]
-  · rw [if_pos rfl, strictType112Kernel_apply ht]
+  · rw [ite_eq_left rfl, strictType112Kernel_apply ht]
   · intro s hs hst
-    refine if_neg fun hts => hst ?_
+    refine ite_eq_right fun hts => hst ?_
     exact tripleToFinset_strict_injOn
       (strict_of_mem_support_strictType112Kernel hs) ht hts
   · intro hts
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact Finsupp.notMem_support_iff.mp hts
 
 /-- **The derived type-`112` normalization.**  For a kernel symmetric in its
@@ -383,14 +383,14 @@ theorem torusIntegral_lineCharacter (n : ℤ) :
     have hone : (fun x : ℝ => lineCharacter 0 x) = fun _ : ℝ => (1 : ℂ) := by
       funext x
       simp [lineCharacter]
-    rw [if_pos rfl, hone, MeasureTheory.setIntegral_const,
+    rw [ite_eq_left rfl, hone, MeasureTheory.setIntegral_const,
       Real.volume_real_Ioc_of_le hpi, smul_smul]
     norm_num
     have hpine : (Real.pi : ℂ) ≠ 0 := by
       exact_mod_cast Real.pi_ne_zero
     field_simp
     ring
-  · rw [if_neg hn]
+  · rw [ite_eq_right hn]
     have hint : (∫ x in Set.Ioc (-Real.pi) Real.pi, lineCharacter n x) = 0 := by
       rw [← intervalIntegral.integral_of_le hpi]
       have hfun : (fun x : ℝ => lineCharacter n x) =
@@ -530,15 +530,15 @@ theorem mapDomain_filter_apply {α β : Type*} [DecidableEq β] (f : α → β)
     (huniq : ∀ t, P t → f t = f t₀ → t = t₀) :
     Finsupp.mapDomain f (Finsupp.filter P k) (f t₀) = k t₀ := by
   rw [mapDomain_apply_eq, Finset.sum_eq_single t₀]
-  · rw [if_pos rfl, Finsupp.filter_apply, if_pos hP]
+  · rw [ite_eq_left rfl, Finsupp.filter_apply, ite_eq_left hP]
   · intro t ht htne
-    refine if_neg fun hft => htne ?_
+    refine ite_eq_right fun hft => htne ?_
     have hPt : P t := by
       rw [Finsupp.support_filter, Finset.mem_filter] at ht
       exact ht.2
     exact huniq t hPt hft
   · intro hns
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact Finsupp.notMem_support_iff.mp hns
 
 /-- The normalized two-row coefficient of `D₂*` as an ordered kernel. -/
@@ -671,10 +671,10 @@ theorem orderedFreqTwo_mapDomain_twoRowShift (c : ℤ) (k : (ℤ × ℤ × ℤ) 
     Finset.mul_sum]
   refine Finset.sum_congr rfl fun t _ => ?_
   by_cases h : t.2.2 = 0
-  · rw [if_pos h, if_pos h, Finsupp.filter_apply, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h, Finsupp.filter_apply, ite_eq_left h]
     simp only [twoRowShift_fst, twoRowShift_snd, lineCharacter_add]
     ring
-  · rw [if_neg h, if_neg h, mul_zero]
+  · rw [ite_eq_right h, ite_eq_right h, mul_zero]
 
 theorem orderedFreqTwo_mapDomain_mixedShift (c : ℤ) (k : (ℤ × ℤ × ℤ) →₀ ℂ)
     (s u : ℝ) :
@@ -687,10 +687,10 @@ theorem orderedFreqTwo_mapDomain_mixedShift (c : ℤ) (k : (ℤ × ℤ × ℤ) �
     Finset.mul_sum]
   refine Finset.sum_congr rfl fun t _ => ?_
   by_cases h : t.2.1 = 0
-  · rw [if_pos h, if_pos h, Finsupp.filter_apply, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h, Finsupp.filter_apply, ite_eq_left h]
     simp only [mixedShift_fst, mixedShift_snd, lineCharacter_add]
     ring
-  · rw [if_neg h, if_neg h, mul_zero]
+  · rw [ite_eq_right h, ite_eq_right h, mul_zero]
 
 /-- **(D2a).**  In the unshifted line frequencies `s`, `s'` this is the
 manuscript's `-i sin(alpha) ∫ k dm(beta)` with `alpha = p₂ + s + s'`
@@ -886,7 +886,7 @@ theorem mixedPairFinset_injective : Function.Injective mixedPairFinset := by
 theorem rowPairFinset_strict_injOn :
     Set.InjOn rowPairFinset {q : ℤ × ℤ | q.1 < q.2} := by
   rintro ⟨a, b⟩ ha ⟨x, y⟩ hx h
-  simp only [Set.mem_setOf_eq] at ha hx
+  simp only [Set.mem_ofPred_eq] at ha hx
   have h1 : (Axis.horizontal, a) ∈ rowPairFinset (x, y) := by
     rw [← h]; simp [rowPairFinset]
   have h2 : (Axis.horizontal, b) ∈ rowPairFinset (x, y) := by
@@ -913,7 +913,7 @@ def type12FinsetCoefficient (e : (ℤ × ℤ) →₀ ℂ) : WalshCoefficient :=
 
 @[simp] theorem type12FinsetCoefficient_apply (e : (ℤ × ℤ) →₀ ℂ) (q : ℤ × ℤ) :
     type12FinsetCoefficient e (mixedPairFinset q) = e q :=
-  Finsupp.mapDomain_apply mixedPairFinset_injective e q
+  Finsupp.mapDomain_apply_of_injective mixedPairFinset_injective e q
 
 /-- **The type-`12` normalization is one.** -/
 theorem norm_sq_type12Synthesis (e : (ℤ × ℤ) →₀ ℂ) :
@@ -935,7 +935,7 @@ theorem strict_of_mem_support_strictType11Kernel {d : (ℤ × ℤ) →₀ ℂ}
 theorem strictType11Kernel_apply {d : (ℤ × ℤ) →₀ ℂ} {q : ℤ × ℤ}
     (hq : q.1 < q.2) :
     strictType11Kernel d q = ((Real.sqrt 2 : ℝ) : ℂ) * d q := by
-  rw [strictType11Kernel, Finsupp.filter_apply, if_pos hq]
+  rw [strictType11Kernel, Finsupp.filter_apply, ite_eq_left hq]
   simp
 
 theorem support_strictType11Kernel (d : (ℤ × ℤ) →₀ ℂ) :
@@ -955,13 +955,13 @@ theorem type11FinsetCoefficient_apply_strict (d : (ℤ × ℤ) →₀ ℂ) {q : 
     type11FinsetCoefficient d (rowPairFinset q) =
       ((Real.sqrt 2 : ℝ) : ℂ) * d q := by
   rw [type11FinsetCoefficient, mapDomain_apply_eq, Finset.sum_eq_single q]
-  · rw [if_pos rfl, strictType11Kernel_apply hq]
+  · rw [ite_eq_left rfl, strictType11Kernel_apply hq]
   · intro r hr hrq
-    refine if_neg fun hfr => hrq ?_
+    refine ite_eq_right fun hfr => hrq ?_
     exact rowPairFinset_strict_injOn
       (strict_of_mem_support_strictType11Kernel hr) hq hfr
   · intro hns
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact Finsupp.notMem_support_iff.mp hns
 
 theorem type11FinsetCoefficient_apply (d : (ℤ × ℤ) →₀ ℂ)

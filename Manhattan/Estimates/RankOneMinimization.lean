@@ -58,7 +58,7 @@ private theorem rankOneMinimizer_admissible (B : ℝ) (M : ℝ → ℝ) (J : Set
       (fun alpha : ℝ => (M alpha)⁻¹ • c) S := by
     intro alpha ha
     have hMne : M alpha ≠ 0 := (hM alpha ha).ne'
-    simp only [rankOneMinimizer, if_pos ha.1, c]
+    simp only [rankOneMinimizer, ite_eq_left ha.1, c]
     rw [Complex.real_smul, Complex.ofReal_inv]
     change star eta * w / ((M alpha : ℂ) * (B + rankOneSigma eta M J)) =
       ((M alpha)⁻¹ : ℂ) * (star eta * w / (B + rankOneSigma eta M J))
@@ -128,7 +128,7 @@ theorem rankOneMinimizationClaim_proved : RankOneMinimizationClaim := by
       (fun alpha : ℝ => (M alpha)⁻¹ • c) S := by
     intro alpha ha
     have hMne : M alpha ≠ 0 := (hM alpha ha).ne'
-    simp only [rankOneMinimizer, if_pos ha.1, c]
+    simp only [rankOneMinimizer, ite_eq_left ha.1, c]
     rw [Complex.real_smul, Complex.ofReal_inv]
     change star eta * w / ((M alpha : ℂ) * (B + rankOneSigma eta M J)) =
       ((M alpha)⁻¹ : ℂ) * (star eta * w / (B + rankOneSigma eta M J))

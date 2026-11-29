@@ -276,11 +276,11 @@ theorem normalizedFrequencyIntegral_le_radial {f : ℝ × ℝ → ℝ} {φ : ℝ
     refine (hf z h1 h2).trans ?_
     simp only [hg2, hg1, squareRadius]
     rcases le_total |z.2| |z.1| with h | h
-    · rw [max_eq_left h, if_pos h]
+    · rw [max_eq_left h, ite_eq_left h]
       have : 0 ≤ φ |z.2| * (if |z.1| ≤ |z.2| then 1 else 0) := by
         split_ifs <;> simp [hφ0]
       linarith
-    · rw [max_eq_right h, if_pos h]
+    · rw [max_eq_right h, ite_eq_left h]
       have : 0 ≤ φ |z.1| * (if |z.2| ≤ |z.1| then 1 else 0) := by
         split_ifs <;> simp [hφ0]
       linarith
@@ -525,7 +525,7 @@ theorem integral_mul_greenRadial_le {lambda : ℝ} (hlambda : 0 < lambda) (hlamb
         ∫ b in (0:ℝ)..s, b * lambda⁻¹ := by
       refine intervalIntegral.integral_congr_ae (Filter.Eventually.of_forall fun x hx => ?_)
       rw [Set.uIoc_of_le hs.le] at hx
-      rw [greenRadial, if_pos (show x ≤ Real.sqrt lambda from hx.2)]
+      rw [greenRadial, ite_eq_left (show x ≤ Real.sqrt lambda from hx.2)]
     rw [hcongr, intervalIntegral.integral_mul_const, integral_id, hsq]
     field_simp
     ring
@@ -537,7 +537,7 @@ theorem integral_mul_greenRadial_le {lambda : ℝ} (hlambda : 0 < lambda) (hlamb
     rw [Set.uIoc_of_le (by linarith)] at hx
     have hxs : ¬ x ≤ s := not_le.mpr hx.1
     have hxpos : 0 < x := hs.trans hx.1
-    rw [greenRadial, if_neg (show ¬ x ≤ Real.sqrt lambda from hxs)]
+    rw [greenRadial, ite_eq_right (show ¬ x ≤ Real.sqrt lambda from hxs)]
     simp only [hG2]
     split_ifs
     · rw [← mul_div_assoc, mul_div_cancel_left₀ _ hxpos.ne']
@@ -635,13 +635,13 @@ theorem integral_mul_greenRadial_le {lambda : ℝ} (hlambda : 0 < lambda) (hlamb
         ← hlogint (1 / 4) (by norm_num) (by linarith)]
       refine intervalIntegral.integral_congr_ae (Filter.Eventually.of_forall fun x hx => ?_)
       rw [Set.uIoc_of_le (by linarith)] at hx
-      simp only [hG2, if_neg (not_lt.mpr hx.1.le)]
+      simp only [hG2, ite_eq_right (not_lt.mpr hx.1.le)]
     linarith
   · have hout : (∫ x in s..Real.pi, G2 x) = Real.pi ^ 2 / 2 * Real.log (Real.pi / s) := by
       rw [← hlogint s hs (by linarith)]
       refine intervalIntegral.integral_congr_ae (Filter.Eventually.of_forall fun x hx => ?_)
       rw [Set.uIoc_of_le (by linarith)] at hx
-      simp only [hG2, if_neg (not_lt.mpr (hs4.trans hx.1.le))]
+      simp only [hG2, ite_eq_right (not_lt.mpr (hs4.trans hx.1.le))]
     rw [hout]
     have := hlogle s hs4 (by linarith)
     linarith

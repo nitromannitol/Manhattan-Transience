@@ -67,9 +67,9 @@ theorem inner_walshL2_walshSectorComponent (P : Finset LineIndex → Prop)
         {S : Finset LineIndex // P S}) (1 : ℂ)) = Manhattan.walshL2 U := by
       rw [walshSectorSynthesis_single, one_smul]
     rw [walshSectorComponent, ← hone, (walshSectorSynthesis P).inner_map_map,
-      lp.inner_single_left, Manhattan.walshSectorAnalysis_apply, if_pos hU]
+      lp.inner_single_left, Manhattan.walshSectorAnalysis_apply, ite_eq_left hU]
     simp
-  · rw [if_neg hU, walshSectorComponent]
+  · rw [ite_eq_right hU, walshSectorComponent]
     have hs : HasSum (fun T : {S : Finset LineIndex // P S} =>
         Manhattan.walshSectorAnalysis P x T • Manhattan.walshL2 T.1)
         (walshSectorSynthesis P (Manhattan.walshSectorAnalysis P x)) := by
@@ -83,7 +83,7 @@ theorem inner_walshL2_walshSectorComponent (P : Finset LineIndex → Prop)
             (Manhattan.walshSectorAnalysis P x T • Manhattan.walshL2 T.1) = 0 := by
       intro T
       simp only [innerSL_apply_apply, inner_smul_right, Manhattan.inner_walshL2]
-      rw [if_neg (fun hUT : U = T.1 => hU (by rw [hUT]; exact T.2))]
+      rw [ite_eq_right (fun hUT : U = T.1 => hU (by rw [hUT]; exact T.2))]
       simp
     refine hm.unique ?_
     rw [funext hterm]
@@ -139,7 +139,7 @@ theorem inner_walshL2_eq_zero_of_mem_walshDegree {n : ℕ} {x : WalshL2}
     rintro _ ⟨T, hT, rfl⟩
     simp only [SetLike.mem_coe, LinearMap.mem_ker, ContinuousLinearMap.coe_coe,
       innerSL_apply_apply, Manhattan.inner_walshL2]
-    rw [if_neg (fun hST : S = T => hS (by rw [hST]; exact hT))]
+    rw [ite_eq_right (fun hST : S = T => hS (by rw [hST]; exact hT))]
   have hclosed : IsClosed
       ((LinearMap.ker ((innerSL ℂ (Manhattan.walshL2 S) : WalshL2 →L[ℂ] ℂ) :
         WalshL2 →ₗ[ℂ] ℂ)) : Set WalshL2) :=
@@ -201,15 +201,15 @@ theorem unnormalizedResidual_eq_sector_sum (p : Fin 2 → ℝ) (b : ℝ)
   rw [inner_add_right, inner_walshL2_walshSectorComponent,
     inner_walshL2_walshSectorComponent]
   by_cases h2 : U.card = 2
-  · rw [if_pos h2, if_neg (by omega), add_zero]
+  · rw [ite_eq_left h2, ite_eq_right (by omega), add_zero]
   by_cases h4 : U.card = 4
-  · rw [if_neg h2, if_pos h4, zero_add]
-  rw [if_neg h2, if_neg h4, add_zero]
+  · rw [ite_eq_right h2, ite_eq_left h4, zero_add]
+  rw [ite_eq_right h2, ite_eq_right h4, add_zero]
   by_cases hempty : U = ∅
   · rw [hempty]; exact hcancel
   have hcard : U.card ≠ 0 := fun h => hempty (Finset.card_eq_zero.mp h)
   rw [unnormalizedResidual, inner_sub_right, inner_smul_right,
-    Manhattan.inner_walshL2, if_neg hempty, map_add, inner_add_right,
+    Manhattan.inner_walshL2, ite_eq_right hempty, map_add, inner_add_right,
     inner_walshL2_concreteFiberA_eq_zero hf p (by omega) (by omega),
     inner_walshL2_concreteFiberA_eq_zero hk p (by omega) (by omega)]
   simp
@@ -227,11 +227,11 @@ theorem walshSectorComponent_two_unnormalizedResidual (p : Fin 2 → ℝ) (b : �
   rw [inner_walshL2_walshSectorComponent, inner_neg_right,
     inner_walshL2_walshSectorComponent]
   by_cases h2 : U.card = 2
-  · rw [if_pos h2, if_pos h2, unnormalizedResidual, inner_sub_right,
+  · rw [ite_eq_left h2, ite_eq_left h2, unnormalizedResidual, inner_sub_right,
       inner_smul_right, Manhattan.inner_walshL2,
-      if_neg (fun hU : U = ∅ => by rw [hU] at h2; simp at h2)]
+      ite_eq_right (fun hU : U = ∅ => by rw [hU] at h2; simp at h2)]
     ring
-  · rw [if_neg h2, if_neg h2, neg_zero]
+  · rw [ite_eq_right h2, ite_eq_right h2, neg_zero]
 
 /-- The degree-four sector of the residual is `-D₃k`: neither `b·1` nor the
 degree-one part contributes. -/
@@ -246,13 +246,13 @@ theorem walshSectorComponent_four_unnormalizedResidual (p : Fin 2 → ℝ) (b : 
   rw [inner_walshL2_walshSectorComponent, inner_neg_right,
     inner_walshL2_walshSectorComponent]
   by_cases h4 : U.card = 4
-  · rw [if_pos h4, if_pos h4, unnormalizedResidual, inner_sub_right,
+  · rw [ite_eq_left h4, ite_eq_left h4, unnormalizedResidual, inner_sub_right,
       inner_smul_right, Manhattan.inner_walshL2,
-      if_neg (fun hU : U = ∅ => by rw [hU] at h4; simp at h4), map_add,
+      ite_eq_right (fun hU : U = ∅ => by rw [hU] at h4; simp at h4), map_add,
       inner_add_right,
       inner_walshL2_concreteFiberA_eq_zero hf p (by omega) (by omega)]
     ring
-  · rw [if_neg h4, if_neg h4, neg_zero]
+  · rw [ite_eq_right h4, ite_eq_right h4, neg_zero]
 
 end SkewSupport
 

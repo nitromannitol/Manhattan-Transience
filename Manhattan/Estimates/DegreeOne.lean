@@ -1,5 +1,5 @@
 import Manhattan.Estimates.Elementary
-import Mathlib.Data.Real.Sign
+import Mathlib.Basic.Real.Sign
 
 /-!
 # The degree-one coefficient
@@ -120,7 +120,7 @@ theorem mixedResidual_eq_indicator {q : Parameters} {p₁ r : ℝ}
   by_cases hr : r ∈ q.supportInterval |p₁|
   · have hsin := sin_ne_zero_on_support hleft hright hr
     have hsinComplex : (Real.sin r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hsin
-    simp only [mixedResidual, degreeOneCoefficient, signedSupportIndicator, hr, if_pos]
+    simp only [mixedResidual, degreeOneCoefficient, signedSupportIndicator, hr, ite_eq_left]
     field_simp
     simp [Complex.I_sq]
   · simp [mixedResidual, degreeOneCoefficient, signedSupportIndicator, hr]

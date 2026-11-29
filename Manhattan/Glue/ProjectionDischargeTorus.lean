@@ -209,7 +209,7 @@ theorem torusIntegral_intCharacter (m : ℤ) :
   by_cases hm : m = 0
   · subst m
     simp
-  · rw [if_neg hm, Estimates.torusIntegral, Estimates.torus,
+  · rw [ite_eq_right hm, Estimates.torusIntegral, Estimates.torus,
       ← intervalIntegral.integral_of_le hpi]
     have hc : Complex.I * (m : ℂ) ≠ 0 :=
       mul_ne_zero Complex.I_ne_zero (Int.cast_ne_zero.mpr hm)

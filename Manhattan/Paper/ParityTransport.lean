@@ -350,7 +350,7 @@ theorem l2SupportProjection_single_of_mem {S : Set Manhattan.RawType112Index}
   rw [l2SupportProjection_apply]
   by_cases hn : n ∈ S
   · rw [Set.indicator_of_mem hn]
-  · rw [Set.indicator_of_notMem hn, lp.single_apply, Pi.single_apply, if_neg]
+  · rw [Set.indicator_of_notMem hn, lp.single_apply, Pi.single_apply, ite_eq_right]
     rintro rfl
     exact hn hm
 
@@ -362,7 +362,7 @@ theorem l2SupportProjection_single_of_notMem {S : Set Manhattan.RawType112Index}
   funext n
   rw [l2SupportProjection_apply]
   by_cases hn : n ∈ S
-  · rw [Set.indicator_of_mem hn, lp.single_apply, Pi.single_apply, if_neg]
+  · rw [Set.indicator_of_mem hn, lp.single_apply, Pi.single_apply, ite_eq_right]
     · rfl
     · rintro rfl
       exact hm hn

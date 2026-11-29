@@ -55,12 +55,12 @@ private theorem walshPolynomial_atomCoefficient (s : Finset LineIndex)
       norm_num
   simp_rw [hfactor]
   by_cases hagree : ∀ l ∈ s, ω l = η l
-  · rw [if_pos hagree]
-    exact Finset.prod_eq_one fun l hl => if_pos (hagree l hl)
-  · rw [if_neg hagree]
+  · rw [ite_eq_left hagree]
+    exact Finset.prod_eq_one fun l hl => ite_eq_left (hagree l hl)
+  · rw [ite_eq_right hagree]
     push Not at hagree
     obtain ⟨l, hl, hne⟩ := hagree
-    exact Finset.prod_eq_zero hl (if_neg hne)
+    exact Finset.prod_eq_zero hl (ite_eq_right hne)
 
 private def extendCylinderPoint {s : Finset LineIndex}
     (σ : (l : s) → Orientation) : Environment :=
@@ -147,7 +147,7 @@ theorem walsh_complete : walshClosedSpan = ⊤
   apply Submodule.eq_top_iff'.2
   intro f
   have htwo : (2 : ℝ≥0∞) ≠ ∞ := by norm_num
-  letI : Fact ((2 : ℝ≥0∞) ≠ ∞) := ⟨htwo⟩
+  let : Fact ((2 : ℝ≥0∞) ≠ ∞) := ⟨htwo⟩
   refine Lp.induction htwo
     (motive := fun g : WalshL2 => g ∈ walshClosedSpan) ?_ ?_
     (Submodule.isClosed_topologicalClosure _) f

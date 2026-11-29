@@ -325,7 +325,7 @@ theorem correctionInterval_eq_empty_of_beta {q : Parameters} (hq : q.Admissible)
     {a x beta : ℝ} (ha : 0 ≤ a) (hbeta : q.rho / (8 * q.K) < |beta|) :
     correctionInterval q a x beta = ∅ := by
   rw [correctionInterval]
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro ⟨hx, hle⟩
   have hx0 : 0 ≤ x := nonneg_of_mem_supportInterval hq ha hx
   have hd : 0 ≤ q.delta a := delta_nonneg (q := q) ha
@@ -337,7 +337,7 @@ theorem correctionCoefficient_eq_zero_of_beta {q : Parameters} (hq : q.Admissibl
     correctionCoefficient 40 q a p₂ r r' beta = 0 := by
   simp only [correctionCoefficient,
     correctionInterval_eq_empty_of_beta hq ha hbeta, Set.mem_empty_iff_false,
-    if_false, mul_zero, add_zero]
+    ite_false, mul_zero, add_zero]
 
 /-- The correction vanishes off a small band of row frequencies. -/
 theorem correctionCoefficient_eq_zero_of_row {q : Parameters} (hq : q.Admissible)
@@ -367,7 +367,7 @@ theorem correctionCoefficient_eq_zero_of_row {q : Parameters} (hq : q.Admissible
       intro hin
       by_cases hcond : r' ∈ q.supportInterval a ∧
           r' + q.delta a + |beta| ≤ q.rho / (8 * q.K)
-      · rw [correctionInterval, if_pos hcond, mem_Icc] at hin
+      · rw [correctionInterval, ite_eq_left hcond, mem_Icc] at hin
         have hr'0 : 0 ≤ r' := nonneg_of_mem_supportInterval hq ha hmem
         have hr'le : r' ≤ q.r0 := hmem.2
         have hKd : q.K * q.delta a ≤ r' := hmem.1
@@ -377,7 +377,7 @@ theorem correctionCoefficient_eq_zero_of_row {q : Parameters} (hq : q.Admissible
           have hnn : 0 ≤ r' + q.delta a + |beta| := by positivity
           nlinarith
         exact hr ⟨by linarith [hin.1], by linarith [hin.2]⟩
-      · rw [correctionInterval, if_neg hcond] at hin
+      · rw [correctionInterval, ite_eq_right hcond] at hin
         exact hin
     · exact Or.inl (correctionV_eq_zero_of_notMem hmem)
   rcases hkey with h | h <;>
@@ -409,7 +409,7 @@ theorem rawMixedTarget_eq_zero_of_row {q : Parameters} (hq : q.Admissible)
     {a r : ℝ} (ha : 0 ≤ a) (hr : r ∉ Icc (-(2 * q.rho)) (2 * q.rho)) :
     rawMixedTarget q a r = 0 := by
   classical
-  rw [rawMixedTarget, if_neg]
+  rw [rawMixedTarget, ite_eq_right]
   intro hmem
   exact hr ⟨by
       linarith [nonneg_of_mem_supportInterval hq ha hmem, hq.2.2.2.1],
@@ -615,7 +615,7 @@ theorem degreeOneCoefficient_eq_zero_of_row {q : Parameters} (hq : q.Admissible)
     {p₁ r : ℝ} (hr : r ∉ Icc (-(2 * q.rho)) (2 * q.rho)) :
     degreeOneCoefficient q p₁ r = 0 := by
   classical
-  rw [degreeOneCoefficient, if_neg]
+  rw [degreeOneCoefficient, ite_eq_right]
   intro hmem
   exact hr ⟨by
       linarith [nonneg_of_mem_supportInterval hq (abs_nonneg p₁) hmem, hq.2.2.2.1],

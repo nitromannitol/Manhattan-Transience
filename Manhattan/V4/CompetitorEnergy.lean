@@ -157,7 +157,7 @@ theorem inner_empty_residual_degreeOne (p : Fin 2 → ℝ) (phi : ℝ → ℝ)
       ring
     rw [h2] at hneg
     exact (neg_inj.mp hneg).symm
-  rw [inner_sub_right, hA, Manhattan.inner_walshL2, if_pos rfl]
+  rw [inner_sub_right, hA, Manhattan.inner_walshL2, ite_eq_left rfl]
   push_cast
   ring
 

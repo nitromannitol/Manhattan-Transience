@@ -518,11 +518,11 @@ theorem type112CoefficientAt_shiftedCorrection_pinned {q : Estimates.Parameters}
             ![m, 0, j]) := by
   by_cases hm : m = 0
   · subst hm
-    rw [type112CoefficientAt, dif_neg (not_isType112_tripleToFinset_diag 0 j),
-      if_pos rfl]
+    rw [type112CoefficientAt, dite_eq_right (not_isType112_tripleToFinset_diag 0 j),
+      ite_eq_left rfl]
   · have h112 : IsType112Index (tripleToFinset (m, 0, j)) :=
       isType112Index_tripleToFinset_pinned hm
-    rw [type112CoefficientAt, dif_pos h112, if_neg hm,
+    rw [type112CoefficientAt, dite_eq_left h112, ite_eq_right hm,
       Manhattan.shiftedCorrectionType112Coefficients_apply,
       Manhattan.correctionType112Coefficients_apply,
       type112RawIndex_tripleToFinset_pinned hm h112,
@@ -584,15 +584,15 @@ theorem mixedFourierCoefficient_correction {q : Estimates.Parameters}
     rw [rawFourierCoefficient_rawOffDiagonalPart hkB hper]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     by_cases hm : m = 0
-    · rw [if_pos hm, if_pos hm]
-    · rw [if_neg hm, if_neg hm, rawFourierCoefficient_periodizeRow]
+    · rw [ite_eq_left hm, ite_eq_left hm]
+    · rw [ite_eq_right hm, ite_eq_right hm, rawFourierCoefficient_periodizeRow]
   rw [mixedFourierCoefficient_rawD2StarMixed hoff, hraw, hraw,
     type112DStarMixed_eq, type112CoefficientAt_shiftedCorrection_pinned,
     type112CoefficientAt_shiftedCorrection_pinned]
   by_cases hm : m = 0
-  · simp only [if_pos hm]
+  · simp only [ite_eq_left hm]
     ring
-  · simp only [if_neg hm]
+  · simp only [ite_eq_right hm]
     set A := rawFourierCoefficient (Estimates.correctionCoefficient 40 q a (p 1))
       ![m, 0, n + 1] with hA
     set B := rawFourierCoefficient (Estimates.correctionCoefficient 40 q a (p 1))
@@ -660,11 +660,11 @@ theorem type112DStarTwoRow_shiftedCorrection_apply {q : Estimates.Parameters}
     intro m m'
     rw [type112CoefficientAt]
     by_cases h : IsType112Index (tripleToFinset (m, m', 0))
-    · rw [dif_pos h]
+    · rw [dite_eq_left h]
       exact Manhattan.type112ShiftTwist_eq_zero
         (correctionType112Coefficients_eq_zero_of_col hlambda a p₂
           (type112RawIndex_two_tripleToFinset h))
-    · rw [dif_neg h]
+    · rw [dite_eq_right h]
   have hT := type112DStarTwoRow_eq p
     (Manhattan.shiftedCorrectionType112Coefficients (kappa := 40)
       (by norm_num) hlambda a p₁ p₂) T

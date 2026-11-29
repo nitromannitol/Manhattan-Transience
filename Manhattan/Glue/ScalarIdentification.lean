@@ -91,7 +91,7 @@ theorem correctionReducedIntegrand_nonneg {q : Estimates.Parameters}
     0 ≤ correctionReducedIntegrand q a r beta := by
   classical
   by_cases hr : r ∈ q.supportInterval a
-  · rw [correctionReducedIntegrand, if_pos hr]
+  · rw [correctionReducedIntegrand, ite_eq_left hr]
     exact (inv_pos.mpr
       (Estimates.correctionDenominator_pos (by norm_num) hlambda a r beta)).le
   · simp [correctionReducedIntegrand, hr]
@@ -122,7 +122,7 @@ theorem correctionSigmaEnergyIntegrand_le_reduced {q : Estimates.Parameters}
       Estimates.correctionSigma_nonneg (by norm_num) hlambda a r beta
     have hden : 0 < B + sigma := add_pos_of_pos_of_nonneg hB hsigma
     rw [correctionSigmaEnergyIntegrand, correctionReducedIntegrand,
-      Estimates.correctionV, if_pos hr]
+      Estimates.correctionV, ite_eq_left hr]
     change sigma * (B + sigma)⁻¹ ^ 2 ≤ (B + sigma)⁻¹
     calc
       sigma * (B + sigma)⁻¹ ^ 2 ≤
@@ -146,7 +146,7 @@ theorem correctionBEnergyIntegrand_le_reduced {q : Estimates.Parameters}
       Estimates.correctionSigma_nonneg (by norm_num) hlambda a r beta
     have hden : 0 < B + sigma := add_pos_of_pos_of_nonneg hB hsigma
     rw [correctionBEnergyIntegrand, correctionReducedIntegrand,
-      Estimates.correctionV, if_pos hr]
+      Estimates.correctionV, ite_eq_left hr]
     change B * (B + sigma)⁻¹ ^ 2 ≤ (B + sigma)⁻¹
     calc
       B * (B + sigma)⁻¹ ^ 2 ≤
@@ -161,7 +161,7 @@ private theorem correctionReducedIntegrand_le_inv {q : Estimates.Parameters}
     correctionReducedIntegrand q a r beta ≤ q.lambda⁻¹ := by
   classical
   by_cases hr : r ∈ q.supportInterval a
-  · rw [correctionReducedIntegrand, if_pos hr]
+  · rw [correctionReducedIntegrand, ite_eq_left hr]
     have hden :=
       Estimates.correctionDenominator_pos (kappa := 40) (q := q)
         (by norm_num) hlambda a r beta
@@ -174,7 +174,7 @@ private theorem correctionReducedIntegrand_le_inv {q : Estimates.Parameters}
       Estimates.dispersion_nonneg beta,
       Estimates.correctionSigma_nonneg (kappa := 40) (q := q)
         (by norm_num) hlambda a r beta]
-  · rw [correctionReducedIntegrand, if_neg hr]
+  · rw [correctionReducedIntegrand, ite_eq_right hr]
     exact inv_nonneg.mpr hlambda.le
 
 private theorem correctionReducedIntegrand_measurable
@@ -437,8 +437,8 @@ theorem correctionReducedIntegral_eq_propositionFiveTwo
   congr 1
   funext r
   by_cases hr : r ∈ q.supportInterval a
-  · simp only [hr, if_true]
-  · simp only [hr, if_false]
+  · simp only [hr, ite_true]
+  · simp only [hr, ite_false]
     simp [Estimates.torusIntegral]
 
 /-- Proposition 4.2 bounds the scalar multiplier energy by `C √L`. -/

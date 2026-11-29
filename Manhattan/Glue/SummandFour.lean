@@ -75,9 +75,9 @@ theorem walshSectorComponent_four_sub {a b : WalshL2}
   refine walshVector_ext fun U => ?_
   rw [inner_walshL2_walshSectorComponent]
   by_cases h : U.card = 4
-  · rw [if_pos h, inner_sub_right,
+  · rw [ite_eq_left h, inner_sub_right,
       inner_walshL2_eq_zero_of_mem_walshDegree hb (by omega), sub_zero]
-  · rw [if_neg h, inner_walshL2_eq_zero_of_mem_walshDegree ha h]
+  · rw [ite_eq_right h, inner_walshL2_eq_zero_of_mem_walshDegree ha h]
 
 /-- Every Walsh sector cut out by a cardinality condition lands in the
 corresponding closed Walsh chaos. -/
@@ -109,7 +109,7 @@ theorem inner_walshL2_sectorFour (p : Fin 2 → ℝ) {k : WalshL2}
         (walshSectorComponent (fun S => S.card = 4) (Manhattan.concreteFiberA p k)) =
       inner ℂ (Manhattan.walshSynthesis
         (Manhattan.fiberDStarLoweringSpatialCoefficient p T)) k := by
-  rw [inner_walshL2_walshSectorComponent, if_pos hT,
+  rw [inner_walshL2_walshSectorComponent, ite_eq_left hT,
     ← (Manhattan.concreteFiberA p).adjoint_inner_left,
     Manhattan.concreteFiberA_skewAdjoint, neg_apply,
     Manhattan.concreteFiberA_walshL2_eq_D_sub_DStar, inner_neg_left,
@@ -181,7 +181,7 @@ theorem correctionInterval_bounds_strong {q : Manhattan.Estimates.Parameters}
   unfold Manhattan.Estimates.correctionInterval at h
   by_cases hcond : s ∈ q.supportInterval a ∧
       s + q.delta a + |beta| ≤ q.rho / (8 * q.K)
-  · rw [if_pos hcond] at h
+  · rw [ite_eq_left hcond] at h
     obtain ⟨hlow, hhigh⟩ := h
     have hdeltaNonneg : 0 ≤ q.delta a := by
       rw [Manhattan.Estimates.Parameters.delta]
@@ -196,7 +196,7 @@ theorem correctionInterval_bounds_strong {q : Manhattan.Estimates.Parameters}
     have hKpos : (0 : ℝ) ≤ 4 * q.K := by linarith
     have := mul_le_mul_of_nonneg_left hmono hKpos
     linarith
-  · rw [if_neg hcond] at h
+  · rw [ite_eq_right hcond] at h
     exact absurd h (Set.notMem_empty _)
 
 private theorem pi_sq_le_ten : Real.pi ^ 2 ≤ 10 := by
@@ -400,7 +400,7 @@ theorem inner_walshL2_walshRaiseDir_eq_zero (p : Fin 2 → ℝ) (i : Fin 2)
   classical
   rw [inner_walshL2_walshRaiseDir]
   by_cases h : originLine i ∈ T
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have hcard : (T.erase (originLine i)).card ≠ 3 := by
       rw [Finset.card_erase_of_mem h]
       omega
@@ -409,7 +409,7 @@ theorem inner_walshL2_walshRaiseDir_eq_zero (p : Fin 2 → ℝ) (i : Fin 2)
       inner_walshL2_eq_zero_of_mem_walshDegree hk
         (by rwa [Manhattan.card_translateWalshIndex])]
     ring
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
 
 /-- Consequently each direction of `D` maps the degree-three chaos into the
 degree-four chaos. -/
@@ -421,8 +421,8 @@ theorem walshRaiseDir_mem_walshDegree (p : Fin 2 → ℝ) (i : Fin 2)
     refine walshVector_ext fun U => ?_
     rw [inner_walshL2_walshSectorComponent]
     by_cases h : U.card = 4
-    · rw [if_pos h]
-    · rw [if_neg h, inner_walshL2_walshRaiseDir_eq_zero p i hk h]
+    · rw [ite_eq_left h]
+    · rw [ite_eq_right h, inner_walshL2_walshRaiseDir_eq_zero p i hk h]
   rw [heq]
   exact walshSectorComponent_card_mem_walshDegree 4 _
 

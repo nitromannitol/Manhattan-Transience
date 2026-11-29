@@ -174,7 +174,7 @@ theorem mixedPairIndex_surjective : Function.Surjective mixedPairIndex := by
     have hne : (Axis.horizontal, k) ∉ ({(Axis.horizontal, l)} : Finset LineIndex) := by
       simpa using hxy
     rw [Finset.filter_insert, Finset.filter_singleton] at hfil
-    simp only [if_true, Finset.card_insert_of_notMem hne] at hfil
+    simp only [ite_true, Finset.card_insert_of_notMem hne] at hfil
     simp at hfil
   · refine ⟨(k, l), Subtype.ext ?_⟩
     change mixedPairFinset (k, l) = T.1
@@ -980,14 +980,14 @@ theorem sin_sq_torusIntegral_self {q : Parameters} (hq : q.Admissible)
       intro s hs
       rw [hfundef]
       simp only
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hmem
       exact hs (correctionInterval_subset_Icc hq ha r beta hmem)
     rw [torusIntegral_translate hpi hc hsupp]
     rw [correctionSigma]
     ring
   · have hv : correctionV 40 q a r beta = 0 := by
-      rw [correctionV, if_neg hr]
+      rw [correctionV, ite_eq_right hr]
     rw [hv]
     ring
 
@@ -1085,7 +1085,7 @@ theorem errorUAt_eq_zero_of_nonneg {q : Parameters} (hq : q.Admissible)
         (multiplier 40 q (mixedTotalFrequency beta (r + t - p₂)))⁻¹
       else 0) = 0 := by
     intro t
-    rw [if_neg]
+    rw [ite_eq_right]
     intro hmem
     unfold correctionInterval at hmem
     split_ifs at hmem with hcond
@@ -1122,7 +1122,7 @@ theorem mixedRawResidual_eq {q : Parameters} (hq : q.Admissible)
   push_cast
   rw [rawMixedTarget]
   by_cases hr : r ∈ q.supportInterval a
-  · rw [if_pos hr]
+  · rw [ite_eq_left hr]
     have hne : correctionB q r beta + correctionSigma 40 q a r beta ≠ 0 :=
       ne_of_gt (correctionDenominator_pos (by norm_num) hq.1 a r beta)
     have h := one_sub_sigma_mul_correctionV (kappa := 40) hr hne
@@ -1133,8 +1133,8 @@ theorem mixedRawResidual_eq {q : Parameters} (hq : q.Admissible)
         ((errorUAt q a p₂ r beta : ℝ) : ℂ) by push_cast; ring, h]
     push_cast
     ring
-  · rw [if_neg hr]
-    have hv : correctionV 40 q a r beta = 0 := by rw [correctionV, if_neg hr]
+  · rw [ite_eq_right hr]
+    have hv : correctionV 40 q a r beta = 0 := by rw [correctionV, ite_eq_right hr]
     rw [hv]
     push_cast
     ring
@@ -1362,9 +1362,9 @@ theorem mixedErrorEnergy_inner_eq {q : Parameters} (hq : q.Admissible)
         mixedHMinusWeight q (-s) beta * errorU q a p₂ s beta ^ 2 else 0) := by
     funext s
     by_cases hs : 0 < s
-    · rw [if_pos hs]
+    · rw [ite_eq_left hs]
       rfl
-    · rw [if_neg hs, mixedErrorEnergyIntegrand,
+    · rw [ite_eq_right hs, mixedErrorEnergyIntegrand,
         errorUAt_eq_zero_of_nonneg hq ha hp₂ (by linarith [not_lt.mp hs]) beta]
       ring
   calc (torusIntegral fun r => mixedErrorEnergyIntegrand q a p₂ beta r)
@@ -1774,10 +1774,10 @@ theorem type112CoefficientAt_correction_col_zero {q : Parameters}
           hlambda a p₂) (tripleToFinset (m, m', 0)) = 0 := by
   rw [type112CoefficientAt]
   by_cases h : IsType112Index (tripleToFinset (m, m', 0))
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     exact correctionType112Coefficients_eq_zero_of_col hlambda a p₂
       (type112RawIndex_two_tripleToFinset h)
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
 
 /-- **Step 2 of Lemma 5.4, first clause, at the Walsh level.**  The concrete
 degree-two two-row component of `D₂*k_p` vanishes identically, for the
@@ -1846,11 +1846,11 @@ theorem type112DStarTwoRow_shiftedCorrectionCoefficients {q : Parameters}
     intro m m'
     rw [type112CoefficientAt]
     by_cases h : IsType112Index (tripleToFinset (m, m', 0))
-    · rw [dif_pos h]
+    · rw [dite_eq_left h]
       exact Manhattan.type112ShiftTwist_eq_zero
         (correctionType112Coefficients_eq_zero_of_col hlambda a p₂
           (type112RawIndex_two_tripleToFinset h))
-    · rw [dif_neg h]
+    · rw [dite_eq_right h]
   apply lp.ext
   funext T
   have hT := type112DStarTwoRow_eq p
@@ -1960,9 +1960,9 @@ theorem inner_verticalPair_walshRaise_axisDegreeOne (p : Fin 2 → ℝ)
     have := hv _ hmem
     rw [a7_originLine_zero] at this
     exact absurd this (by simp)
-  rw [if_neg h0, zero_add]
+  rw [ite_eq_right h0, zero_add]
   by_cases h1 : Manhattan.originLine 1 ∈ U
-  · rw [if_pos h1]
+  · rw [ite_eq_left h1]
     have hcard : (U.erase (Manhattan.originLine 1)).card = 1 := by
       rw [Finset.card_erase_of_mem h1, hU]
     obtain ⟨a, ha⟩ := Finset.card_eq_one.mp hcard
@@ -1976,7 +1976,7 @@ theorem inner_verticalPair_walshRaise_axisDegreeOne (p : Fin 2 → ℝ)
       Manhattan.inner_axisDegreeOneSynthesis_of_ne Manhattan.Axis.horizontal
         Manhattan.Axis.vertical (by simp) a.2 c]
     ring
-  · rw [if_neg h1]
+  · rw [ite_eq_right h1]
 
 theorem card_filter_horizontal_translateWalshIndex (v : Manhattan.Operator.Lattice)
     (S : Finset LineIndex) :
@@ -2002,7 +2002,7 @@ theorem inner_walshL2_type112WalshSynthesis_eq_zero
     inner ℂ (Manhattan.walshL2 V) (Manhattan.type112WalshSynthesis c) = 0 := by
   classical
   rw [Manhattan.inner_walshL2_type112WalshSynthesis, Manhattan.type112CoefficientAt,
-    dif_neg (fun h : Manhattan.IsType112Index V => hV h.2)]
+    dite_eq_right (fun h : Manhattan.IsType112Index V => hV h.2)]
 
 /-- Lowering a type-`(1,1,2)` vector never produces two columns. -/
 theorem inner_verticalPair_concreteFiberA_type112 (p : Fin 2 → ℝ)
@@ -2020,9 +2020,9 @@ theorem inner_verticalPair_concreteFiberA_type112 (p : Fin 2 → ℝ)
     refine inner_walshL2_type112WalshSynthesis_eq_zero c ?_
     rw [card_filter_horizontal_translateWalshIndex]
     fin_cases i
-    · rw [Finset.filter_insert, if_pos (by rfl), hempty]
+    · rw [Finset.filter_insert, ite_eq_left (by rfl), hempty]
       simp
-    · rw [Finset.filter_insert, if_neg (by simp [a7_originLine_one]), hempty]
+    · rw [Finset.filter_insert, ite_eq_right (by simp [a7_originLine_one]), hempty]
       simp
   rw [concreteFiberA_eq_walshRaise_sub_walshLower,
     sub_apply, inner_sub_right]
@@ -2070,20 +2070,20 @@ theorem walshSectorComponent_two_eq_type11_add_type12 {x : WalshL2}
   rw [inner_add_right, inner_walshL2_walshSectorComponent,
     inner_walshL2_walshSectorComponent, inner_walshL2_walshSectorComponent]
   by_cases hcard : U.card = 2
-  · rw [if_pos hcard]
+  · rw [ite_eq_left hcard]
     rcases isType11_or_isType12_or_vertical hcard with h11 | h12 | hvert
-    · rw [if_pos h11, if_neg (not_isType12_of_isType11 h11), add_zero]
-    · rw [if_neg (fun h : Manhattan.IsType11Index U => not_isType12_of_isType11 h h12),
-        if_pos h12, zero_add]
-    · rw [if_neg (fun h : Manhattan.IsType11Index U => by
+    · rw [ite_eq_left h11, ite_eq_right (not_isType12_of_isType11 h11), add_zero]
+    · rw [ite_eq_right (fun h : Manhattan.IsType11Index U => not_isType12_of_isType11 h h12),
+        ite_eq_left h12, zero_add]
+    · rw [ite_eq_right (fun h : Manhattan.IsType11Index U => by
           obtain ⟨l, hl⟩ := Finset.card_pos.mp (by rw [h.1]; norm_num : 0 < U.card)
           exact absurd ((h.2 l hl).symm.trans (hvert l hl)) (by simp)),
-        if_neg (fun h : Manhattan.IsType12Index U => by
+        ite_eq_right (fun h : Manhattan.IsType12Index U => by
           have h2 := h.2
           rw [filter_horizontal_eq_empty_of_vertical hvert] at h2
           simp at h2), add_zero, hx U hcard hvert]
-  · rw [if_neg hcard, if_neg (fun h : Manhattan.IsType11Index U => hcard h.1),
-      if_neg (fun h : Manhattan.IsType12Index U => hcard h.1), add_zero]
+  · rw [ite_eq_right hcard, ite_eq_right (fun h : Manhattan.IsType11Index U => hcard h.1),
+      ite_eq_right (fun h : Manhattan.IsType12Index U => hcard h.1), add_zero]
 
 theorem axisDegreeOneSynthesis_mem_walshDegree (i : Manhattan.Axis)
     (c : Manhattan.RowLineCoefficient) :
@@ -2337,7 +2337,7 @@ theorem inner_mixedPair_walshRaise_axisDegreeOne (p : Fin 2 → ℝ)
                 (Manhattan.axisDegreeOneSynthesis Manhattan.Axis.horizontal c))
       else 0) = 0 := by
     by_cases h : Manhattan.originLine 0 ∈ mixedPairFinset (m, n)
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have hm : m = 0 := by
         rw [a7_originLine_zero, mixedPairFinset] at h
         simp only [Finset.mem_insert, Finset.mem_singleton] at h
@@ -2357,7 +2357,7 @@ theorem inner_mixedPair_walshRaise_axisDegreeOne (p : Fin 2 → ℝ)
         Manhattan.inner_axisDegreeOneSynthesis_of_ne Manhattan.Axis.horizontal
           Manhattan.Axis.vertical (by simp) _ c]
       ring
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
   rw [hrow, zero_add]
   by_cases hn : n = 0
   · subst hn
@@ -2372,16 +2372,16 @@ theorem inner_mixedPair_walshRaise_axisDegreeOne (p : Fin 2 → ℝ)
         Finset.pair_comm _ _
       rw [a7_originLine_one, hcomm]
       exact Finset.erase_insert (by simp)
-    rw [if_pos hmem, herase, translateWalshIndex_singleton_pos,
+    rw [ite_eq_left hmem, herase, translateWalshIndex_singleton_pos,
       translateWalshIndex_singleton_neg, a7_axisShift_one_horizontal,
       Manhattan.inner_axisDegreeOneSynthesis, Manhattan.inner_axisDegreeOneSynthesis,
-      if_pos rfl]
+      ite_eq_left rfl]
   · have hmem : Manhattan.originLine 1 ∉ mixedPairFinset (m, n) := by
       rw [a7_originLine_one, mixedPairFinset]
       simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
       refine ⟨fun hcon => absurd (congrArg Prod.fst hcon) (by simp), fun hcon => ?_⟩
       exact hn (congrArg Prod.snd hcon).symm
-    rw [if_neg hmem, if_neg hn]
+    rw [ite_eq_right hmem, ite_eq_right hn]
 
 /-- **The two-row degree-two coefficient of `D₁f`.**  In the Finset
 convention the symmetrization `f(r)+f(r')` of (D2a) is replaced by the single
@@ -2399,7 +2399,7 @@ theorem inner_rowPair_walshRaise_axisDegreeOne (p : Fin 2 → ℝ)
     simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
     exact ⟨fun hcon => absurd (congrArg Prod.fst hcon) (by simp),
       fun hcon => absurd (congrArg Prod.fst hcon) (by simp)⟩
-  rw [if_neg hcol, add_zero]
+  rw [ite_eq_right hcol, add_zero]
   by_cases hm : m = 0
   · subst hm
     have hm' : m' ≠ 0 := fun h => hne (by rw [h])
@@ -2412,10 +2412,10 @@ theorem inner_rowPair_walshRaise_axisDegreeOne (p : Fin 2 → ℝ)
           ({(Manhattan.Axis.horizontal, m')} : Finset LineIndex)).erase
           ((Manhattan.Axis.horizontal, (0 : ℤ)) : LineIndex) = _
       exact Finset.erase_insert (by simp [Ne.symm hm'])
-    rw [if_pos hmem, herase, translateWalshIndex_singleton_pos,
+    rw [ite_eq_left hmem, herase, translateWalshIndex_singleton_pos,
       translateWalshIndex_singleton_neg, a7_axisShift_zero_horizontal,
-      add_zero, sub_zero, Manhattan.inner_axisDegreeOneSynthesis, if_pos rfl,
-      if_neg hm']
+      add_zero, sub_zero, Manhattan.inner_axisDegreeOneSynthesis, ite_eq_left rfl,
+      ite_eq_right hm']
     have hsin := Manhattan.half_exp_I_sub_exp_neg_I (p 0)
     rw [add_zero]
     linear_combination (c m') * hsin
@@ -2432,10 +2432,10 @@ theorem inner_rowPair_walshRaise_axisDegreeOne (p : Fin 2 → ℝ)
           Finset.pair_comm _ _
         rw [a7_originLine_zero, hcomm]
         exact Finset.erase_insert (by simp [Ne.symm hm])
-      rw [if_pos hmem, herase, translateWalshIndex_singleton_pos,
+      rw [ite_eq_left hmem, herase, translateWalshIndex_singleton_pos,
         translateWalshIndex_singleton_neg, a7_axisShift_zero_horizontal,
-        add_zero, sub_zero, Manhattan.inner_axisDegreeOneSynthesis, if_neg hm,
-        if_pos rfl, zero_add]
+        add_zero, sub_zero, Manhattan.inner_axisDegreeOneSynthesis, ite_eq_right hm,
+        ite_eq_left rfl, zero_add]
       have hsin := Manhattan.half_exp_I_sub_exp_neg_I (p 0)
       linear_combination (c m) * hsin
     · have hmem : Manhattan.originLine 0 ∉ rowPairFinset (m, m') := by
@@ -2443,7 +2443,7 @@ theorem inner_rowPair_walshRaise_axisDegreeOne (p : Fin 2 → ℝ)
         simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
         exact ⟨fun hcon => hm (congrArg Prod.snd hcon).symm,
           fun hcon => hm' (congrArg Prod.snd hcon).symm⟩
-      rw [if_neg hmem, if_neg hm, if_neg hm', add_zero]
+      rw [ite_eq_right hmem, ite_eq_right hm, ite_eq_right hm', add_zero]
 
 /-- The two-row degree-two Walsh coefficient of the concrete residual. -/
 theorem type11WalshAnalysis_walshRaise_rowPair (p : Fin 2 → ℝ)

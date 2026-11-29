@@ -116,7 +116,7 @@ theorem concreteGreenDensity_eq_resolventQuadratic {lambda : ℝ}
       (Manhattan.concreteFiberEnvironment.dissipativeSkewPair
         (concreteFrequency z)).resolventQuadratic hlambda
           (Manhattan.walshL2 ∅) := by
-  rw [concreteGreenDensity, if_pos hlambda]
+  rw [concreteGreenDensity, ite_eq_left hlambda]
   let P := Manhattan.concreteFiberEnvironment.dissipativeSkewPair
     (concreteFrequency z)
   have hinverse : (concreteResolventOperator lambda z).inverse =
@@ -135,7 +135,7 @@ theorem concreteGreenDensity_measurable (lambda : ℝ) :
         re ⟪Manhattan.walshL2 ∅,
           (concreteResolventOperator lambda z).inverse (Manhattan.walshL2 ∅)⟫_ℂ by
       funext z
-      simp only [concreteGreenDensity, if_pos hlambda]]
+      simp only [concreteGreenDensity, ite_eq_left hlambda]]
     have hvector : Continuous fun z : ℝ × ℝ ↦
         (concreteResolventOperator lambda z).inverse (Manhattan.walshL2 ∅) :=
       (continuous_concreteResolventInverse hlambda).clm_apply continuous_const

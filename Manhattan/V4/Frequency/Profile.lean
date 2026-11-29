@@ -135,7 +135,7 @@ theorem profile_gammaIntegral {r0 delta : ℝ} (hsq : 0 < Real.sqrt delta)
   rw [Zdelta_eq_gammaIntegral, ← gammaIntegral_const_mul]
   refine gammaIntegral_congr hsq hle ?_
   intro r hr1 hr2
-  simp only [profile, if_pos (And.intro hr1 hr2)]
+  simp only [profile, ite_eq_left (And.intro hr1 hr2)]
 
 /-- The second substitution: `∫_{Γ_δ} q phi² dm = t² Z_δ`, with the effective weight
 `q(r) = |r|/√(log(1/|r|))` of Move 1. -/
@@ -148,7 +148,7 @@ theorem energy_gammaIntegral {r0 delta : ℝ} (hsq : 0 < Real.sqrt delta)
   intro r hr1 hr2
   have hrpos : 0 < |r| := lt_of_lt_of_le hsq hr1
   have hrlt : |r| < 1 := lt_of_le_of_lt hr2 hr01
-  simp only [profile, if_pos (And.intro hr1 hr2), effectiveWeight, logWeight]
+  simp only [profile, ite_eq_left (And.intro hr1 hr2), effectiveWeight, logWeight]
   exact effectiveWeight_mul_sq hrpos hrlt
 
 /-! ### Non-degeneracy and the `L²` discharge -/
@@ -196,9 +196,9 @@ theorem profile_abs_le {r0 delta : ℝ} (hsq : 0 < Real.sqrt delta)
       linarith
     have hwnn : 0 ≤ Real.sqrt (-Real.log |r|) / |r| := by positivity
     have hmono := logWeight_antitone hsq hr.1 hrlt
-    simp only [profile, if_pos hr, logWeight, abs_mul, abs_of_nonneg hwnn]
+    simp only [profile, ite_eq_left hr, logWeight, abs_mul, abs_of_nonneg hwnn]
     exact mul_le_mul_of_nonneg_left hmono (abs_nonneg t)
-  · simp only [profile, if_neg hr, abs_zero]
+  · simp only [profile, ite_eq_right hr, abs_zero]
     exact mul_nonneg (abs_nonneg t) hbound
 
 end Manhattan.V4.Frequency

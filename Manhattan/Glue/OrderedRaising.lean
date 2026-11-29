@@ -246,13 +246,13 @@ theorem degreeRaiseDir_apply (p : Fin 2 → ℝ) (i : Fin 2) (c : DegreeCoeffici
   · obtain ⟨S, rfl⟩ := exists_raiseIndex i T hT
     have herase : (raiseIndex i S).1.erase (Manhattan.originLine i) = S.1.1 :=
       Finset.erase_insert S.2
-    rw [if_pos hT, herase, ← translateDegreeIndex_coe 3 (-Operator.axisVector i) S.1,
+    rw [ite_eq_left hT, herase, ← translateDegreeIndex_coe 3 (-Operator.axisVector i) S.1,
       ← translateDegreeIndex_coe 3 (Operator.axisVector i) S.1,
       inner_walshL2_homogeneousWalshSynthesis, inner_walshL2_homogeneousWalshSynthesis,
       degreeRaiseDir]
     show degreeRaise i (degreeRaiseSymbol p i c) (raiseIndex i S) = _
     rw [degreeRaise_apply_raiseIndex, degreeRaiseSymbol_apply]
-  · rw [if_neg hT, degreeRaiseDir]
+  · rw [ite_eq_right hT, degreeRaiseDir]
     exact degreeRaise_apply_of_notMem i _ T hT
 
 /-! ### The ordered picture -/

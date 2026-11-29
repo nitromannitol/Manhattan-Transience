@@ -389,7 +389,7 @@ theorem correctedLowDegreeData_cancelsAt {q : Estimates.Parameters}
   change (if ∅ = ∅ then 1 else 0) -
     (Estimates.degreeOneNormalization q (p 0) : ℂ)⁻¹ *
       (Estimates.degreeOneNormalization q (p 0) : ℂ) = 0
-  rw [if_pos rfl, inv_mul_cancel₀ hbComplex]
+  rw [ite_eq_left rfl, inv_mul_cancel₀ hbComplex]
   simp
 
 /-- In the horizontal high-logarithmic regime, Lemma 4.1 v3 supplies a

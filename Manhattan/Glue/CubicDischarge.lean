@@ -105,7 +105,7 @@ theorem multiplier_mul_norm_correctionCoefficient_sq {kappa : ℝ}
     by_cases h2 : r + r' - p₂ ∈ Estimates.correctionInterval q a r' beta
   · exact absurd h2 (fun h =>
       correctionInterval_disjoint hlambda hK ha hp₂ r r' beta h1 h)
-  · rw [if_pos h1, if_neg h2, if_pos h1, if_neg h2]
+  · rw [ite_eq_left h1, ite_eq_right h2, ite_eq_left h1, ite_eq_right h2]
     have hrw : (Complex.I * (Real.sin beta : ℂ) /
         ((Estimates.multiplier kappa q
           (Estimates.mixedTotalFrequency beta (r + r' - p₂)) : ℝ) : ℂ) *
@@ -122,7 +122,7 @@ theorem multiplier_mul_norm_correctionCoefficient_sq {kappa : ℝ}
       abs_of_pos hMpos]
     field_simp
     ring
-  · rw [if_neg h1, if_pos h2, if_neg h1, if_pos h2]
+  · rw [ite_eq_right h1, ite_eq_left h2, ite_eq_right h1, ite_eq_left h2]
     have hrw : (Complex.I * (Real.sin beta : ℂ) /
         ((Estimates.multiplier kappa q
           (Estimates.mixedTotalFrequency beta (r + r' - p₂)) : ℝ) : ℂ) *
@@ -139,7 +139,7 @@ theorem multiplier_mul_norm_correctionCoefficient_sq {kappa : ℝ}
       abs_of_pos hMpos]
     field_simp
     ring
-  · rw [if_neg h1, if_neg h2, if_neg h1, if_neg h2]
+  · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right h1, ite_eq_right h2]
     simp
 
 /-! ### Bounds and measurability -/
@@ -183,7 +183,7 @@ theorem correctionIntervalWeight_support {kappa : ℝ}
     correctionIntervalWeight kappa q a r beta s = 0 := by
   classical
   unfold correctionIntervalWeight
-  rw [if_neg]
+  rw [ite_eq_right]
   intro hmem
   apply hs
   rw [Estimates.correctionInterval] at hmem

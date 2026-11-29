@@ -39,7 +39,7 @@ def walshSubspace (P : Finset LineIndex → Prop) : Submodule ℂ WalshL2 :=
 
 instance walshSubspace_hasOrthogonalProjection (P : Finset LineIndex → Prop) :
     (walshSubspace P).HasOrthogonalProjection := by
-  haveI : CompleteSpace (walshSubspace P) :=
+  have : CompleteSpace (walshSubspace P) :=
     (Submodule.isClosed_topologicalClosure _).completeSpace_coe
   infer_instance
 
@@ -61,7 +61,7 @@ theorem walshL2_mem_walshSubspace_orthogonal {P : Finset LineIndex → Prop}
     intro u hu
     rw [Submodule.mem_span_singleton] at hu
     obtain ⟨a, rfl⟩ := hu
-    rw [inner_smul_left, inner_walshL2, if_neg (fun h : S = T => hS (h ▸ hT))]
+    rw [inner_smul_left, inner_walshL2, ite_eq_right (fun h : S = T => hS (h ▸ hT))]
     simp
   rw [Submodule.mem_orthogonal]
   intro u hu
@@ -74,9 +74,9 @@ theorem walshL2_mem_walshSubspace_orthogonal {P : Finset LineIndex → Prop}
     (S : Finset LineIndex) :
     walshProjection P (walshL2 S) = if P S then walshL2 S else 0 := by
   by_cases h : P S
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact Submodule.starProjection_eq_self_iff.mpr (walshL2_mem_walshSubspace h)
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     refine Submodule.eq_starProjection_of_mem_orthogonal (Submodule.zero_mem _) ?_
     simpa using walshL2_mem_walshSubspace_orthogonal h
 
@@ -121,12 +121,12 @@ def originLower (i : Fin 2) : WalshL2 →L[ℂ] WalshL2 :=
   rw [originRaise, ContinuousLinearMap.comp_apply,
     originSignMultiplier_walshL2_public, toggleOriginWalshIndex_eq_ite]
   by_cases h : originLine i ∈ S
-  · rw [if_pos h, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h]
     simp only [walshProjection_walshL2]
-    exact if_neg (Finset.notMem_erase _ _)
-  · rw [if_neg h, if_neg h]
+    exact ite_eq_right (Finset.notMem_erase _ _)
+  · rw [ite_eq_right h, ite_eq_right h]
     simp only [walshProjection_walshL2]
-    exact if_pos (Finset.mem_insert_self _ _)
+    exact ite_eq_left (Finset.mem_insert_self _ _)
 
 @[simp] theorem originLower_walshL2 (i : Fin 2) (S : Finset LineIndex) :
     originLower i (walshL2 S) =
@@ -134,12 +134,12 @@ def originLower (i : Fin 2) : WalshL2 →L[ℂ] WalshL2 :=
   rw [originLower, ContinuousLinearMap.comp_apply,
     originSignMultiplier_walshL2_public, toggleOriginWalshIndex_eq_ite]
   by_cases h : originLine i ∈ S
-  · rw [if_pos h, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h]
     simp only [walshProjection_walshL2]
-    exact if_pos (Finset.notMem_erase _ _)
-  · rw [if_neg h, if_neg h]
+    exact ite_eq_left (Finset.notMem_erase _ _)
+  · rw [ite_eq_right h, ite_eq_right h]
     simp only [walshProjection_walshL2]
-    exact if_neg (by simp)
+    exact ite_eq_right (by simp)
 
 /-- Equation (18) at the operator level: multiplication by one origin sign is
 the sum of its raising and lowering halves. -/
@@ -159,9 +159,9 @@ theorem originRaise_add_originLower (i : Fin 2) :
   rw [ContinuousLinearMap.comp_apply, originLower_walshL2]
   simp only [walshProjection_walshL2]
   by_cases h : originLine i ∈ S
-  · rw [if_pos h, if_pos h, originSignMultiplier_walshL2_public,
-      toggleOriginWalshIndex_eq_ite, if_pos h]
-  · rw [if_neg h, if_neg h, map_zero]
+  · rw [ite_eq_left h, ite_eq_left h, originSignMultiplier_walshL2_public,
+      toggleOriginWalshIndex_eq_ite, ite_eq_left h]
+  · rw [ite_eq_right h, ite_eq_right h, map_zero]
 
 @[simp] theorem originLower_adjoint (i : Fin 2) :
     (originLower i)† = originRaise i := by
@@ -210,10 +210,10 @@ theorem originLower_comp_environmentShift (i : Fin 2) (sign : ℤ) :
   simp only [ContinuousLinearMap.comp_apply, environmentShift_walshL2_public,
     originLower_walshL2]
   by_cases h : originLine i ∈ S
-  · rw [if_pos ((originLine_mem_translateWalshIndex i sign S).mpr h), if_pos h,
+  · rw [ite_eq_left ((originLine_mem_translateWalshIndex i sign S).mpr h), ite_eq_left h,
       environmentShift_walshL2_public, translateWalshIndex_axis_erase]
-  · rw [if_neg (fun hc => h ((originLine_mem_translateWalshIndex i sign S).mp hc)),
-      if_neg h, map_zero]
+  · rw [ite_eq_right (fun hc => h ((originLine_mem_translateWalshIndex i sign S).mp hc)),
+      ite_eq_right h, map_zero]
 
 /-! ### The concrete raising and lowering operators -/
 
@@ -251,8 +251,11 @@ theorem concreteFiberA_eq_walshRaise_sub_walshLower (p : Fin 2 -> Real) :
   rw [concreteFiberA, walshRaise, walshLower, ← Finset.sum_sub_distrib,
     Finset.smul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [walshRaiseDir, walshLowerDir, sub_neg_eq_add, ← smul_add,
-    ← ContinuousLinearMap.add_comp, originRaise_add_originLower]
+  rw [walshRaiseDir, walshLowerDir, sub_neg_eq_add]
+  refine ContinuousLinearMap.ext fun x => ?_
+  simp only [smul_apply, add_apply,
+    ContinuousLinearMap.comp_apply]
+  rw [← smul_add, ← add_apply, originRaise_add_originLower]
 
 /-- The same statement for the bundled fiber environment.
 The unbundled
@@ -271,7 +274,8 @@ theorem walshLower_eq_adjoint_walshRaise (p : Fin 2 -> Real) :
     originRaise_adjoint, fiberSkewTerm_adjoint]
   have hhalf : (starRingEnd ℂ) ((2 : ℂ)⁻¹) = (2 : ℂ)⁻¹ := by
     rw [map_inv₀, map_ofNat]
-  rw [hhalf, ContinuousLinearMap.neg_comp, ← smul_neg]
+  simp only [hhalf, ContinuousLinearMap.neg_comp]
+  refine (smul_neg _ _).symm.trans ?_
   congr 1
   rw [fiberSkewTerm, phasedShift_adjoint, phasedShift,
     ContinuousLinearMap.sub_comp, ContinuousLinearMap.comp_sub,
@@ -328,11 +332,11 @@ theorem inner_walshL2_walshRaiseDir (p : Fin 2 -> Real) (i : Fin 2)
   rw [walshRaiseDir, smul_apply, inner_smul_right,
     ← ContinuousLinearMap.adjoint_inner_left, hadj]
   by_cases h : originLine i ∈ T
-  · rw [if_pos h, originLower_walshL2, if_pos h, fiberSkewTerm_walshL2,
+  · rw [ite_eq_left h, originLower_walshL2, ite_eq_left h, fiberSkewTerm_walshL2,
       inner_neg_left, inner_sub_left, inner_smul_left, inner_smul_left,
       conj_exp_I_mul, conj_exp_neg_I_mul]
     ring
-  · rw [if_neg h, originLower_walshL2, if_neg h, map_zero, neg_zero,
+  · rw [ite_eq_right h, originLower_walshL2, ite_eq_right h, map_zero, neg_zero,
       inner_zero_left, mul_zero]
 
 /-- The adjoint coefficient formula: the direction-`i` lowering operator. -/
@@ -356,9 +360,9 @@ theorem inner_walshL2_walshLowerDir (p : Fin 2 -> Real) (i : Fin 2)
     smul_apply, inner_smul_right,
     ← ContinuousLinearMap.adjoint_inner_left, hadj]
   by_cases h : originLine i ∈ T
-  · rw [if_pos h, originRaise_walshL2, if_pos h, map_zero, neg_zero,
+  · rw [ite_eq_left h, originRaise_walshL2, ite_eq_left h, map_zero, neg_zero,
       inner_zero_left, mul_zero, neg_zero]
-  · rw [if_neg h, originRaise_walshL2, if_neg h, fiberSkewTerm_walshL2,
+  · rw [ite_eq_right h, originRaise_walshL2, ite_eq_right h, fiberSkewTerm_walshL2,
       inner_neg_left, inner_sub_left, inner_smul_left, inner_smul_left,
       conj_exp_I_mul, conj_exp_neg_I_mul]
     ring
@@ -407,9 +411,9 @@ theorem originRaise_walshL2_mem_degree (i : Fin 2) {n : ℕ}
     originRaise i (walshL2 S) ∈ walshDegree (n + 1) := by
   rw [originRaise_walshL2]
   by_cases h : originLine i ∈ S
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact Submodule.zero_mem _
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hcard : (insert (originLine i) S).card = n + 1 := by
       rw [Finset.card_insert_of_notMem h, hS]
     simpa [hcard] using walshL2_mem_degree (insert (originLine i) S)
@@ -419,11 +423,11 @@ theorem originLower_walshL2_mem_degree (i : Fin 2) {n : ℕ}
     originLower i (walshL2 S) ∈ walshDegree (n - 1) := by
   rw [originLower_walshL2]
   by_cases h : originLine i ∈ S
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have hcard : (S.erase (originLine i)).card = n - 1 := by
       rw [Finset.card_erase_of_mem h, hS]
     simpa [hcard] using walshL2_mem_degree (S.erase (originLine i))
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact Submodule.zero_mem _
 
 theorem walshRaise_walshL2_mem_degree (p : Fin 2 -> Real) {n : ℕ}
@@ -485,7 +489,7 @@ theorem inner_walshL2_walshRaise_eq_zero (p : Fin 2 -> Real)
     {T : Finset LineIndex} (hT : ∀ i : Fin 2, originLine i ∉ T) (x : WalshL2) :
     inner ℂ (walshL2 T) (walshRaise p x) = 0 := by
   rw [inner_walshL2_walshRaise]
-  exact Finset.sum_eq_zero fun i _ => if_neg (hT i)
+  exact Finset.sum_eq_zero fun i _ => ite_eq_right (hT i)
 
 theorem originRaise_norm_le (i : Fin 2) : ‖originRaise i‖ ≤ 1 := by
   calc

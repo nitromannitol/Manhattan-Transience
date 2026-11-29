@@ -154,7 +154,7 @@ theorem inner_type112WalshSynthesis_eq_zero (S : Finset LineIndex)
   have hterm : ∀ T : Type112Index,
       inner ℂ (walshL2 S) (c T • walshL2 T.1) = 0 := by
     intro T
-    rw [inner_smul_right, inner_walshL2, if_neg]
+    rw [inner_smul_right, inner_walshL2, ite_eq_right]
     · simp
     · intro hST
       apply hS

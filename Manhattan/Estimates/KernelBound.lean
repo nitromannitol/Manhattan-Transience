@@ -323,8 +323,8 @@ theorem torusIntegral_indicator_inv_cube_le {A : ℝ} (hA : 0 < A) :
           (Set.Icc A Real.pi).indicator (fun y => (y ^ 3)⁻¹) x := by
       intro x hx
       by_cases hxA : A ≤ x
-      · rw [if_pos hxA, Set.indicator_of_mem (Set.mem_Icc.mpr ⟨hxA, hx.2⟩)]
-      · rw [if_neg hxA, Set.indicator_of_notMem (by simp [hxA])]
+      · rw [ite_eq_left hxA, Set.indicator_of_mem (Set.mem_Icc.mpr ⟨hxA, hx.2⟩)]
+      · rw [ite_eq_right hxA, Set.indicator_of_notMem (by simp [hxA])]
     have hstep : torusIntegral (fun s => if A ≤ s then (s ^ 3)⁻¹ else 0) =
         (2 * Real.pi)⁻¹ * ∫ x in A..Real.pi, (x ^ 3)⁻¹ := by
       rw [torusIntegral, smul_eq_mul]
@@ -339,7 +339,7 @@ theorem torusIntegral_indicator_inv_cube_le {A : ℝ} (hA : 0 < A) :
       (by positivity)
   · have hzeroOn : ∀ x ∈ torus, (if A ≤ x then (x ^ 3)⁻¹ else 0) = 0 := by
       intro x hx
-      exact if_neg (by linarith [hx.2])
+      exact ite_eq_right (by linarith [hx.2])
     have hval : torusIntegral (fun s => if A ≤ s then (s ^ 3)⁻¹ else 0) = 0 := by
       rw [torusIntegral, smul_eq_mul,
         setIntegral_congr_fun measurableSet_torus hzeroOn, integral_zero, mul_zero]

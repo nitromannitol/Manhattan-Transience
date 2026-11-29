@@ -40,11 +40,11 @@ theorem intervalIntegrable_of_bounded {f : ℝ → ℝ} (hf : Measurable f) {C :
     (hb : ∀ x, |f x| ≤ C) (a b : ℝ) :
     IntervalIntegrable f volume a b := by
   refine ⟨?_, ?_⟩
-  · haveI : IsFiniteMeasure (volume.restrict (Set.Ioc a b)) :=
+  · have : IsFiniteMeasure (volume.restrict (Set.Ioc a b)) :=
       ⟨by rw [Measure.restrict_apply_univ]; exact measure_Ioc_lt_top⟩
     exact Integrable.mono' (integrable_const C) hf.aestronglyMeasurable
       (Filter.Eventually.of_forall fun x => by simpa [Real.norm_eq_abs] using hb x)
-  · haveI : IsFiniteMeasure (volume.restrict (Set.Ioc b a)) :=
+  · have : IsFiniteMeasure (volume.restrict (Set.Ioc b a)) :=
       ⟨by rw [Measure.restrict_apply_univ]; exact measure_Ioc_lt_top⟩
     exact Integrable.mono' (integrable_const C) hf.aestronglyMeasurable
       (Filter.Eventually.of_forall fun x => by simpa [Real.norm_eq_abs] using hb x)

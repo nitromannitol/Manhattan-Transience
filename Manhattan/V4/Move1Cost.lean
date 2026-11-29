@@ -104,10 +104,10 @@ theorem type112CoefficientAt_rawShiftTwist_col_zero {k : ℝ → ℝ → ℝ →
       intro hEq
       subst hEq
       exact not_isType112_tripleToFinset_rowDiag m 0 h112
-    rw [dif_pos h112, Manhattan.type112ShiftTwist_apply, rawType112Coefficients_apply,
+    rw [dite_eq_left h112, Manhattan.type112ShiftTwist_apply, rawType112Coefficients_apply,
       mFourierCoeff_rawL2 hk, type112RawIndex_tripleToFinset_col hmm h112]
     rw [rawFourierCoefficient_col_zero hodd (n := ![min m m', max m m', 0]) rfl, mul_zero]
-  · rw [dif_neg h112]
+  · rw [dite_eq_right h112]
 
 /-- **(P3) at the Walsh level.**  The two-row lowering component of the Version 4
 degree-three competitor vanishes identically. -/

@@ -177,7 +177,7 @@ theorem correctedHorizontalEnergyInterface_exists_of_unnormalized
   have hmajorant :
       Manhattan.Operator.correctedMajorant correctedCompetitorCutoff lambda p =
         (|p 0| ^ 2 * (q.scaleLog |p 0|) ^ (3 / 2 : ℝ))⁻¹ := by
-    rw [Manhattan.Operator.correctedMajorant, if_neg hmaxNe, one_div,
+    rw [Manhattan.Operator.correctedMajorant, ite_eq_right hmaxNe, one_div,
       hmax, hscale]
   refine ⟨hcert, hnormalization, ?_⟩
   change
@@ -245,9 +245,9 @@ theorem correctedMajorant_nonneg {r0 lambda : ℝ} (hlambda : 0 < lambda)
     (p : Fin 2 → ℝ) :
     0 ≤ Manhattan.Operator.correctedMajorant r0 lambda p := by
   by_cases hzero : Manhattan.Operator.maxFrequency p = 0
-  · rw [Manhattan.Operator.correctedMajorant, if_pos hzero]
+  · rw [Manhattan.Operator.correctedMajorant, ite_eq_left hzero]
     exact driftlessMajorant_nonneg hlambda p
-  · rw [Manhattan.Operator.correctedMajorant, if_neg hzero]
+  · rw [Manhattan.Operator.correctedMajorant, ite_eq_right hzero]
     apply one_div_nonneg.mpr
     apply mul_nonneg (sq_nonneg _)
     exact Real.rpow_nonneg

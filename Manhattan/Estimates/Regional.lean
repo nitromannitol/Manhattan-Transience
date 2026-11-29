@@ -100,7 +100,7 @@ theorem smallSquare_measureReal {lambda : ℝ} (hlambda : 0 < lambda)
     hsqrtOne.trans_lt (by linarith [Real.two_le_pi])
   have hs : smallSquare lambda = s ×ˢ s := by
     ext z
-    simp only [smallSquare, squareRadius, Set.mem_setOf_eq, Set.mem_prod, max_le_iff,
+    simp only [smallSquare, squareRadius, Set.mem_ofPred_eq, Set.mem_prod, max_le_iff,
       abs_le, s]
     aesop
   have hsMeas : MeasurableSet s := measurableSet_Icc
@@ -392,7 +392,7 @@ private theorem positiveAnnulusLine_integrable {r0 lambda : ℝ}
       exact mul_le_mul hxLower (pow_le_pow_left₀ (by norm_num) hrootOne 3)
         (by norm_num) hxPos.le
     have hdenPos : 0 < x * Real.sqrt (annulusLog r0 x) ^ 3 := by positivity
-    rw [positiveAnnulusLine, if_pos hx]
+    rw [positiveAnnulusLine, ite_eq_left hx]
     unfold annulusLineKernel
     rw [Real.norm_eq_abs,
       abs_of_nonneg (inv_nonneg.mpr hdenPos.le)]
@@ -400,7 +400,7 @@ private theorem positiveAnnulusLine_integrable {r0 lambda : ℝ}
     rw [show majorant x = B by
       simp [majorant, hsqrtPos.trans hx.1, hx.2]]
     exact (inv_le_inv₀ hdenPos (by positivity)).2 hden
-  · rw [positiveAnnulusLine, if_neg hx, norm_zero]
+  · rw [positiveAnnulusLine, ite_eq_right hx, norm_zero]
     exact (Set.indicator_nonneg fun _ _ => inv_nonneg.mpr
       (mul_nonneg (Real.sqrt_nonneg _) (by norm_num))) x
 
@@ -415,7 +415,7 @@ theorem annulusLine_torusIntegral_le_four {r0 lambda : ℝ}
   · have hzero : annulusLine r0 lambda = fun _ => 0 := by
       funext x
       simp only [annulusLine, positiveAnnulusLine]
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hx
       exact har (hx.1.le.trans hx.2.le)
     rw [hzero]
@@ -448,10 +448,10 @@ theorem annulusLine_torusIntegral_le_four {r0 lambda : ℝ}
         (Set.Ioo (Real.sqrt lambda) (r0 / 2)).indicator (annulusLineKernel r0) by
       funext x
       by_cases hx : Real.sqrt lambda < x ∧ x < r0 / 2
-      · rw [positiveAnnulusLine, if_pos hx]
+      · rw [positiveAnnulusLine, ite_eq_left hx]
         have hxmem : x ∈ Set.Ioo (Real.sqrt lambda) (r0 / 2) := hx
         rw [Set.indicator_of_mem hxmem]
-      · rw [positiveAnnulusLine, if_neg hx]
+      · rw [positiveAnnulusLine, ite_eq_right hx]
         have hxmem : x ∉ Set.Ioo (Real.sqrt lambda) (r0 / 2) := hx
         rw [Set.indicator_of_notMem hxmem]]
     rw [integral_indicator measurableSet_Ioo,
@@ -574,7 +574,7 @@ private theorem frequencyMajorant_le_annulusEnvelope {r0 lambda : ℝ}
         Operator.correctedMajorant r0 lambda ![z.1, z.2] := min_le_right _ _
     _ = (a ^ 2 *
         Operator.frequencyLogScale r0 lambda ![z.1, z.2] ^ (3 / 2 : ℝ))⁻¹ := by
-      rw [Operator.correctedMajorant, if_neg hmaxNe, one_div]
+      rw [Operator.correctedMajorant, ite_eq_right hmaxNe, one_div]
       rw [hmax]
     _ ≤ (a ^ 2 * annulusLog r0 a ^ (3 / 2 : ℝ))⁻¹ :=
       (inv_le_inv₀ hrightPos hleftPos).2 hdenLe
@@ -613,7 +613,7 @@ theorem frequencyMajorant_le_annulusWedges {r0 lambda : ℝ}
       nlinarith [sq_nonneg (|z.1| - |z.2|), abs_nonneg z.1, abs_nonneg z.2]
     have hwedge : (|z.1| ^ 2 * Real.sqrt (annulusLog r0 |z.1|) ^ 3)⁻¹ ≤
         annulusWedgeX r0 lambda z := by
-      rw [annulusWedgeX, if_pos hxRegion]
+      rw [annulusWedgeX, ite_eq_left hxRegion]
       exact (inv_le_inv₀ (mul_pos (sq_pos_of_pos hxPos) hrootPos)
         (mul_pos hsumPos hrootPos)).2 hdenLe
     calc
@@ -646,7 +646,7 @@ theorem frequencyMajorant_le_annulusWedges {r0 lambda : ℝ}
     have hwedge : (|z.2| ^ 2 * Real.sqrt (annulusLog r0 |z.2|) ^ 3)⁻¹ ≤
         annulusWedgeY r0 lambda z := by
       unfold annulusWedgeY
-      rw [annulusWedgeX, if_pos hyRegion]
+      rw [annulusWedgeX, ite_eq_left hyRegion]
       exact (inv_le_inv₀ (mul_pos (sq_pos_of_pos hyPos) hrootPos)
         (mul_pos hsumPos hrootPos)).2 hdenLe
     calc
@@ -689,7 +689,7 @@ private theorem annulusWedgeX_le {r0 lambda : ℝ} (hlambda : 0 < lambda)
     (z : ℝ × ℝ) : annulusWedgeX r0 lambda z ≤ 2 / lambda := by
   by_cases hz : Real.sqrt lambda < |z.1| ∧ |z.1| < r0 / 2
   swap
-  · rw [annulusWedgeX, if_neg hz]
+  · rw [annulusWedgeX, ite_eq_right hz]
     positivity
   have hxPos : 0 < |z.1| := (Real.sqrt_pos.2 hlambda).trans hz.1
   have hxSq : lambda < z.1 ^ 2 := by
@@ -716,7 +716,7 @@ private theorem annulusWedgeX_le {r0 lambda : ℝ} (hlambda : 0 < lambda)
   have hdenPos : 0 < ((z.1 ^ 2 + z.2 ^ 2) / 2) *
       Real.sqrt (annulusLog r0 |z.1|) ^ 3 :=
     (div_pos hlambda (by norm_num)).trans_le hdenLower
-  rw [annulusWedgeX, if_pos hz]
+  rw [annulusWedgeX, ite_eq_left hz]
   calc
     (((z.1 ^ 2 + z.2 ^ 2) / 2) *
         Real.sqrt (annulusLog r0 |z.1|) ^ 3)⁻¹ ≤ (lambda / 2)⁻¹ :=
@@ -758,7 +758,7 @@ private theorem annulusWedgeX_torusIntegral_le {r0 lambda x : ℝ}
   swap
   · have hzero : (fun y => annulusWedgeX r0 lambda (x, y)) = fun _ => 0 := by
       funext y
-      rw [annulusWedgeX, if_neg hx]
+      rw [annulusWedgeX, ite_eq_right hx]
     rw [hzero]
     simp [torusIntegral, annulusLine, positiveAnnulusLine, hx]
   have hxPos : 0 < |x| := (Real.sqrt_pos.2 hlambda).trans hx.1
@@ -767,7 +767,7 @@ private theorem annulusWedgeX_torusIntegral_le {r0 lambda x : ℝ}
   have hfun : (fun y => annulusWedgeX r0 lambda (x, y)) =
       fun y => c * (|x| ^ 2 + 1 ^ 2 * y ^ 2)⁻¹ := by
     funext y
-    rw [annulusWedgeX, if_pos hx]
+    rw [annulusWedgeX, ite_eq_left hx]
     dsimp [c]
     rw [one_pow, one_mul, sq_abs]
     field_simp [Real.sqrt_pos.2 hlogPos |>.ne']
@@ -778,7 +778,7 @@ private theorem annulusWedgeX_torusIntegral_le {r0 lambda x : ℝ}
         c * (1 / (|x| * 1)) := by
       exact mul_le_mul_of_nonneg_left hcauchy (by dsimp [c]; positivity)
     _ = 2 * annulusLine r0 lambda x := by
-      rw [annulusLine, positiveAnnulusLine, if_pos hx]
+      rw [annulusLine, positiveAnnulusLine, ite_eq_left hx]
       unfold annulusLineKernel
       dsimp [c]
       field_simp [hxPos.ne', Real.sqrt_pos.2 hlogPos |>.ne']
@@ -816,7 +816,7 @@ private theorem annulusLine_le {r0 lambda : ℝ} (hlambda : 0 < lambda)
         nlinarith [pow_le_pow_left₀ (by norm_num : 0 ≤ (1 : ℝ)) hrootOne 3]
   have hdenPos : 0 < |x| * Real.sqrt (annulusLog r0 |x|) ^ 3 :=
     (Real.sqrt_pos.2 hlambda).trans_le hdenLower
-  rw [annulusLine, positiveAnnulusLine, if_pos hx]
+  rw [annulusLine, positiveAnnulusLine, ite_eq_left hx]
   unfold annulusLineKernel
   exact (inv_le_inv₀ hdenPos (Real.sqrt_pos.2 hlambda)).2 hdenLower
 

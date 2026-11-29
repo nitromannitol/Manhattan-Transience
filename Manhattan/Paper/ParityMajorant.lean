@@ -175,9 +175,9 @@ theorem card_type112Slots_le (σ : Fin 4 → Axis) (r : Fin 4)
   have h := key σ r hr
   unfold slotCount
   split_ifs with ha
-  · rw [if_pos ha] at h
+  · rw [ite_eq_left ha] at h
     exact_mod_cast h
-  · rw [if_neg ha] at h
+  · rw [ite_eq_right ha] at h
     exact_mod_cast h
 
 /-- A reordering of the pattern `hhv` is a pattern of type `112`. -/
@@ -410,7 +410,7 @@ theorem re_inner_rawRaise_hInv_le {lam : ℝ} (hlam : 0 < lam) (p : Fin 2 → �
     rw [← h, Fintype.sum_prod_type, sum_univ_axis]
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun τ _ => ?_
-    simp only [slotCount, axisIndex, if_true, reduceCtorEq, if_false]
+    simp only [slotCount, axisIndex, ite_true, reduceCtorEq, ite_false]
     ring
   -- the half-sine form
   have hB : ∀ τ : Fin 3 → Axis, 3 * B 0 τ + 2 * B 1 τ ≤

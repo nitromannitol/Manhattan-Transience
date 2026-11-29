@@ -224,7 +224,8 @@ def l2Eval (i : ι) : ℓ²(ι, ℂ) →L[ℂ] ℂ :=
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
     1 (fun c => by
-      simpa using lp.norm_apply_le_norm (by norm_num : (2 : ENNReal) ≠ 0) c i)
+      rw [one_mul]
+      exact lp.norm_apply_le_norm (by norm_num : (2 : ENNReal) ≠ 0) c i)
 
 @[simp] theorem l2Eval_apply (i : ι) (c : ℓ²(ι, ℂ)) : l2Eval i c = c i := rfl
 
@@ -583,7 +584,7 @@ theorem orderedRepresentativeProjection_offDiagonalProjection
     have hmem : degreeEnum S ∈ degreeRange n := ⟨S, rfl⟩
     rw [orderedRepresentativeProjection_apply, Set.indicator_of_mem hmem,
       orderedRepresentativeProjection_apply, Set.indicator_of_mem hmem,
-      offDiagonalProjection_apply, if_pos (injective_degreeEnum_tuple n S)]
+      offDiagonalProjection_apply, ite_eq_left (injective_degreeEnum_tuple n S)]
   · rw [orderedRepresentativeProjection_apply, Set.indicator_of_notMem h,
       orderedRepresentativeProjection_apply, Set.indicator_of_notMem h]
 

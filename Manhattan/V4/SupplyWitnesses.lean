@@ -200,9 +200,9 @@ theorem fourier_unitProfile (k : ℤ) :
     ring
   rw [hbody, torusIntegral_intCharacter']
   by_cases hk : k = 0
-  · rw [if_pos hk, hk]
+  · rw [ite_eq_left hk, hk]
     norm_num
-  · rw [if_neg hk, if_neg (by omega : ¬ (-k = 0))]
+  · rw [ite_eq_right hk, ite_eq_right (by omega : ¬ (-k = 0))]
 
 /-- **(B-1b) is not `0 = 0`.**  At the constant row profile and the zero
 frequency the common value of the two sides of
@@ -213,7 +213,7 @@ theorem strict_mixedFourierCoefficient_raising :
         1 0 = (2 : ℂ)⁻¹ := by
   rw [mixedFourierCoefficient_raising unitProfile_periodic unitProfile_memLp 1 0,
     Manhattan.type12WalshAnalysis, Manhattan.walshSectorAnalysis_apply,
-    inner_mixedPair_walshRaise_axisDegreeOne zeroP _ 1 0, if_pos rfl,
+    inner_mixedPair_walshRaise_axisDegreeOne zeroP _ 1 0, ite_eq_left rfl,
     fourier_unitProfile, fourier_unitProfile, zeroP_one]
   norm_num
 

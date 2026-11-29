@@ -47,7 +47,7 @@ def IsType112Supported (x : WalshL2) : Prop :=
 theorem isType112Supported_walshL2 (T : Type112Index) :
     IsType112Supported (walshL2 T.1) := by
   intro S hS
-  rw [walshCoefficientAt, inner_walshL2, if_neg]
+  rw [walshCoefficientAt, inner_walshL2, ite_eq_right]
   intro hST
   exact hS (hST ▸ T.2)
 
@@ -55,7 +55,7 @@ theorem isType112Supported_type112WalshSynthesis (c : ℓ²(Type112Index, ℂ)) 
     IsType112Supported (type112WalshSynthesis c) := by
   intro S hS
   rw [walshCoefficientAt, inner_walshL2_type112WalshSynthesis,
-    type112CoefficientAt, dif_neg hS]
+    type112CoefficientAt, dite_eq_right hS]
 
 theorem isType112Supported_walshSynthesis (k : (ℤ × ℤ × ℤ) →₀ ℂ) :
     IsType112Supported (walshSynthesis (type112FinsetCoefficient k)) := by

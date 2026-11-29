@@ -200,7 +200,7 @@ theorem inner_walshL2 (S T : Finset LineIndex) :
   · subst T
     simp [walshCharacter]
   · have hne : (S ∆ T).Nonempty := Finset.symmDiff_nonempty.mpr h
-    rw [integral_walshCharacter_eq_zero hne, if_neg h]
+    rw [integral_walshCharacter_eq_zero hne, ite_eq_right h]
 
 /-- The Walsh family is an orthonormal system. -/
 theorem orthonormal_walshL2 : Orthonormal ℂ walshL2 := by

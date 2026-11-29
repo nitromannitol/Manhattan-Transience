@@ -118,7 +118,7 @@ theorem driftlessMajorant_le_corrected_of_lowLog
         Manhattan.Operator.correctedMajorant correctedCompetitorCutoff lambda p := by
   let a := Manhattan.Operator.maxFrequency p
   by_cases ha : a = 0
-  · rw [Manhattan.Operator.correctedMajorant, if_pos ha]
+  · rw [Manhattan.Operator.correctedMajorant, ite_eq_left ha]
     exact le_mul_of_one_le_left
       (driftlessMajorant_nonneg hlambda p) correctedLowLogConstant_one_le
   · let L := Manhattan.Operator.frequencyLogScale
@@ -169,7 +169,7 @@ theorem driftlessMajorant_le_corrected_of_lowLog
           mul_le_mul_of_nonneg_left hpow (by positivity)
         _ = correctedLowLogConstant := by
           rfl
-    rw [Manhattan.Operator.correctedMajorant, if_neg ha]
+    rw [Manhattan.Operator.correctedMajorant, ite_eq_right ha]
     have hquotient : Manhattan.Operator.driftlessMajorant lambda p ≤
         correctedLowLogConstant / (a ^ 2 * L ^ (3 / 2 : ℝ)) :=
       (le_div_iff₀ hden).2 hproduct
@@ -183,7 +183,7 @@ theorem driftlessMajorant_le_corrected_of_maxFrequency_eq_zero
     Manhattan.Operator.driftlessMajorant lambda p ≤
       correctedLowLogConstant *
         Manhattan.Operator.correctedMajorant correctedCompetitorCutoff lambda p := by
-  rw [Manhattan.Operator.correctedMajorant, if_pos hzero]
+  rw [Manhattan.Operator.correctedMajorant, ite_eq_left hzero]
   exact le_mul_of_one_le_left
     (driftlessMajorant_nonneg hlambda p) correctedLowLogConstant_one_le
 

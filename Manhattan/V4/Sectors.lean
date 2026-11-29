@@ -81,7 +81,7 @@ theorem hMinusEnergy_empty_add {lambda : ℝ} (hlambda : 0 < lambda) (p : Fin 2 
   have hzero := inner_empty_hInverse_eq_zero hlambda p hv
   have hinvempty := Manhattan.concreteHInverse_empty hlambda p
   have h1 : inner ℂ (Manhattan.walshL2 ∅) (Manhattan.walshL2 ∅) = (1 : ℂ) := by
-    rw [Manhattan.inner_walshL2, if_pos rfl]
+    rw [Manhattan.inner_walshL2, ite_eq_left rfl]
   have h2 : inner ℂ v (Manhattan.walshL2 ∅) = 0 := by
     rw [← InnerProductSpace.conj_inner_symm, hv, map_zero]
   rw [DissipativeSkewPair.hMinusEnergy, DissipativeSkewPair.hMinusEnergy, map_add,
@@ -115,17 +115,17 @@ theorem unnormalizedResidual_eq_three_sectors (p : Fin 2 → ℝ) (b : ℝ) {c :
     inner_walshL2_walshSectorComponent, inner_walshL2_walshSectorComponent]
   by_cases hempty : U = ∅
   · subst hempty
-    rw [if_pos rfl, if_neg (by simp), if_neg (by simp), hc]
+    rw [ite_eq_left rfl, ite_eq_right (by simp), ite_eq_right (by simp), hc]
     ring
-  rw [if_neg hempty, mul_zero, zero_add]
+  rw [ite_eq_right hempty, mul_zero, zero_add]
   by_cases h2 : U.card = 2
-  · rw [if_pos h2, if_neg (by omega), add_zero]
+  · rw [ite_eq_left h2, ite_eq_right (by omega), add_zero]
   by_cases h4 : U.card = 4
-  · rw [if_neg h2, if_pos h4, zero_add]
-  rw [if_neg h2, if_neg h4, add_zero]
+  · rw [ite_eq_right h2, ite_eq_left h4, zero_add]
+  rw [ite_eq_right h2, ite_eq_right h4, add_zero]
   have hcard : U.card ≠ 0 := fun h => hempty (Finset.card_eq_zero.mp h)
   rw [unnormalizedResidual, inner_sub_right, inner_smul_right,
-    Manhattan.inner_walshL2, if_neg hempty, map_add, inner_add_right,
+    Manhattan.inner_walshL2, ite_eq_right hempty, map_add, inner_add_right,
     inner_walshL2_concreteFiberA_eq_zero hf p (by omega) (by omega),
     inner_walshL2_concreteFiberA_eq_zero hk p (by omega) (by omega)]
   simp
@@ -138,7 +138,7 @@ theorem inner_empty_sector_sum (x : WalshL2) :
           + walshSectorComponent (fun S => S.card = 4) x) = 0 := by
   classical
   rw [inner_add_right, inner_walshL2_walshSectorComponent,
-    inner_walshL2_walshSectorComponent, if_neg (by simp), if_neg (by simp), add_zero]
+    inner_walshL2_walshSectorComponent, ite_eq_right (by simp), ite_eq_right (by simp), add_zero]
 
 /-- **The Version 4 residual dual energy, split.**  The degree-zero summand
 keeps the coefficient `1`; only the two higher sectors pay the parallelogram

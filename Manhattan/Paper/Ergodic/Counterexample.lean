@@ -63,7 +63,7 @@ theorem ae_eq_translate_altBase :
     ∀ᵐ ω ∂ergodicLaw, ∃ x : Site, ω = translateEnvironment x altBase := by
   rw [MeasureTheory.ae_iff]
   refine measure_mono_null (fun ω hω => ?_) ergodicLaw_compl_range
-  simp only [Set.mem_setOf_eq, not_exists] at hω
+  simp only [Set.mem_ofPred_eq, not_exists] at hω
   simp only [Set.mem_compl_iff, Set.mem_range, not_exists]
   intro uv huv
   exact hω (transitionSite (.positive, .positive) uv)
@@ -74,7 +74,7 @@ theorem ae_discreteGreen_eq_top (h : SimpleRandomWalkRecurrent) :
     ∀ᵐ ω ∂ergodicLaw, discreteGreen ω 0 = ⊤ := by
   rw [MeasureTheory.ae_iff]
   refine measure_mono_null (fun ω hω => ?_) ergodicLaw_compl_range
-  simp only [Set.mem_setOf_eq] at hω
+  simp only [Set.mem_ofPred_eq] at hω
   simp only [Set.mem_compl_iff, Set.mem_range, not_exists]
   intro uv huv
   exact hω (huv ▸ discreteGreen_altEnv_eq_top h uv)
@@ -88,8 +88,8 @@ theorem ergodicLaw_two_lines :
       ω (.horizontal, 1) = .positive} = 0 := by
   classical
   rw [ergodicLaw_apply, sum_signPair]
-  simp only [Set.indicator_apply, Set.mem_setOf_eq, altEnv_horizontal, parityShift_zero,
-    parityShift_one, flipOrientation, and_false, false_and, if_false, reduceCtorEq]
+  simp only [Set.indicator_apply, Set.mem_ofPred_eq, altEnv_horizontal, parityShift_zero,
+    parityShift_one, flipOrientation, and_false, false_and, ite_false, reduceCtorEq]
   simp
 
 /-- Under the product law of the paper they are independent, so that event has

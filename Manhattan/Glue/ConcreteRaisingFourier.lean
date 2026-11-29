@@ -122,7 +122,7 @@ theorem inner_walshL2_walshRaiseDir_patternLines {d : Type} [Fintype d]
             inner ℂ (walshL2 (patternLines j (n - patternShift i j))) x -
           Complex.exp (-Complex.I * p i) *
             inner ℂ (walshL2 (patternLines j (n + patternShift i j))) x) := by
-  rw [inner_walshL2_walshRaiseDir, if_pos (Finset.mem_insert_self _ _),
+  rw [inner_walshL2_walshRaiseDir, ite_eq_left (Finset.mem_insert_self _ _),
     Finset.erase_insert hn, translateWalshIndex_patternLines_neg,
     translateWalshIndex_patternLines_pos]
 
@@ -150,7 +150,7 @@ theorem inner_walshL2_walshRaise_patternLines {d : Type} [Fintype d]
   rw [Finset.sum_eq_single i]
   · exact inner_walshL2_walshRaiseDir_patternLines j p i x n (hn i)
   · intro i' _ hne
-    rw [inner_walshL2_walshRaiseDir, if_neg]
+    rw [inner_walshL2_walshRaiseDir, ite_eq_right]
     intro hmem
     rcases Finset.mem_insert.mp hmem with h | h
     · exact originLine_ne i' i hne h

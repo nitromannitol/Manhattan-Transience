@@ -92,8 +92,8 @@ private theorem translateFinset_neg (x : Operator.Lattice) (S : Finset LineIndex
   ext l
   rcases l with ⟨i, k⟩
   cases i <;>
-    simp [translateFinset, Equiv.finsetCongr_apply, lineTranslation, latticeToSite,
-      transverseCoordinate]
+    simp [translateFinset, Equiv.finsetCongr_apply, Equiv.finsetCongr_symm, lineTranslation,
+      latticeToSite, transverseCoordinate]
 
 private theorem translateFinset_zero (S : Finset LineIndex) :
     translateFinset 0 S = S := by
@@ -216,13 +216,13 @@ private theorem walshCharacter_toggle (l : LineIndex) (S : Finset LineIndex)
     walshCharacter (toggleFinset l S) omega =
       coordinateCharacter l omega * walshCharacter S omega := by
   by_cases hl : l ∈ S
-  · rw [coordinate_mul_walshCharacter, if_pos hl]
+  · rw [coordinate_mul_walshCharacter, ite_eq_left hl]
     congr 1
     ext k
     simp only [toggleFinset_apply, Finset.mem_symmDiff, Finset.mem_singleton,
       Finset.mem_erase]
     by_cases hkl : k = l <;> simp_all
-  · rw [coordinate_mul_walshCharacter, if_neg hl]
+  · rw [coordinate_mul_walshCharacter, ite_eq_right hl]
     congr 1
     ext k
     simp only [toggleFinset_apply, Finset.mem_symmDiff, Finset.mem_singleton,
@@ -465,7 +465,8 @@ theorem concreteFiberA_formula (p : Fin 2 → ℝ) :
 theorem concreteFiberS_selfAdjoint (p : Fin 2 → ℝ) :
     IsSelfAdjoint (concreteFiberS p) := by
   have hsum : IsSelfAdjoint (∑ i, fiberSymmetricTerm p i) :=
-    isSelfAdjoint_sum Finset.univ fun i _ => fiberSymmetricTerm_isSelfAdjoint p i
+    isSelfAdjoint_sum (R := WalshL2 →L[ℂ] WalshL2) Finset.univ
+      fun i _ => fiberSymmetricTerm_isSelfAdjoint p i
   have hhalf : IsSelfAdjoint ((2 : ℂ)⁻¹) := by
     norm_num [isSelfAdjoint_iff]
   exact hhalf.smul hsum

@@ -58,7 +58,7 @@ private theorem frequencyCharacter_memLp_top (x : Manhattan.Operator.Lattice) :
 character. -/
 def frequencyPhaseMultiply (x : Manhattan.Operator.Lattice)
     (f : PositionFrequencyL2) : PositionFrequencyL2 :=
-  ((Lp.memLp f).mul' (frequencyCharacter_memLp_top x)).toLp
+  ((frequencyCharacter_memLp_top x).fun_mul (Lp.memLp f)).toLp
     (fun t ↦ frequencyCharacter x t * f t)
 
 theorem frequencyPhaseMultiply_apply_ae (x : Manhattan.Operator.Lattice)
@@ -67,7 +67,7 @@ theorem frequencyPhaseMultiply_apply_ae (x : Manhattan.Operator.Lattice)
       Measure.pi fun _ : Fin 2 ↦
         (AddCircle.haarAddCircle : Measure UnitAddCircle)]
       fun t ↦ frequencyCharacter x t * f t :=
-  MemLp.coeFn_toLp ((Lp.memLp f).mul' (frequencyCharacter_memLp_top x))
+  MemLp.coeFn_toLp ((frequencyCharacter_memLp_top x).fun_mul (Lp.memLp f))
 
 private theorem frequencyPhaseMultiply_add (x : Manhattan.Operator.Lattice)
     (f g : PositionFrequencyL2) :
@@ -121,7 +121,8 @@ private theorem frequencyPhaseMultiply_norm (x : Manhattan.Operator.Lattice)
   unfold frequencyPhaseMultiply
   rw [Lp.norm_toLp, Lp.norm_def]
   congr 1
-  apply eLpNorm_congr_norm_ae
+  refine eLpNorm_congr_norm_ae ?_ (Lp.aestronglyMeasurable f) ?_
+  · exact (MemLp.fun_mul (r := 2) (frequencyCharacter_memLp_top x) (Lp.memLp f)).aestronglyMeasurable
   filter_upwards with t
   simp [frequencyCharacter, UnitAddTorus.mFourier]
 
@@ -333,7 +334,8 @@ theorem torusFiberGenerator_eq_concreteFiberGenerator
   change _ = Manhattan.concreteFiberS p + Manhattan.concreteFiberA p
   rw [Manhattan.concreteFiberS_formula, Manhattan.concreteFiberA_formula]
   simp_rw [hplus, hminus]
-  rw [← smul_add, ← Finset.sum_add_distrib]
+  refine Eq.trans ?_ (smul_add _ _ _)
+  rw [← Finset.sum_add_distrib]
 
 /-- Every torus point has its canonical real representative, and the
 intrinsic torus fiber is exactly the certified generator at that
@@ -368,8 +370,9 @@ theorem concreteFiberDirectIntegral_coordinate
                 (K ((translateWalshIndexEquiv
                   (-Manhattan.Operator.axisVector i)).symm
                     ((toggleOriginWalshIndexEquiv i).symm S))))) := by
-  simp [concreteFiberDirectIntegral, fiberwiseSymmetricTerm,
-    fiberwiseSkewTerm, fiberwiseTranslatedStep, fiberwiseOriginSign]
+  simp only [concreteFiberDirectIntegral, smul_apply, sum_apply,
+    Fin.sum_univ_two]
+  rfl
 
 /-- The vector Fourier transform carries each joint translated step to its
 independently defined pointwise fiber step. -/

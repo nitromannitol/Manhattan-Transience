@@ -505,15 +505,15 @@ theorem two_mul_re_inner_parityWeightOp_ordered_le {lam : ℝ} (hlam : 0 ≤ lam
   set Sr : Set Manhattan.RawType112Index := {m | m 0 ≠ m 1} with hSrdef
   have hSp : ∀ m n : Manhattan.RawType112Index, m 0 - n 0 = m 1 - n 1 → (n ∈ Sp ↔ m ∈ Sp) := by
     intro m n h
-    simp only [hSpdef, Set.mem_setOf_eq]
+    simp only [hSpdef, Set.mem_ofPred_eq]
     omega
   have hSn : ∀ m n : Manhattan.RawType112Index, m 0 - n 0 = m 1 - n 1 → (n ∈ Sn ↔ m ∈ Sn) := by
     intro m n h
-    simp only [hSndef, Set.mem_setOf_eq]
+    simp only [hSndef, Set.mem_ofPred_eq]
     omega
   have hSr : ∀ m n : Manhattan.RawType112Index, m 0 - n 0 = m 1 - n 1 → (n ∈ Sr ↔ m ∈ Sr) := by
     intro m n h
-    simp only [hSrdef, Set.mem_setOf_eq]
+    simp only [hSrdef, Set.mem_ofPred_eq]
     omega
   have hpos := re_inner_parityWeightOp_nonneg hlam P
   have h1 : RCLike.re (inner ℂ (T (l2SupportProjection Sr d)) (l2SupportProjection Sr d)) ≤
@@ -532,10 +532,10 @@ theorem two_mul_re_inner_parityWeightOp_ordered_le {lam : ℝ} (hlam : 0 ≤ lam
         Set.indicator_of_notMem (show m ∉ Sn from fun h' => absurd h' (not_lt.mpr h.le)), add_zero]
     · rw [Set.indicator_of_notMem (show m ∉ Sr from fun h' => h' h),
         Set.indicator_of_notMem (show m ∉ Sp from fun h' => by
-          simp only [hSpdef, Set.mem_setOf_eq] at h'
+          simp only [hSpdef, Set.mem_ofPred_eq] at h'
           omega),
         Set.indicator_of_notMem (show m ∉ Sn from fun h' => by
-          simp only [hSndef, Set.mem_setOf_eq] at h'
+          simp only [hSndef, Set.mem_ofPred_eq] at h'
           omega), add_zero]
     · rw [Set.indicator_of_mem (show m ∈ Sr from ne_of_gt h),
         Set.indicator_of_notMem (show m ∉ Sp from fun h' => absurd h' (not_lt.mpr h.le)),

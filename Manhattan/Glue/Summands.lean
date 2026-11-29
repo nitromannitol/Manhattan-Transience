@@ -148,8 +148,9 @@ theorem hEnergy_correctedRowVector_eq {q : Manhattan.Estimates.Parameters}
           (correctedLowDegreeData hlambda p hcert hnormalization)) =
       Manhattan.Estimates.degreeOneEnergy q (p 0) := by
   rw [correctedRowVector,
-    correctedLowDegreeData_row_eq hlambda p hcert hnormalization,
-    hEnergy_degreeOneRowShift, Manhattan.Estimates.degreeOneEnergy]
+    correctedLowDegreeData_row_eq hlambda p hcert hnormalization]
+  refine (hEnergy_degreeOneRowShift q.lambda p _ _).trans ?_
+  rw [Manhattan.Estimates.degreeOneEnergy]
 
 /-- **Summand 1 is discharged.**  Lemma 4.1 v3(b) supplies the constant. -/
 theorem summandOneBound_proved : ∃ C : ℝ, 0 ≤ C ∧ SummandOneBound C := by

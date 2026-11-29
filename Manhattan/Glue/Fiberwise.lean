@@ -370,8 +370,7 @@ theorem concreteFiberDirectIntegral_coordinate
                 (K ((translateWalshIndexEquiv
                   (-Manhattan.Operator.axisVector i)).symm
                     ((toggleOriginWalshIndexEquiv i).symm S))))) := by
-  simp only [concreteFiberDirectIntegral, smul_apply, sum_apply,
-    Fin.sum_univ_two]
+  simp only [concreteFiberDirectIntegral, smul_apply, Fin.sum_univ_two]
   rfl
 
 /-- The vector Fourier transform carries each joint translated step to its

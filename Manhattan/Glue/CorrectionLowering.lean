@@ -584,8 +584,9 @@ theorem mixedFourierCoefficient_correction {q : Estimates.Parameters}
     rw [rawFourierCoefficient_rawOffDiagonalPart hkB hper]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     by_cases hm : m = 0
-    · rw [ite_eq_left hm, ite_eq_left hm]
-    · rw [ite_eq_right hm, ite_eq_right hm, rawFourierCoefficient_periodizeRow]
+    · simp only [hm, ↓reduceIte]
+    · simp only [hm, ↓reduceIte]
+      rw [rawFourierCoefficient_periodizeRow]
   rw [mixedFourierCoefficient_rawD2StarMixed hoff, hraw, hraw,
     type112DStarMixed_eq, type112CoefficientAt_shiftedCorrection_pinned,
     type112CoefficientAt_shiftedCorrection_pinned]

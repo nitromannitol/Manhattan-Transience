@@ -222,13 +222,13 @@ has no prebuilt cache, so the first build compiles it as well as the library. Se
 and two files of `Paper/Constant/`. `lake build` compiles these too, through the library glob.
 `import Manhattan.MainTheorems` loads the main theorems and what they use.
 
-The toolchain is Lean `v4.32.0`. The dependencies are public repositories, pinned in
+The toolchain is Lean `v4.35.0-rc2`. The dependencies are public repositories, pinned in
 [`lakefile.lean`](lakefile.lean) and [`lake-manifest.json`](lake-manifest.json):
 
 - mathlib: `https://github.com/leanprover-community/mathlib4` at
-  `81a5d257c8e410db227a6665ed08f64fea08e997`.
+  `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
 - Lattice-Probability: `https://github.com/nitromannitol/Lattice-Probability` at
-  `bbe0b90a7cf0517db0578139aaab7f152edbc45e`.
+  `4813e841be22ce80bb1ad2d24ba606a63eb98b8a`.
 
 To reproduce the axiom reports and build the certificate and the comparator libraries:
 

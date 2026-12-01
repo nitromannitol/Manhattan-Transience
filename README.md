@@ -9,12 +9,9 @@ A Lean 4 formalization of the paper
 > *The randomly oriented Manhattan lattice in 2D is transient*,
 > [arXiv:2609.07621](https://arxiv.org/abs/2609.07621).
 
-The paper proves that the random walk on the randomly oriented Manhattan lattice of `ℤ²` is
-transient for almost every choice of the orientations. It also proves that the expected time the
-walk spends at its starting point, averaged over the orientations, is finite. Both main
-theorems are proved in Lean, with no hypothesis beyond the model of the paper. Nothing is assumed:
-the results of other works that the proofs use are in mathlib, in the library Lattice-Probability,
-or proved here. The library has no `sorry` and uses only the standard axioms.
+Orient every row and every column of $\mathbb Z^2$ by an independent fair coin. At each step the walker chooses one of the two lines through its site and follows its orientation.
+The walk is transient for almost every choice of orientations. The expected total time at its starting point, averaged over the orientations, is finite.
+Lean proves both theorems under the hypotheses of the paper.
 
 ## The paper
 

@@ -37,14 +37,14 @@ theorem latticeToSite_add (x y : Operator.Lattice) :
     latticeToSite (x + y) = latticeToSite x + latticeToSite y := by
   ext <;> rfl
 
-private noncomputable def reindexedWalshBasis
+noncomputable def reindexedWalshBasis
     (e : Finset LineIndex ≃ Finset LineIndex) :
     HilbertBasis (Finset LineIndex) ℂ WalshL2 :=
   HilbertBasis.mk (orthonormal_walshL2.comp e e.injective) <| by
     rw [e.surjective.range_comp, ← walshClosedSpan, walsh_complete]
 
 /-- The unitary operator induced by a permutation of the Walsh indices. -/
-private noncomputable def walshPermutation
+noncomputable def walshPermutation
     (e : Finset LineIndex ≃ Finset LineIndex) : WalshL2 ≃ₗᵢ[ℂ] WalshL2 :=
   walshBasis.repr.trans (reindexedWalshBasis e).repr.symm
 
@@ -64,11 +64,11 @@ private theorem walshPermutation_symm_apply
   simp only [LinearIsometryEquiv.apply_symm_apply, walshPermutation_apply,
     Equiv.apply_symm_apply]
 
-private def translateFinset (x : Operator.Lattice) :
+def translateFinset (x : Operator.Lattice) :
     Finset LineIndex ≃ Finset LineIndex :=
   (lineTranslation (latticeToSite x)).finsetCongr
 
-private def toggleFinset (l : LineIndex) :
+def toggleFinset (l : LineIndex) :
     Finset LineIndex ≃ Finset LineIndex where
   toFun S := S ∆ {l}
   invFun S := S ∆ {l}

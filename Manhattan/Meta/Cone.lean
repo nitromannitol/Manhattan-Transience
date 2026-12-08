@@ -13,7 +13,7 @@ public import Manhattan.V4.Move2Supply
 public import Manhattan.V4.Energy.Move1
 public import Manhattan.V4.Energy.Witnesses
 public import Manhattan.Frozen.Main.Theorem11
-public import Lean
+public meta import Lean
 
 @[expose] public section
 
@@ -22,7 +22,7 @@ open Lean Elab Command
 namespace Manhattan.Meta
 
 /-- Every constant reachable from `start` through types and proof terms. -/
-partial def collectCone (env : Lean.Environment) : List Name → NameSet → NameSet
+meta partial def collectCone (env : Lean.Environment) : List Name → NameSet → NameSet
   | [], acc => acc
   | n :: rest, acc =>
     if acc.contains n then collectCone env rest acc

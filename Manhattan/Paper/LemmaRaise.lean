@@ -1,6 +1,7 @@
 module
 
 public import Manhattan.Glue.RaisingEnergy
+public import Mathlib.Data.Fin.Tuple.Sort
 
 @[expose] public section
 

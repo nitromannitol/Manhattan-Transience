@@ -5,6 +5,10 @@ push.
 
     lake env lean tools/lint_simpnf.lean
 -/
-import Manhattan
+module
+
+public import Manhattan
+
+@[expose] public section
 
 #lint only simpNF in Manhattan

@@ -1,4 +1,8 @@
-import Manhattan.Paper.EffectiveEnergy
+module
+
+public import Manhattan.Paper.EffectiveEnergy
+
+@[expose] public section
 
 /-! Equation `eq:optimized` of the arXiv version (`paper/arxiv/main.tex:1052-1067`) with the
 constant `16`, in the form `prop:frequency` uses: for `0 < r₀ ≤ 1/4`, on

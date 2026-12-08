@@ -1,4 +1,8 @@
-import Manhattan.Paper.LemmaRaise
+module
+
+public import Manhattan.Paper.LemmaRaise
+
+@[expose] public section
 
 /-! Lemma 5.1 (`lem:raise`, `manuscript.tex:1179-1191`), equation `eq:raise`, at every
 degree `n`: in the sector of axis pattern `σ`, the line-frequency coefficient of

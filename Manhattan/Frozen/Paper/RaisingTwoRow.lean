@@ -1,4 +1,8 @@
-import Manhattan.Paper.LowDegreeFormulas
+module
+
+public import Manhattan.Paper.LowDegreeFormulas
+
+@[expose] public section
 
 /-! Lemma 3.1 (`lem:formulas`, `manuscript.tex:827-841`), second formula of `eq:D1`:
 `(D̃₁ f)₁₁ = (i/√2) sin(p₁) [f(r) + f(r')]` in the normalization of Section 3.4, almost

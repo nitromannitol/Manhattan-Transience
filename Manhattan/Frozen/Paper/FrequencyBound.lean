@@ -1,4 +1,8 @@
-import Manhattan.Paper.FrequencyBound
+module
+
+public import Manhattan.Paper.FrequencyBound
+
+@[expose] public section
 
 /-! Proposition 6.1 of the arXiv version (`prop:frequency`, `paper/arxiv/main.tex:1070-1092`)
 with the printed constant `2048`: for every `λ ∈ (0,1]` and `p ∈ 𝕋²`,

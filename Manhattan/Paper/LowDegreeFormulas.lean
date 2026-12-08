@@ -1,4 +1,8 @@
-import Manhattan.Paper.LemmaRaiseMultiplier
+module
+
+public import Manhattan.Paper.LemmaRaiseMultiplier
+
+@[expose] public section
 
 /-!
 # Lemma 3.1: the low-degree raising and lowering formulas

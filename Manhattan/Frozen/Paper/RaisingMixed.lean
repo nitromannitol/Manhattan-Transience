@@ -1,4 +1,8 @@
-import Manhattan.Paper.LowDegreeFormulas
+module
+
+public import Manhattan.Paper.LowDegreeFormulas
+
+@[expose] public section
 
 /-! Lemma 3.1 (`lem:formulas`, `manuscript.tex:827-841`), third formula of `eq:D1`:
 for a degree-one coefficient carrying only a row sign, `(D̃₁ f)₁₂ = i sin(r) f(r)`

@@ -1,7 +1,11 @@
-import Manhattan.Glue.SummandFour
-import Manhattan.Glue.RaisingEnergy
-import Manhattan.Glue.OrderedContractivityType112
-import Manhattan.Glue.TransportDischarge
+module
+
+public import Manhattan.Glue.SummandFour
+public import Manhattan.Glue.RaisingEnergy
+public import Manhattan.Glue.OrderedContractivityType112
+public import Manhattan.Glue.TransportDischarge
+
+@[expose] public section
 
 /-!
 # Summand 4 of (22), assembled
@@ -150,7 +154,6 @@ def multiplierWeightMap (q : Estimates.Parameters) (P : Fin 2 → ℝ) :
     multiplierWeightMap q P t =
       ((Estimates.multiplier 40 q (totalFrequency 3 P type112Pattern t) : ℝ) : ℂ) := rfl
 
-
 theorem mFourier_antiShift (v : RawType112Index) (r : ℝ) :
     mFourier v (antiShift ((r : ℝ) : UnitAddCircle))
       = Complex.exp (2 * Real.pi * Complex.I * ((v 0 - v 1 : ℤ) : ℂ) * (r : ℂ)) := by
@@ -228,7 +231,6 @@ theorem inner_mFourierLp_contMul_eq_zero (q : Estimates.Parameters) (P : Fin 2 �
           rw [integral_const_mul]; ring
   rw [hI]
   linear_combination hneg / 2
-
 
 theorem contMul_add_right {n : ℕ} (g : C(UnitAddTorus (Fin n), ℂ))
     (u v : Lp ℂ 2 (LineTorusMeasure n)) :

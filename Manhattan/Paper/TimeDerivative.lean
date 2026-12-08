@@ -1,4 +1,8 @@
-import Manhattan.Paper.HeatKernel
+module
+
+public import Manhattan.Paper.HeatKernel
+
+@[expose] public section
 
 /-!
 # The time derivative of the return probability
@@ -18,7 +22,6 @@ namespace Manhattan.Paper
 
 open LatticeProb (poissonWeight poissonWeightPrev dPoissonWeight summable_abs_dPoissonWeight
   tsum_abs_dPoissonWeight_le abs_tsum_le)
-
 
 /-! ### The generator applied to the subordinated kernel -/
 

@@ -1,4 +1,8 @@
-import Manhattan.V4.Sectors
+module
+
+public import Manhattan.V4.Sectors
+
+@[expose] public section
 
 /-!
 # Version 4, Move 1: the degree-two mixed sector (residue B-1b)
@@ -262,7 +266,6 @@ theorem type12FreqFun_v4Mixed (hkappa : 0 < kappa) (hdelta : 0 < delta)
   · intro n hn
     obtain ⟨S, hS⟩ := type12RawIndex_surjective n
     exact absurd hS (hn S)
-
 
 theorem v4MixedSymbol_periodic_row (v : ParityProfile) {g : ℝ → ℂ}
     (hgper : Function.Periodic g (2 * Real.pi)) (beta : ℝ) :

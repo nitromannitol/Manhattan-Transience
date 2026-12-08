@@ -1,4 +1,8 @@
-import Manhattan.Paper.LowDegreeFormulas
+module
+
+public import Manhattan.Paper.LowDegreeFormulas
+
+@[expose] public section
 
 /-! Lemma 3.1 (`lem:formulas`, `manuscript.tex:827-841`), equation `eq:D2b`: for a
 coefficient function `k` of type `112` symmetric in its two row frequencies

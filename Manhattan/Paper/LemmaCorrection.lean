@@ -1,5 +1,9 @@
-import Manhattan.Glue.SummandThreeMixedBound
-import Manhattan.Glue.SummandFourAssembly
+module
+
+public import Manhattan.Glue.SummandThreeMixedBound
+public import Manhattan.Glue.SummandFourAssembly
+
+@[expose] public section
 
 /-!
 # Lemma 5.4: the correction calculation, at the operator level

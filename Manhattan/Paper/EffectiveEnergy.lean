@@ -1,7 +1,11 @@
-import Manhattan.Paper.ParityTransport
-import Manhattan.V4.SharpMove1
-import Manhattan.V4.SplitConstant
-import Manhattan.Paper.Constant.Move3
+module
+
+public import Manhattan.Paper.ParityTransport
+public import Manhattan.V4.SharpMove1
+public import Manhattan.V4.SplitConstant
+public import Manhattan.Paper.Constant.Move3
+
+@[expose] public section
 
 /-!
 # `lem:effective-energy` with the constant `16`, and `prop:frequency` with `2048`

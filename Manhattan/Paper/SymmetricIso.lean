@@ -1,5 +1,9 @@
-import Manhattan.Paper.LowDegreeFormulas
-import Manhattan.Glue.SummandFour
+module
+
+public import Manhattan.Paper.LowDegreeFormulas
+public import Manhattan.Glue.SummandFour
+
+@[expose] public section
 
 /-!
 # The quadratic forms of the multipliers in symmetric coefficients

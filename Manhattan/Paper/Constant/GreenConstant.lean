@@ -1,5 +1,9 @@
-import Manhattan.Paper.Constant.Move3
-import Manhattan.Glue.Annealed
+module
+
+public import Manhattan.Paper.Constant.Move3
+public import Manhattan.Glue.Annealed
+
+@[expose] public section
 
 /-!
 # The Green bound of the Version 4 chain

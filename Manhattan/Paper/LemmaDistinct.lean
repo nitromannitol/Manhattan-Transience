@@ -1,4 +1,8 @@
-import Manhattan.Paper.SymmetricIso
+module
+
+public import Manhattan.Paper.SymmetricIso
+
+@[expose] public section
 
 /-!
 # Lemma 5.3: projecting the degree-three coefficient onto distinct indices

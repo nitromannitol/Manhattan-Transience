@@ -1,4 +1,8 @@
-import Manhattan.Paper.EffectiveEnergy
+module
+
+public import Manhattan.Paper.EffectiveEnergy
+
+@[expose] public section
 
 /-! Lemma 5.1 of the arXiv version (`lem:effective-energy`, `paper/arxiv/main.tex:951-1033`)
 with the constant `16`, for the profiles `φ = t/q` on `Γ_δ` that the proof of

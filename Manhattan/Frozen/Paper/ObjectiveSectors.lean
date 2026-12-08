@@ -1,4 +1,8 @@
-import Manhattan.Paper.EffectiveEnergy
+module
+
+public import Manhattan.Paper.EffectiveEnergy
+
+@[expose] public section
 
 /-! Equation `eq:uncancelled` of the arXiv version (`paper/arxiv/main.tex:966-973`), for
 `f` of degree one carrying only row signs and `k` of type `112` with `(D₂* k)₁₁ = 0`:

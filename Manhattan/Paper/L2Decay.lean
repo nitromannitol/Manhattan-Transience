@@ -1,8 +1,12 @@
-import LatticeProb.Walk.NashZ2
-import Manhattan.Paper.ContKernel
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Inv
+module
+
+public import LatticeProb.Walk.NashZ2
+public import Manhattan.Paper.ContKernel
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+
+@[expose] public section
 
 /-!
 # The Nash differential inequality and the `ℓ²` decay
@@ -24,7 +28,6 @@ namespace Manhattan.Paper
 open LatticeProb (poissonWeight poissonWeight_nonneg summable_poissonWeight poissonWeightPrev
   dPoissonWeight hasDerivAt_poissonWeight poissonWeightPrev_nonneg)
 open LatticeProb.NashZ2 (unitH unitV gradH gradV energy nash)
-
 
 theorem poissonWeight_le_scaled {s b : ℝ} (hs : 0 ≤ s) (hsb : s ≤ b) (n : ℕ) :
     poissonWeight s n ≤ Real.exp (2 * b) * poissonWeight b n := by

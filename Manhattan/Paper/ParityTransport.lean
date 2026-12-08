@@ -1,5 +1,9 @@
-import Manhattan.Paper.ParityMajorant
-import Manhattan.V4.SharpConstant
+module
+
+public import Manhattan.Paper.ParityMajorant
+public import Manhattan.V4.SharpConstant
+
+@[expose] public section
 
 /-!
 # From the Walsh vector of a raw kernel to `∫ M |K|²`

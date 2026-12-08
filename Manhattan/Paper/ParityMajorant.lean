@@ -1,6 +1,10 @@
-import Manhattan.Paper.LemmaFour
-import Manhattan.Paper.LemmaDistinct
-import Mathlib.Algebra.Order.Chebyshev
+module
+
+public import Manhattan.Paper.LemmaFour
+public import Manhattan.Paper.LemmaDistinct
+public import Mathlib.Algebra.Order.Chebyshev
+
+@[expose] public section
 
 /-!
 # The degree-three cost of a coefficient of type `112`, without loss

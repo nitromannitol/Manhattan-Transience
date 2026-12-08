@@ -1,5 +1,9 @@
-import Manhattan.Paper.LemmaRaise
-import Manhattan.Glue.SummandFourAssembly
+module
+
+public import Manhattan.Paper.LemmaRaise
+public import Manhattan.Glue.SummandFourAssembly
+
+@[expose] public section
 
 /-!
 # Lemma 5.1, last clause: `Π_n` commutes with the multipliers of `P`

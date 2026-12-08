@@ -1,4 +1,8 @@
-import Manhattan.Glue.OrderedInverse
+module
+
+public import Manhattan.Glue.OrderedInverse
+
+@[expose] public section
 
 /-!
 # The ordered raising map and its frequency form
@@ -131,7 +135,6 @@ theorem exists_raiseIndex (i : Fin 2) (T : WalshDegreeIndex 4)
     exact Finset.insert_erase hT
 
 /-! ### The degree-three symbol and the extension -/
-
 
 theorem inner_walshL2_homogeneousWalshSynthesis (n : ℕ) (c : DegreeCoefficient n)
     (T : WalshDegreeIndex n) :

@@ -1,4 +1,8 @@
-import Manhattan.Paper.ParityTransport
+module
+
+public import Manhattan.Paper.ParityTransport
+
+@[expose] public section
 
 /-! Equation `eq:majorant` of the arXiv version (`paper/arxiv/main.tex:813-854`) with
 constant one and `M = 4(δ + |r| + |r'| + |β|)`, for bounded measurable kernels `k`

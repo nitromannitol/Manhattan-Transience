@@ -1,4 +1,8 @@
-import Manhattan.Paper.SymmetricIso
+module
+
+public import Manhattan.Paper.SymmetricIso
+
+@[expose] public section
 
 /-! Equations `eq:iso` and `eq:Hsym` (`manuscript.tex:730-732`, `:749`) for the dual
 energy: a degree-`n` element `F` with symmetric coefficient `f` has

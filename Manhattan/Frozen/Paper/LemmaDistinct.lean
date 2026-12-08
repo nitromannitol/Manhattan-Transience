@@ -1,4 +1,8 @@
-import Manhattan.Paper.LemmaDistinct
+module
+
+public import Manhattan.Paper.LemmaDistinct
+
+@[expose] public section
 
 /-! Lemma 5.3 (`lem:distinct`, `manuscript.tex:1212-1221`): for a coefficient function
 `K` of type `112` symmetric in its two row frequencies, without the restriction to

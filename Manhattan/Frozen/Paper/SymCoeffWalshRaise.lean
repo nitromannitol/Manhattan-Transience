@@ -1,4 +1,8 @@
-import Manhattan.Paper.LemmaRaise
+module
+
+public import Manhattan.Paper.LemmaRaise
+
+@[expose] public section
 
 /-! Lemma 5.1 (`lem:raise`, `manuscript.tex:1188-1189`): `D_n = Π_{n+1} D̃_n Π_n` at every
 degree, in the symmetric coefficients of Section 3.1. -/

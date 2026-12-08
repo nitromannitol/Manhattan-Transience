@@ -1,4 +1,8 @@
-import Manhattan.Paper.LemmaCorrection
+module
+
+public import Manhattan.Paper.LemmaCorrection
+
+@[expose] public section
 
 /-! Lemma 5.4 (`lem:correction-calculation`, `manuscript.tex:1305-1420`) at the operator
 level, for the degree-three part `k_p = sgn(sin p₁) Π₃ k̃` of the concrete competitor and

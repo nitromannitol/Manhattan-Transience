@@ -1,4 +1,8 @@
-import Manhattan.Paper.EffectiveEnergy
+module
+
+public import Manhattan.Paper.EffectiveEnergy
+
+@[expose] public section
 
 /-! Equation `eq:scalar-energy` of the arXiv version (`paper/arxiv/main.tex:873`) at its
 minimizer, integrated: at `V = w/(B + σ)`, for bounded measurable `w` and every majorant

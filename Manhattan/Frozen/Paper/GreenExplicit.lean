@@ -1,4 +1,8 @@
-import Manhattan.Paper.AnnealedConstant
+module
+
+public import Manhattan.Paper.AnnealedConstant
+
+@[expose] public section
 
 /-! Equation `eq:green-explicit` of the arXiv version (`paper/arxiv/main.tex:1115-1121`)
 with the printed constant `2048`: `∫₀^∞ p̄_t(0,0) dt ≤ 2048`.  The proof uses

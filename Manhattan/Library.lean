@@ -7,8 +7,12 @@ generator with its Laplace resolvent.  The frozen statements under
 `Manhattan/Frozen/Operator/` name them with the `Manhattan.Operator` prefix, so
 they are re-exported here under that namespace.
 -/
-import LatticeProb.Analysis.DissipativeSkewOperator
-import LatticeProb.Analysis.OperatorSemigroup
+module
+
+public import LatticeProb.Analysis.DissipativeSkewOperator
+public import LatticeProb.Analysis.OperatorSemigroup
+
+@[expose] public section
 
 namespace Manhattan.Operator
 

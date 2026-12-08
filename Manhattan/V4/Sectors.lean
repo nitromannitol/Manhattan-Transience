@@ -1,6 +1,10 @@
-import Manhattan.V4.MixedBridge
-import Manhattan.V4.CompetitorEnergy
-import Manhattan.Glue.SummandThreeTwoRow
+module
+
+public import Manhattan.V4.MixedBridge
+public import Manhattan.V4.CompetitorEnergy
+public import Manhattan.Glue.SummandThreeTwoRow
+
+@[expose] public section
 
 /-!
 # Version 4, Move 1: the sector splitting (residue B-3)
@@ -32,7 +36,6 @@ open MeasureTheory ComplexConjugate InnerProductSpace RCLike
 open scoped ComplexConjugate InnerProduct
 
 namespace Manhattan.V4
-
 
 open Manhattan.Operator Manhattan.Glue
 open LatticeProb.Analysis

@@ -1,4 +1,8 @@
-import Manhattan.Paper.LemmaFour
+module
+
+public import Manhattan.Paper.LemmaFour
+
+@[expose] public section
 
 /-! Lemma 5.2 (`lem:four`, `manuscript.tex:1200-1207`): there is `κ > 0` (the proof gives
 `κ = 97`) such that every `k ∈ ℋ₃` satisfies `⟨k, H₃ k⟩ + ‖D₃ k‖²_{H⁻¹} ≤ ⟨k, M k⟩` for the

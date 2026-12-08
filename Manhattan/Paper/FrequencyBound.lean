@@ -1,5 +1,9 @@
-import Manhattan.Paper.EffectiveEnergy
-import Manhattan.Paper.Constant.GreenConstant
+module
+
+public import Manhattan.Paper.EffectiveEnergy
+public import Manhattan.Paper.Constant.GreenConstant
+
+@[expose] public section
 
 /-!
 # `prop:frequency` with the constant `2048`

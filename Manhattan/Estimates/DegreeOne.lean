@@ -1,5 +1,9 @@
-import Manhattan.Estimates.Elementary
-import Mathlib.Basic.Real.Sign
+module
+
+public import Manhattan.Estimates.Elementary
+public import Mathlib.Basic.Real.Sign
+
+@[expose] public section
 
 /-!
 # The degree-one coefficient

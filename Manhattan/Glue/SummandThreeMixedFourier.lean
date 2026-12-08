@@ -1,4 +1,8 @@
-import Manhattan.Glue.SummandThreeMixed
+module
+
+public import Manhattan.Glue.SummandThreeMixed
+
+@[expose] public section
 
 /-!
 # The mixed degree-two frequency function of summand 3
@@ -382,7 +386,6 @@ theorem correctionCoefficient_eq_zero_of_row {q : Parameters} (hq : q.Admissible
     · exact Or.inl (correctionV_eq_zero_of_notMem hmem)
   rcases hkey with h | h <;>
     simp [correctionCoefficient, hfirst, h]
-
 
 theorem rawD2StarMixed_eq_zero_of_forall {k : ℝ → ℝ → ℝ → ℂ} {r beta : ℝ}
     (h : ∀ r', k r r' beta = 0) : rawD2StarMixed k r beta = 0 := by
@@ -1292,7 +1295,6 @@ theorem torusBounded₂_mixedRawResidual {q : Parameters} (hq : q.Admissible)
     exact le_trans (norm_sub_le _ _)
       (add_le_add (norm_rawMixedTarget_le _ _ _) (hCA r beta))
 
-
 section EnergyTranslate
 
 variable {q : Parameters}
@@ -1615,7 +1617,6 @@ theorem torusIntegral₂_le_of_pointwise {S A B : ℝ → ℝ → ℝ}
           (hoA.add hoB) hinner
     _ = _ := by
         rw [torusIntegral_add hoA hoB, torusIntegral_smul_left, torusIntegral_smul_left]
-
 
 theorem measurable_mixedHMinusWeight_shift (q : Parameters) (c1 c2 : ℝ) :
     Measurable fun z : ℝ × ℝ => mixedHMinusWeight q (c1 + z.1) (c2 + z.2) := by

@@ -1,5 +1,9 @@
-import Manhattan.Estimates.KernelBound
-import Manhattan.Estimates.DegreeThree
+module
+
+public import Manhattan.Estimates.KernelBound
+public import Manhattan.Estimates.DegreeThree
+
+@[expose] public section
 
 /-!
 # Step 3 of Lemma 5.4: the error term at negative row frequencies
@@ -774,7 +778,6 @@ theorem errorKernel_sq_integral_le {q : Parameters} (hq : q.Admissible)
       funext t; rw [hzero t]; ring
     rw [this, torusIntegral_const']
     exact errorSMajorant_nonneg hq beta s
-
 
 theorem errorKernelConstant_pos {q : Parameters} (hq : q.Admissible) :
     0 < errorKernelConstant q := by

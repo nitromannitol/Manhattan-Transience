@@ -1,4 +1,8 @@
-import Manhattan.Paper.LemmaRaiseMultiplier
+module
+
+public import Manhattan.Paper.LemmaRaiseMultiplier
+
+@[expose] public section
 
 /-! Lemma 5.1 (`lem:raise`, `manuscript.tex:1189-1190`): `Π_n` commutes with every
 multiplier by a continuous function of the total frequency `P` (the arXiv version,

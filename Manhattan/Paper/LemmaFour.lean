@@ -1,5 +1,9 @@
-import Manhattan.Glue.SummandFourAssembly
-import Manhattan.V4.OperatorEstimate
+module
+
+public import Manhattan.Glue.SummandFourAssembly
+public import Manhattan.V4.OperatorEstimate
+
+@[expose] public section
 
 /-!
 # Lemma 5.2 for every degree-three element

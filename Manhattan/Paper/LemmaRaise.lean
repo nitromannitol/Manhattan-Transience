@@ -1,4 +1,8 @@
-import Manhattan.Glue.RaisingEnergy
+module
+
+public import Manhattan.Glue.RaisingEnergy
+
+@[expose] public section
 
 /-!
 # Lemma 5.1 at every degree

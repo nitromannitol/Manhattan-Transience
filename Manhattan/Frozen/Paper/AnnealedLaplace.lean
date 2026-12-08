@@ -1,4 +1,8 @@
-import Manhattan.Paper.AnnealedConstant
+module
+
+public import Manhattan.Paper.AnnealedConstant
+
+@[expose] public section
 
 /-! Theorem 1.2 of the arXiv version (`thm:annealed`, `paper/arxiv/main.tex:180-188`, proof
 at `:1097-1121`) with the printed constant `2048`: for every `λ ∈ (0,1]`,

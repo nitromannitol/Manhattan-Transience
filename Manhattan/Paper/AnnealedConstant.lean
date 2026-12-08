@@ -1,4 +1,8 @@
-import Manhattan.Paper.FrequencyBound
+module
+
+public import Manhattan.Paper.FrequencyBound
+
+@[expose] public section
 
 /-!
 # `thm:annealed` with the constant `2048`

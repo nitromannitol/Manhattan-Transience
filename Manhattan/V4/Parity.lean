@@ -1,4 +1,8 @@
-import Manhattan.V4.EvenMajorant
+module
+
+public import Manhattan.V4.EvenMajorant
+
+@[expose] public section
 
 /-!
 # Version 4, Step 3: the four parity cancellations
@@ -1280,7 +1284,6 @@ theorem torusL2SqTwo_parityV_le {q : Estimates.Parameters} (hlam : 0 < q.lambda)
   congr 1
   funext beta
   exact torusIntegral_real_smul _ _
-
 
 end
 

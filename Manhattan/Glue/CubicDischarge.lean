@@ -430,6 +430,7 @@ theorem cubicSplitDensity_doubleSwap_measurable :
       Estimates.torusIntegral fun b => cubicSplitDensity kappa q a p₂ r' r b :=
   torusIntegral_measurable_single (cubicSplitDensity_innerPairSwap_measurable kappa q a p₂)
 
+
 end Slices
 
 /-! ### Slices at a fixed column frequency -/
@@ -611,6 +612,7 @@ theorem rawCubicMultiplierEnergy_eq_two_correctionSigmaEnergy
         (fun z => abs_torusIntegral_le (fun b => hbound z.2 z.1 b)))
   rw [hsecond, hfirst]
   ring
+
 
 end RawEnergy
 
@@ -829,6 +831,7 @@ theorem rawCubicCoreEnergy_eq_add {q : Estimates.Parameters}
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   unfold Estimates.fourEstimateCore
   ring
+
 
 end Sectors
 

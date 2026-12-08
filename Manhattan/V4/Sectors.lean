@@ -37,6 +37,7 @@ open scoped ComplexConjugate InnerProduct
 
 namespace Manhattan.V4
 
+
 open Manhattan.Operator Manhattan.Glue
 open LatticeProb.Analysis
 

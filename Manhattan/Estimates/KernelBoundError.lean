@@ -779,6 +779,7 @@ theorem errorKernel_sq_integral_le {q : Parameters} (hq : q.Admissible)
     rw [this, torusIntegral_const']
     exact errorSMajorant_nonneg hq beta s
 
+
 theorem errorKernelConstant_pos {q : Parameters} (hq : q.Admissible) :
     0 < errorKernelConstant q := by
   have hK : 0 < q.K := K_pos hq

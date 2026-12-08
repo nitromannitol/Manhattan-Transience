@@ -1285,6 +1285,7 @@ theorem torusL2SqTwo_parityV_le {q : Estimates.Parameters} (hlam : 0 < q.lambda)
   funext beta
   exact torusIntegral_real_smul _ _
 
+
 end
 
 end Manhattan.V4

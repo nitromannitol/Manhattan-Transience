@@ -136,6 +136,7 @@ theorem exists_raiseIndex (i : Fin 2) (T : WalshDegreeIndex 4)
 
 /-! ### The degree-three symbol and the extension -/
 
+
 theorem inner_walshL2_homogeneousWalshSynthesis (n : ℕ) (c : DegreeCoefficient n)
     (T : WalshDegreeIndex n) :
     inner ℂ (Manhattan.walshL2 T.1) (homogeneousWalshSynthesis n c) = c T := by

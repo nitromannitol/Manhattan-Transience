@@ -267,6 +267,7 @@ theorem type12FreqFun_v4Mixed (hkappa : 0 < kappa) (hdelta : 0 < delta)
     obtain ⟨S, hS⟩ := type12RawIndex_surjective n
     exact absurd hS (hn S)
 
+
 theorem v4MixedSymbol_periodic_row (v : ParityProfile) {g : ℝ → ℂ}
     (hgper : Function.Periodic g (2 * Real.pi)) (beta : ℝ) :
     Function.Periodic (fun r => v4MixedSymbol kappa delta v.toFun g r beta)

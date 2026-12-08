@@ -23,6 +23,7 @@ namespace Manhattan.Paper
 open LatticeProb (poissonWeight poissonWeightPrev dPoissonWeight summable_abs_dPoissonWeight
   tsum_abs_dPoissonWeight_le abs_tsum_le)
 
+
 /-! ### The generator applied to the subordinated kernel -/
 
 /-- The time derivative of `p_t^ω(x, ·)`, as the generator applied at `x`. -/

@@ -29,6 +29,7 @@ open LatticeProb (poissonWeight poissonWeight_nonneg summable_poissonWeight pois
   dPoissonWeight hasDerivAt_poissonWeight poissonWeightPrev_nonneg)
 open LatticeProb.NashZ2 (unitH unitV gradH gradV energy nash)
 
+
 theorem poissonWeight_le_scaled {s b : ℝ} (hs : 0 ≤ s) (hsb : s ≤ b) (n : ℕ) :
     poissonWeight s n ≤ Real.exp (2 * b) * poissonWeight b n := by
   have hfac : (0:ℝ) < (n.factorial : ℝ) := by exact_mod_cast n.factorial_pos

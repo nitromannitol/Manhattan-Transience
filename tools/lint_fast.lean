@@ -6,10 +6,6 @@ run separately by `tools/lint_simpnf.lean`.
 
     lake env lean tools/lint_fast.lean
 -/
-module
-
-public import Manhattan
-
-@[expose] public section
+import Manhattan
 
 #lint* in Manhattan

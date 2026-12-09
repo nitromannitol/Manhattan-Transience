@@ -242,8 +242,8 @@ The checkers in `tools/` need Python 3.8 or newer and PyYAML (`pip install pyyam
 | `python3 tools/check_manifest.py` | each pinned statement and its dependency closure match their recorded SHA-256, every file under `Manhattan/Frozen/` has one entry in the manifest, and no `axiom`, `admit` or `sorry` occurs in the library |
 | `python3 tools/check_warnings.py` | the build of `Manhattan` emits no warning |
 | `python3 tools/assumptions.py --check` | [`ASSUMPTIONS.md`](ASSUMPTIONS.md), which records that nothing is assumed, agrees with the manifest |
-| `lake env lean tools/lint_fast.lean` | the fast mathlib environment linters pass on the whole library |
-| `lake env lean tools/lint_simpnf.lean` | the `simpNF` linter passes (slow) |
+| `bash tools/lint.sh fast` | the fast mathlib environment linters pass on the whole library |
+| `bash tools/lint.sh simpnf` | the `simpNF` linter passes (slow) |
 
 ## Running the comparators
 

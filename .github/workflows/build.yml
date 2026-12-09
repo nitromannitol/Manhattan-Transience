@@ -39,8 +39,8 @@ jobs:
 
       - name: Environment linters
         run: |
-          lake env lean tools/lint_fast.lean
-          lake env lean tools/lint_simpnf.lean
+          bash tools/lint.sh fast
+          bash tools/lint.sh simpnf
 
       - name: Check the certificate
         shell: bash

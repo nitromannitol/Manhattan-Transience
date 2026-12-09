@@ -37,6 +37,7 @@ theorem latticeToSite_add (x y : Operator.Lattice) :
     latticeToSite (x + y) = latticeToSite x + latticeToSite y := by
   ext <;> rfl
 
+/-- The Walsh Hilbert basis reindexed by a permutation of the Walsh indices. -/
 noncomputable def reindexedWalshBasis
     (e : Finset LineIndex ≃ Finset LineIndex) :
     HilbertBasis (Finset LineIndex) ℂ WalshL2 :=
@@ -64,10 +65,12 @@ private theorem walshPermutation_symm_apply
   simp only [LinearIsometryEquiv.apply_symm_apply, walshPermutation_apply,
     Equiv.apply_symm_apply]
 
+/-- Translation of a Walsh index (a finite set of lines) by a lattice vector. -/
 def translateFinset (x : Operator.Lattice) :
     Finset LineIndex ≃ Finset LineIndex :=
   (lineTranslation (latticeToSite x)).finsetCongr
 
+/-- Toggling one line in a Walsh index (symmetric difference with `{l}`). -/
 def toggleFinset (l : LineIndex) :
     Finset LineIndex ≃ Finset LineIndex where
   toFun S := S ∆ {l}

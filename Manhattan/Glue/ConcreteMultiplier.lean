@@ -34,12 +34,14 @@ Equation (20) needs an ordering of the `n` lines of a Walsh index.  Sorting by
 axis first and transverse coordinate second is preserved by every lattice
 translation, which is what makes the resulting enumeration equivariant. -/
 
+/-- The axis as an integer: horizontal `0`, vertical `1`. -/
 def axisNum : Axis → ℤ
   | .horizontal => 0
   | .vertical => 1
 
 private theorem axisNum_injective : Function.Injective axisNum := by decide
 
+/-- The sort key of a line: its axis, then its transverse coordinate. -/
 def lineKey (l : LineIndex) : ℤ ×ₗ ℤ := toLex (axisNum l.1, l.2)
 
 theorem lineKey_injective : Function.Injective lineKey := by

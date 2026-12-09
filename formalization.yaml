@@ -37,7 +37,7 @@ sources:
       The paper under formalization.  Theorems 1.1 and 1.2 are both proved.  The
       statements are pinned to paper/manuscript.tex, which differs from the
       arXiv version; see fidelity.divergences and paper/CHANGES_FROM_ARXIV.md.
-    license: "all rights reserved"
+    license: "Apache-2.0"
     author_contacted: "n/a"     # the formalizer is an author of the source
     prior_work: ""
 
